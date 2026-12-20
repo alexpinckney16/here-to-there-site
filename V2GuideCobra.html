@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping Your Plan With COBRA · Here to There</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#164E63}a:hover{color:#1C4557}
+.menu{position:relative}
+.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer;user-select:none}
+.menu-btn:hover{background:#EDEDEB}
+.menu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.menu[open] .menu-btn{background:#243746;color:#FFFFFF}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:240px;max-width:calc(100vw - 48px);background:#FFFFFF;border:1px solid #BEC3C5;border-radius:16px;box-shadow:0 14px 34px rgba(42,36,32,0.16);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:30}
+.menu-link{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;color:#243746;text-decoration:none}
+.menu-link:hover{background:#EDEDEB;color:#243746}
+.navpill{transition:filter .15s ease, box-shadow .15s ease}.navpill:hover{filter:brightness(0.95);box-shadow:0 2px 6px rgba(42,36,32,0.12)}.navpill:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+section{scroll-margin-top:24px}
+.guide-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;align-items:start}
+.guide-rail{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px}
+.rail-list{position:relative;display:flex;flex-direction:column;gap:2px}
+.rail-list::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:4px;border-radius:4px;background:#BEC3C5}
+.rail-btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;font-size:15px;padding:10px 8px 10px 4px;border:0;background:transparent;cursor:pointer;border-radius:10px}
+.rail-btn:hover{background:#EDEDEB}
+.rail-dot{flex:0 0 auto;box-sizing:border-box;border-radius:999px}
+.rail-mobile{display:none}
+@media (max-width: 860px){
+.guide-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+.guide-rail{display:none}
+.rail-mobile{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;z-index:5;background:#FAF9F6;padding:10px 0 4px;border-bottom:1px solid #BEC3C5;margin:0 -24px;padding-left:24px;padding-right:24px}
+.rail-mobile-line{position:relative;display:flex;justify-content:space-between}
+.rail-mobile-line::before{content:"";position:absolute;left:22px;right:22px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:#BEC3C5}
+.rail-mobile-btn{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;cursor:pointer}
+}
+.term{position:relative;display:inline;font:inherit;font-weight:700;color:#A8513A;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;background:transparent;border:0;padding:0;cursor:help}
+.tip{display:none;position:absolute;left:0;bottom:calc(100% + 10px);width:280px;background:#243746;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:15px;line-height:1.5;padding:12px 14px;border-radius:10px;z-index:20;text-align:left;box-shadow:0 6px 20px rgba(20,30,60,0.18)}
+.term:hover .tip,.term:focus .tip{display:block}
+@media (max-width: 640px){
+.tbl{min-width:0 !important}
+.tbl-tiers th,.tbl-tiers td{padding:10px 8px !important;font-size:15px !important}
+.tbl-stack th,.tbl-stack td{padding:12px 10px !important;font-size:15px !important;line-height:1.5 !important;overflow-wrap:break-word}
+.tbl-stack th:first-child{width:36% !important}
+.tbl-stack tbody th{font-size:16px !important}
+}
+.stations{position:relative;list-style:none;margin:0;padding:0;display:flex}
+.st-line{position:absolute;top:21px;height:5px;border-radius:3px}
+.station{flex:1 1 0;min-width:0;display:flex}
+.st-btn{font:inherit;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;padding:10px 4px 6px;cursor:pointer;border-radius:8px}
+.st-btn{-webkit-tap-highlight-color:transparent}.st-btn:focus:not(:focus-visible){outline:none}
+.st-dot{width:22px;height:22px;border-radius:50%;box-sizing:border-box;position:relative;z-index:1}
+.st-lab{font-size:14px;line-height:1.25;text-align:center}
+.lab-short{display:none}
+.st-now{display:none}
+@media (max-width: 640px){.st-dot{width:18px;height:18px}.st-line{top:19px;height:4px}.st-btn{padding:10px 2px 4px;gap:4px}.st-lab{display:block;position:relative;width:100%;height:56px;font-size:12px}.lab-full{display:none}.lab-short{display:block;position:absolute;right:50%;top:2px;transform:rotate(-45deg);transform-origin:right top;white-space:nowrap}}
+.step-tabs{position:sticky;top:0;z-index:5;background:#FAF9F6;padding:12px 0;border-bottom:1px solid #BEC3C5}
+.step-tab{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:10px 16px;border-radius:6px;cursor:pointer;white-space:nowrap}
+@media (max-width: 640px){.step-tab{font-size:14px;padding:8px 12px;min-height:40px}}
+.dl-btn{font:inherit;font-size:16px;font-weight:600;color:#164E63;background:#FFFFFF;border:2px solid #164E63;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.dl-btn:hover{background:#EDEDEB}
+@media print{
+header,.step-tabs,.no-print{display:none !important}
+section{display:flex !important;flex-direction:column;gap:12px;break-inside:auto}
+section h2{break-after:avoid}
+table,tr{break-inside:avoid}
+.tip{display:none !important}
+.term{color:#243746 !important}
+article{padding:0 !important}
+}
+.bar{display:flex;height:46px;border-radius:8px;overflow:hidden;font-size:14px;font-weight:600}
+.bar span{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+.tl-wrap{border:1px solid #BEC3C5;border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px}
+.tl{position:relative;height:196px}
+.tl-range{width:100%;accent-color:#164E63;min-height:32px}
+@media (max-width: 640px){.tl-wrap{padding:18px 14px 14px}.bar{font-size:12px;height:42px}.bar span{padding:0 8px}}
+@media print{.tl-range{display:none}}
+.utillinks a{color:#243746;text-decoration:none;padding:4px 0}.utillinks a:hover{text-decoration:underline}
+.mutil a{color:#164E63}
+.navbtn{font:inherit;font-size:15px;font-weight:600;color:#243746;background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 10px 9px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;white-space:nowrap}
+.navbtn:hover{color:#164E63;background:#F3F5F4}
+.navbtn:focus-visible,.mmenu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.panlink:hover{background:#F3F5F4}.panfeat:hover{filter:brightness(1.08)}
+.mmenu-btn{display:none;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer}
+@media (max-width: 960px){.navlist,.utilbar,.navpanel{display:none !important}.mmenu-btn{display:inline-flex}}
+@media (min-width: 961px){.msheet{display:none !important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="h2t-root"></div>
+<template id="h2t-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; background: #FAF9F6; min-height: 100vh">
+
+<dc-import name="SiteHeader" hint-size="100%,110px"></dc-import>
+
+<article style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 40px">
+
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #5A6973"><a href="index.html" style="color: #5A6973">Home</a> / <a href="index.html" style="color: #5A6973">Get Covered</a></p>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; max-width: 900px">Keeping Your Plan With COBRA</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4F5E69; max-width: 760px">If you’re leaving a job, or losing coverage through someone else’s job, this guide walks through your options: keeping your plan, or switching to a new one.</p>
+</div>
+
+<section id="start" style="display: flex; flex-direction: column; gap: 20px; max-width: 900px">
+<div style="background: #EDEDEB; border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.35">COBRA lets you keep the plan you already have, but it can be very expensive.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">A Marketplace plan is the other main option, and you have 60 days to decide.</p>
+</div>
+</section>
+
+<div class="no-print" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<span style="font-size: 16px; color: #4F5E69">Prefer to read it all at once?</span>
+<button type="button" onClick="{{download}}" class="dl-btn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download the full guide (PDF)</button>
+</div>
+
+<div id="steps" style="scroll-margin-top: 0; display: flex; flex-direction: column; gap: 32px">
+<nav class="step-tabs" aria-label="Sections of this guide">
+<ol class="stations">
+<li aria-hidden="true" class="st-line" style="{{lineBase}}"></li>
+<li aria-hidden="true" class="st-line" style="{{lineFill}}"></li>
+<template data-sc="for" data-list="{{rail}}" data-as="r">
+<li class="station"><button type="button" onClick="{{r.pick}}" aria-current="{{r.current}}" aria-label="{{r.title}}" class="st-btn"><span class="st-dot" style="{{r.dotStyle}}"></span><span class="st-lab" style="{{r.labStyle}}"><span class="lab-full">{{r.title}}</span><span class="lab-short">{{r.short}}</span></span></button></li>
+</template>
+</ol>
+<p class="st-now" aria-hidden="true"><span>{{stepNum}} · </span>{{stepName}}</p>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 40px; min-width: 0; max-width: 820px">
+
+<section id="basics" style="{{sec.basics}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">The basics</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">COBRA is a federal law that lets you keep the health plan you had through a job, even after you leave. You keep the same plan, the same doctors and the same <button type="button" class="term">deductible<span class="tip" role="tooltip">What you pay for care each year before your plan starts paying its share.</span></button> you’ve already paid toward. However, your employer stops helping you pay for it, making it a costlier option.</p>
+<p style="margin: 0; font-size: 18px; font-weight: 600; color: #243746">You can usually get COBRA if:</p>
+<ul style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 18px; line-height: 1.55; color: #4F5E69">
+<li>You quit, got laid off, or were fired (for anything other than serious misconduct)</li>
+<li>Your hours got cut and you lost your coverage</li>
+<li>You were on a spouse’s or parent’s job plan, and they lost their job, you got divorced, they passed away, or you turned 26</li>
+</ul>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">How long it lasts depends on why you lost coverage. It’s usually up to 18 months if you left a job, and up to 36 months for family members after a divorce or a death.</p>
+<div style="border: 1px solid #BEC3C5; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700">What if you worked at a small company?</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Federal COBRA only applies to employers with 20 or more employees. If you worked somewhere smaller, your state may have its own version, often called <button type="button" class="term">mini-COBRA<span class="tip" role="tooltip">A state law that works like COBRA for people at smaller companies.</span></button>. About 40 states and DC have one.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Mini-COBRA works a lot like COBRA. You keep the plan you had and pay the full premium yourself. But each state writes its own rules, so the details can look pretty different depending on where you live:</p>
+<ul style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 18px; line-height: 1.55; color: #4F5E69">
+<li><strong style="color: #243746">How long it lasts:</strong> anywhere from a few months to 36 months. New York and California, for example, both go up to 36 months.</li>
+<li><strong style="color: #243746">What it costs:</strong> the full premium, and in some states a fee on top. California allows up to 10%, compared with 2% under federal COBRA.</li>
+<li><strong style="color: #243746">Who sends the notice:</strong> often your health plan instead of your old employer, so keep an eye out for mail from both.</li>
+</ul>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">To find your state’s rules, go to your state’s department of insurance website and search “continuation coverage,” or call them and ask whether your state has a mini-COBRA law and how long it lasts. If your state doesn’t have one, a Marketplace plan is still an option.</p>
+</div>
+</section>
+
+<section id="costs" style="{{sec.costs}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">What it costs</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Many employers that offer insurance to their employees contribute a strong majority of the <button type="button" class="term">premium<span class="tip" role="tooltip">What you pay every month to have health insurance, whether or not you use it.</span></button>. On COBRA, you pay all of it, plus up to a 2% fee.</p>
+<div style="border: 1px solid #BEC3C5; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div class="no-print" role="group" aria-label="Show costs" style="display: inline-flex; align-self: flex-start; border: 2px solid #164E63; border-radius: 6px; overflow: hidden">
+<button type="button" onClick="{{showYear}}" aria-pressed="{{isYear}}" style="{{yearBtn}}">Yearly</button>
+<button type="button" onClick="{{showMonth}}" aria-pressed="{{isMonth}}" style="{{monthBtn}}">Monthly</button>
+</div>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #5A6973">{{costCap}}</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 16px; font-weight: 700">At your job</p>
+<div class="bar"><span style="width: 17%; background: #164E63; color: #FFFFFF">You 17%</span><span style="width: 83%; background: #BEC3C5; color: #243746">Your employer 83%</span></div>
+<p style="margin: 0; font-size: 15px; color: #4F5E69">{{costJob}}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 16px; font-weight: 700">On COBRA</p>
+<div class="bar"><span style="width: 100%; background: #164E63; color: #FFFFFF">You 100%, plus a 2% fee</span></div>
+<p style="margin: 0; font-size: 15px; color: #4F5E69">{{costCobra}}</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5A6973">Based on 2026 averages from KFF for one person’s coverage: about $9,804 a year in total, with workers paying about $1,672.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Your real numbers will be in the <button type="button" class="term">COBRA notice<span class="tip" role="tooltip">The letter that tells you you can keep your plan, how much it costs, and your deadline to sign up.</span></button> you get in the mail, listed as the monthly premium.</p>
+</section>
+
+<section id="compare" style="{{sec.compare}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">COBRA or the Marketplace?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">There’s no right answer, just the best answer for you right now. Losing job-based coverage gives you a <button type="button" class="term">special enrollment period<span class="tip" role="tooltip">A window, usually 60 days, to sign up for a new plan after a big life change, like losing job-based coverage.</span></button> on the Marketplace, so you have options.</p>
+<div style="overflow-x: auto; border: 1px solid #BEC3C5; border-radius: 14px"><table class="tbl tbl-stack" style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 17px; line-height: 1.55; color: #243746"><thead><tr><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #F1F1EF; width: 36%">If this is you</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #F1F1EF">How each option works</th></tr></thead><tbody><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">You’re in the middle of treatment, pregnant, or seeing a specialist</th><td style="padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">COBRA keeps your current plan and doctors. A Marketplace plan may have a different network, so your doctors might not be in it.</td></tr><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">You’ve already met most of your deductible this year</th><td style="padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">On COBRA, what you’ve paid toward your deductible still counts. A new Marketplace plan starts your deductible over.</td></tr><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Your income just dropped, or you’re between jobs</th><td style="padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Marketplace plans can come with help paying, based on your income. COBRA doesn’t offer any.</td></tr><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">You’ll start a new job with coverage soon</th><td style="padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">COBRA coverage reaches back to the day your job’s coverage ended, so signing up later still covers care you got in between.</td></tr><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Your income is very low</th><td style="padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">You may qualify for Medicaid, which usually costs little or nothing. <a href="V2GuideMedicaid.html" style="color: #164E63; font-weight: 600">See the Medicaid guide</a></td></tr></tbody></table></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">One thing to know: if you start COBRA and later drop it on your own, you usually can’t switch to the Marketplace until the next open enrollment. <a href="MarketplacePlan.html" style="color: #164E63; font-weight: 600">See the Marketplace guide</a></p>
+</section>
+
+<section id="timeline" style="{{sec.timeline}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Timeline</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">COBRA has a few deadlines, and they matter. They all count from day 0, the day your job’s health coverage ends. That isn’t always your last day at work. Many plans run through the end of the month you leave, so ask HR for the exact date.</p>
+<div class="tl-wrap">
+<p class="no-print" style="margin: 0; font-size: 14px; color: #5A6973">Drag to change when your COBRA notice arrives</p>
+<p style="margin: 0; font-size: 17px">Notice arrives on <strong>day {{notice}}</strong></p>
+<input class="tl-range no-print" type="range" min="0" max="44" step="1" value="{{notice}}" onInput="{{setNotice}}" aria-label="Day the COBRA notice arrives">
+<div class="tl">
+<div style="position: absolute; left: 35.29%; top: 0; bottom: 58px; border-left: 2px solid #243746"></div>
+<div style="position: absolute; left: 0; width: 70.59%; top: 24px; height: 42px; display: flex">
+<div style="flex: 1; background: #EEF6F4; border: 1.5px dashed #164E63; border-right: 0; border-radius: 8px 0 0 8px; padding: 5px 8px; box-sizing: border-box; font-size: 13px; line-height: 1.3; color: #164E63">You can apply early</div>
+<div style="flex: 1; background: #DCEFEB; border: 1.5px solid #164E63; border-radius: 0 8px 8px 0; padding: 5px 8px; box-sizing: border-box; font-size: 14px; font-weight: 700; color: #164E63">Marketplace</div>
+</div>
+<div style="position: absolute; left: 70.59%; top: 2px; transform: translateX(-100%); font-size: 13px; color: #164E63; white-space: nowrap">closes day 60</div>
+<div style="{{cobraBar}}; position: absolute; top: 80px; height: 42px; width: 35.29%; background: #EDEDEB; border: 1.5px solid #164E63; border-radius: 8px; padding: 5px 8px; box-sizing: border-box; font-size: 14px; font-weight: 700; color: #164E63">COBRA sign-up</div>
+<div style="{{cobraEnd}}; position: absolute; top: 126px; transform: translateX(-100%); font-size: 13px; color: #164E63; white-space: nowrap">closes day {{noticeEnd}}</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 58px; border-top: 1px solid #A4ABB0"></div>
+<div style="position: absolute; left: 35.29%; bottom: 0; transform: translateX(-50%); width: 140px; text-align: center; line-height: 1.35"><div style="font-size: 14px; font-weight: 700">Day 0</div><div style="font-size: 13px; color: #5A6973">Your job’s health coverage ends</div></div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #5A6973">Day 0 isn’t always your last day at work. Ask HR for the exact date.</p>
+<p style="margin: 0; padding-top: 10px; border-top: 1px solid #BEC3C5; font-size: 16px; line-height: 1.6; color: #4F5E69">If you sign up for COBRA, coverage still starts back on day 0. Your first payment is due 45 days after you sign up.</p>
+</div>
+<div style="overflow-x: auto; border: 1px solid #BEC3C5; border-radius: 14px"><table class="tbl tbl-stack" style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 17px; line-height: 1.55; color: #243746"><thead><tr><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #F1F1EF; width: 36%">When</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #F1F1EF">What happens</th></tr></thead><tbody><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Day 0</th><td style="padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Your job’s health coverage ends, often at the end of the month you leave.</td></tr><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Within about 44 days</th><td style="padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Your employer and the plan send you a COBRA notice in the mail.</td></tr><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">60 days from your notice (or from losing coverage, whichever is later)</th><td style="padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Your deadline to sign up for COBRA.</td></tr><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">45 days after you sign up</th><td style="padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Your deadline to pay your first premium. Coverage goes back to day 0, so there’s no gap.</td></tr><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Every month after</th><td style="padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Pay on time. There’s usually a 30-day <button type="button" class="term">grace period<span class="tip" role="tooltip">Extra time to pay a late premium before your coverage ends, usually 30 days.</span></button>, but if you miss it, your COBRA ends for good.</td></tr></tbody></table></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">The Marketplace has its own window: you can sign up as early as 60 days before day 0, and up to 60 days after. The two windows overlap, but they don’t always close on the same day.</p>
+</section>
+
+<section id="before-enroll" style="{{sec.before}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Enrollment checklist</h2>
+<ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; color: #4F5E69">
+<li>Ask HR when your job-based coverage ends, and write down the date.</li>
+<li>Watch your mail for your COBRA notice, and find the monthly premium in it.</li>
+<li>Look up Marketplace plans and see what help you’d get based on your income this year.</li>
+<li>Check whether your doctors and prescriptions are covered by the plans you’re comparing.</li>
+<li>Count how much of your deductible you’ve already met this year.</li>
+<li>Write down both 60-day deadlines: COBRA’s and the Marketplace’s.</li>
+<li>If you choose COBRA, your first premium is due within 45 days, and then every month after.</li>
+</ol>
+</section>
+
+<section id="words" style="{{sec.words}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Glossary of terms</h2>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #BEC3C5">
+<template data-sc="for" data-list="{{words}}" data-as="w">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #BEC3C5">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">{{w.term}}</span>
+<span style="flex: 1 1 300px; font-size: 16px; line-height: 1.55; color: #4F5E69">{{w.def}}</span>
+</div>
+</template>
+</div>
+</section>
+
+<nav aria-label="Guide steps" class="no-print" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #BEC3C5; padding-top: 24px">
+<template data-sc="if" data-value="{{hasPrev}}"><button type="button" onClick="{{prev}}" style="font: inherit; font-size: 16px; font-weight: 600; color: #164E63; background: transparent; border: 0; padding: 12px 0; cursor: pointer">← {{prevTitle}}</button></template>
+<template data-sc="if" data-value="{{noPrev}}"><span></span></template>
+<template data-sc="if" data-value="{{hasNext}}"><button type="button" onClick="{{next}}" style="font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; background: #164E63; border: 0; border-radius: 999px; padding: 14px 24px; cursor: pointer">Next: {{nextTitle}} →</button></template>
+</nav>
+
+</div>
+</div>
+
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5A6973">Educational content, not personal insurance or financial advice.</p>
+
+</article>
+</div>
+</template>
+<template id="h2t-tpl-SiteHeader">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; position: relative; z-index: 40">
+<header class="sitehdr" style="position: relative; z-index: 40; background: #FFFFFF; border-bottom: 1px solid #BEC3C5">
+<div class="utilbar" style="background: #EEF1F0; border-bottom: 1px solid #DCE3E1"><div class="utillinks" style="max-width: 1120px; margin: 0 auto; padding: 6px 24px; box-sizing: border-box; display: flex; justify-content: flex-end; gap: 22px; font-size: 13px; font-weight: 600"><a href="Tools.html">Tools</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></div>
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 24px); display: flex; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #243746">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 64 64"><path d="M6 14 H20 L34 32" fill="none" stroke="#2A97A0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 32 H34" fill="none" stroke="#6FAD93" stroke-width="6" stroke-linecap="round"></path><path d="M6 50 H20 L34 32" fill="none" stroke="#E07F66" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M34 32 H52" fill="none" stroke="#1D6A87" stroke-width="7" stroke-linecap="round"></path><circle cx="54" cy="32" r="7" fill="#FFFFFF" stroke="#1D6A87" stroke-width="5"></circle></svg>
+<span style="display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; line-height: 1">Here to There</span><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.32em; color: #5A6973">HEALTHCARE</span></span>
+</a>
+<ul class="navlist" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 2px"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0"><button type="button" class="navbtn" aria-expanded="{{n.open}}" onClick="{{n.toggle}}" style="{{n.style}}">{{n.label}}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{n.chev}}"><path d="M6 9l6 6 6-6"></path></svg></button></li></template></ul>
+<button type="button" class="mmenu-btn" aria-expanded="{{mnav}}" onClick="{{toggleM}}"><template data-sc="if" data-value="{{mnav}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></template><template data-sc="if" data-value="{{mClosed}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></template>{{mLabel}}</button>
+</nav>
+<template data-sc="if" data-value="{{panelOpen}}"><div class="navpanel" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-top: 4px solid {{pn.color}}; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.16)">
+<div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 36px; box-sizing: border-box; display: grid; grid-template-columns: 280px minmax(0, 1fr) 260px; gap: 36px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 16px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul>
+<div><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template></div>
+</div></div></template>
+<template data-sc="if" data-value="{{mnav}}"><div class="msheet" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.18); max-height: calc(100vh - 70px); overflow-y: auto">
+<template data-sc="if" data-value="{{mList}}"><ul style="list-style: none; margin: 0; padding: 8px 0"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0; border-bottom: 1px solid #E4E1DC"><button type="button" onClick="{{n.drill}}" style="font: inherit; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; background: transparent; border: 0; padding: 18px 20px; cursor: pointer; color: #243746"><span aria-hidden="true" style="flex: 0 0 auto; width: 12px; height: 12px; border-radius: 999px; background: {{n.color}}"></span><span style="flex: 1 1 auto; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700">{{n.label}}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></li></template></ul>
+<div class="mutil" style="display: flex; gap: 22px; padding: 14px 20px 20px; font-size: 15px; font-weight: 600"><a href="Tools.html">Tools</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></template>
+<template data-sc="if" data-value="{{mDetail}}"><div style="padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 12px; border-top: 4px solid {{pn.color}}"><button type="button" onClick="{{mBack}}" style="font: inherit; align-self: flex-start; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: #243746; background: transparent; border: 0; padding: 12px 0; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>Back</button><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 15px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><ul style="list-style: none; margin: 0 -14px; padding: 0; display: flex; flex-direction: column"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div></template>
+</div></template>
+</header>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+(function () {
+const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Appeal a Denial", "Write a letter asking your plan to look again.", "AppealLetter.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "", ""], ["What Is Medicare for All?", "", ""]]}];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { nav: '', mnav: false, msec: '' }; }
+  componentDidMount() {
+    this._outside = (e) => {
+      try {
+        const t = e.target;
+        const inside = (e.composedPath ? e.composedPath() : []).some((n) => n && n.classList && n.classList.contains('sitehdr')) || !!(t && t.closest && t.closest('.sitehdr'));
+        if (!inside && (this.state.nav || this.state.mnav)) this.setState({ nav: '', mnav: false, msec: '' });
+      } catch (err) {}
+    };
+    document.addEventListener('click', this._outside);
+  }
+  componentWillUnmount() { try { document.removeEventListener('click', this._outside); } catch (e) {} }
+  renderVals() {
+    const st = this.state;
+    return {
+      navItems: NAV.map((x) => ({
+        label: x.label, color: x.color, open: st.nav === x.key,
+        style: st.nav === x.key ? 'color: ' + x.color + '; border-bottom-color: ' + x.color : '',
+        chev: 'transition: transform .15s ease; transform: rotate(' + (st.nav === x.key ? '180' : '0') + 'deg)',
+        toggle: () => this.setState({ nav: st.nav === x.key ? '' : x.key }),
+        drill: () => this.setState({ msec: x.key })
+      })),
+      panelOpen: !!st.nav, mnav: st.mnav, mList: st.mnav && !st.msec, mDetail: st.mnav && !!st.msec,
+      mLabel: st.mnav ? 'Close' : 'Menu', mClosed: !st.mnav,
+      toggleM: () => this.setState({ mnav: !st.mnav, msec: '' }),
+      mBack: () => this.setState({ msec: '' }),
+      pn: (() => {
+        const x = NAV.find((n) => n.key === (st.nav || st.msec)) || NAV[0];
+        const f = x.feature || [];
+        return { label: x.label, color: x.color, href: x.href, desc: x.desc,
+          links: x.links.map((l) => ({ title: l[0], desc: l[1], href: l[2], live: !!l[2], soon: !l[2], hasDesc: !!l[1] })),
+          hasFeature: !!x.feature, fKicker: f[0], fTitle: f[1], fDesc: f[2], fHref: f[3] };
+      })(),
+    };
+  }
+}
+H2T.define("SiteHeader", Component);
+})();
+</script>
+<script>
+(function () {
+const SECTIONS = [['basics', 'The Basics'], ['costs', 'What It Costs'], ['compare', 'COBRA or the Marketplace?'], ['timeline', 'Timeline'], ['before-enroll', 'Enrollment Checklist'], ['words', 'Glossary of Terms']];
+const SHORT = {"basics": "Basics", "costs": "Costs", "compare": "Compare", "timeline": "Timeline", "before-enroll": "Checklist", "words": "Glossary"};
+const WORDS = [["COBRA", "A federal law that lets you keep your job-based health plan after you leave, as long as you pay the full premium."], ["COBRA notice", "The letter that tells you you can keep your plan, how much it costs, and your deadline to sign up."], ["Election period", "The 60 days you have to decide whether to sign up for COBRA."], ["Grace period", "Extra time to pay a late premium before your coverage ends, usually 30 days."], ["Mini-COBRA", "A state law that works like COBRA for people at smaller companies."], ["Special enrollment period", "A window, usually 60 days, to sign up for a new plan after a big life change, like losing job-based coverage."], ["Deductible", "What you pay for care each year before your plan starts paying its share."], ["Premium", "What you pay every month to have health insurance, whether or not you use it."]];
+const KEYS = {'basics':'basics','costs':'costs','compare':'compare','timeline':'timeline','before-enroll':'before','words':'words'};
+const S = -60, E = 110;
+const pct = (d) => ((d - S) / (E - S) * 100).toFixed(2) + '%';
+try {
+  if (!document.documentElement.hasAttribute('data-h2t-jump')) {
+    document.documentElement.setAttribute('data-h2t-jump', '1');
+    document.addEventListener('click', function (e) {
+      try {
+        const a = e.target && e.target.closest ? e.target.closest('a[href^="index.html#"]') : null;
+        if (a) sessionStorage.setItem('h2t-jump', (a.getAttribute('href') || '').split('#')[1] || '');
+      } catch (err) {}
+    }, true);
+  }
+} catch (err) {}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { active: 0, all: false, notice: 30, per: 'year' }; }
+  go(i) {
+    if (i < 0 || i >= SECTIONS.length) return;
+    this.setState({ active: i });
+    try { const el = document.getElementById('steps'); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  componentDidMount() {
+    try {
+      const id = (window.location.hash || '').slice(1);
+      const k = SECTIONS.findIndex(([sid]) => sid === id);
+      if (k > 0) this.setState({ active: k });
+    } catch (e) {}
+  }
+  download() {
+    this.setState({ all: true });
+    setTimeout(() => {
+      try {
+        const done = () => { this.setState({ all: false }); window.removeEventListener('afterprint', done); };
+        window.addEventListener('afterprint', done);
+        window.print();
+      } catch (e) {}
+    }, 150);
+  }
+  renderVals() {
+    const act = this.state.active || 0;
+    const rail = SECTIONS.map(([sid, title], i) => ({
+      title, current: i === act ? 'step' : 'false', pick: () => this.go(i),
+      dotStyle: i === act ? 'background: #FFFFFF; border: 5px solid #243746' : i < act ? 'background: #243746; border: 0' : 'background: #FFFFFF; border: 3px solid #A4ABB0',
+      labStyle: i === act ? 'color: #243746; font-weight: 700' : 'color: #5A6973; font-weight: 500',
+      short: SHORT[sid] || title
+    }));
+    const words = WORDS.map(([term, def]) => ({ term, def })).sort((a, b) => a.term.localeCompare(b.term));
+    const sec = {};
+    SECTIONS.forEach(([sid], i) => { sec[KEYS[sid]] = (i === act || this.state.all) ? 'display: flex; flex-direction: column; gap: 16px' : 'display: none'; });
+    const n = SECTIONS.length;
+    const nd = Math.max(0, Math.min(44, Math.round(Number(this.state.notice) || 0)));
+    const yr = this.state.per !== 'month';
+    const btn = (on) => 'font: inherit; font-size: 15px; font-weight: 600; min-height: 40px; padding: 8px 18px; border: 0; cursor: pointer; ' + (on ? 'background: #164E63; color: #FFFFFF' : 'background: #FFFFFF; color: #164E63');
+    const half = 50 / SECTIONS.length;
+    const lineBase = 'left: ' + half + '%; right: ' + half + '%; background: #A4ABB0';
+    const lineFill = 'left: ' + half + '%; width: ' + (act * 100 / SECTIONS.length) + '%; background: #243746; transition: width 0.3s ease';
+    return { rail, stepNum: (act + 1) + ' of ' + SECTIONS.length, stepName: SECTIONS[act][1], words, sec, lineBase, lineFill, download: () => this.download(),
+      isYear: yr ? 'true' : 'false', isMonth: yr ? 'false' : 'true', yearBtn: btn(yr), monthBtn: btn(!yr),
+      showYear: () => this.setState({ per: 'year' }), showMonth: () => this.setState({ per: 'month' }),
+      costCap: yr ? 'One person’s plan for a year, about $9,800 in total' : 'One person’s plan for a month, about $820 in total',
+      costJob: yr ? 'You pay about $1,670. Your employer pays about $8,130.' : 'You pay about $140. Your employer pays about $680.',
+      costCobra: yr ? 'You pay about $10,000.' : 'You pay about $830.',
+      notice: nd, noticeEnd: nd + 60,
+      setNotice: (e) => this.setState({ notice: e && e.target ? Number(e.target.value) : 30 }),
+      cobraBar: 'left: ' + pct(nd), cobraEnd: 'left: ' + pct(nd + 60),
+      hasPrev: act > 0, noPrev: act === 0, hasNext: act < n - 1,
+      prevTitle: act > 0 ? SECTIONS[act - 1][1] : '', nextTitle: act < n - 1 ? SECTIONS[act + 1][1] : '',
+      prev: () => this.go(act - 1), next: () => this.go(act + 1) };
+  }
+}
+H2T.mount(Component);
+})();
+</script>
+</body>
+</html>

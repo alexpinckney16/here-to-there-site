@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picking the Right Plan for You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#164E63}a:hover{color:#1C4557}
+.menu{position:relative}
+.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer;user-select:none}
+.menu-btn:hover{background:#EDEDEB}
+.menu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.menu[open] .menu-btn{background:#243746;color:#FFFFFF}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:240px;max-width:calc(100vw - 48px);background:#FFFFFF;border:1px solid #BEC3C5;border-radius:16px;box-shadow:0 14px 34px rgba(42,36,32,0.16);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:30}
+.menu-link{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;color:#243746;text-decoration:none}
+.menu-link:hover{background:#EDEDEB;color:#243746}
+.navpill{transition:filter .15s ease, box-shadow .15s ease}.navpill:hover{filter:brightness(0.95);box-shadow:0 2px 6px rgba(42,36,32,0.12)}.navpill:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+section{scroll-margin-top:24px}
+.guide-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;align-items:start}
+.guide-rail{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px}
+.rail-list{position:relative;display:flex;flex-direction:column;gap:2px}
+.rail-list::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:4px;border-radius:4px;background:#BEC3C5}
+.rail-btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;font-size:15px;padding:10px 8px 10px 4px;border:0;background:transparent;cursor:pointer;border-radius:10px}
+.rail-btn:hover{background:#EDEDEB}
+.rail-dot{flex:0 0 auto;box-sizing:border-box;border-radius:999px}
+.rail-mobile{display:none}
+@media (max-width: 860px){
+.guide-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+.guide-rail{display:none}
+.rail-mobile{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;z-index:5;background:#FAF9F6;padding:10px 0 4px;border-bottom:1px solid #BEC3C5;margin:0 -24px;padding-left:24px;padding-right:24px}
+.rail-mobile-line{position:relative;display:flex;justify-content:space-between}
+.rail-mobile-line::before{content:"";position:absolute;left:22px;right:22px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:#BEC3C5}
+.rail-mobile-btn{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;cursor:pointer}
+}
+.stations{position:relative;list-style:none;margin:0;padding:0;display:flex}
+.st-line{position:absolute;top:21px;height:5px;border-radius:3px}
+.station{flex:1 1 0;min-width:0;display:flex}
+.st-btn{font:inherit;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;padding:10px 4px 6px;cursor:pointer;border-radius:8px}
+.st-btn{-webkit-tap-highlight-color:transparent}.st-btn:focus:not(:focus-visible){outline:none}
+.st-dot{width:22px;height:22px;border-radius:50%;box-sizing:border-box;position:relative;z-index:1}
+.st-lab{font-size:14px;line-height:1.25;text-align:center}
+.lab-short{display:none}
+.st-now{display:none}
+@media (max-width: 640px){.st-dot{width:18px;height:18px}.st-line{top:19px;height:4px}.st-btn{padding:10px 2px 4px;gap:4px}.st-lab{display:block;position:relative;width:100%;height:56px;font-size:12px}.lab-full{display:none}.lab-short{display:block;position:absolute;right:50%;top:2px;transform:rotate(-45deg);transform-origin:right top;white-space:nowrap}}
+.step-tabs{position:sticky;top:0;z-index:5;background:#FAF9F6;padding:12px 0;border-bottom:1px solid #BEC3C5}
+.step-tab{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:10px 16px;border-radius:6px;cursor:pointer;white-space:nowrap}
+@media (max-width: 640px){.step-tab{font-size:14px;padding:8px 12px;min-height:40px}}
+.dl-btn{font:inherit;font-size:16px;font-weight:600;color:#164E63;background:#FFFFFF;border:2px solid #164E63;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.dl-btn:hover{background:#EDEDEB}
+@media print{
+header,.step-tabs,.no-print{display:none !important}
+section{display:flex !important;flex-direction:column;gap:12px;break-inside:auto}
+section h2{break-after:avoid}
+table,tr,li,fieldset{break-inside:avoid}
+article{padding:0 !important}
+}
+.utillinks a{color:#243746;text-decoration:none;padding:4px 0}.utillinks a:hover{text-decoration:underline}
+.mutil a{color:#164E63}
+.navbtn{font:inherit;font-size:15px;font-weight:600;color:#243746;background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 10px 9px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;white-space:nowrap}
+.navbtn:hover{color:#164E63;background:#F3F5F4}
+.navbtn:focus-visible,.mmenu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.panlink:hover{background:#F3F5F4}.panfeat:hover{filter:brightness(1.08)}
+.mmenu-btn{display:none;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer}
+@media (max-width: 960px){.navlist,.utilbar,.navpanel{display:none !important}.mmenu-btn{display:inline-flex}}
+@media (min-width: 961px){.msheet{display:none !important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="h2t-root"></div>
+<template id="h2t-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; background: #FAF9F6; min-height: 100vh">
+
+<dc-import name="SiteHeader" hint-size="100%,110px"></dc-import>
+
+<article style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #5A6973"><a href="index.html" style="color: #5A6973">Home</a> / <a href="GetCovered.html" style="color: #5A6973">Get Covered</a></p>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Picking the Right Plan for You</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4F5E69; max-width: 760px">A better understanding of how each health plan fits your needs, so you can pick the best one for your situation.</p>
+</div>
+
+<section id="start" style="display: flex; flex-direction: column; gap: 20px; max-width: 900px">
+<div style="background: #EDEDEB; border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.35">It's tempting to pick a health plan based on how much money you get to keep in your paycheck, but that decision might be short-sighted.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Ultimately, you want to pick a plan that saves you as much money as possible, while allowing you to maximize your benefits, be it in the form of a savings account or cheaper, more frequent care and services.</p>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4F5E69">Had a baby, got married, or lost other coverage? You may not have to wait for open enrollment. <button type="button" onClick="{{goLife}}" style="font: inherit; font-size: 17px; font-weight: 600; color: #A8513A; background: transparent; border: 0; padding: 0; cursor: pointer; text-decoration: underline">Jump to life changes</button></p>
+</section>
+
+<div class="no-print" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<span style="font-size: 16px; color: #4F5E69">Prefer to read it all at once?</span>
+<button type="button" onClick="{{download}}" class="dl-btn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download the full guide (PDF)</button>
+</div>
+
+<div id="steps" style="scroll-margin-top: 0; display: flex; flex-direction: column; gap: 32px">
+<nav class="step-tabs" aria-label="Sections of this guide">
+<ol class="stations">
+<li aria-hidden="true" class="st-line" style="{{lineBase}}"></li>
+<li aria-hidden="true" class="st-line" style="{{lineFill}}"></li>
+<template data-sc="for" data-list="{{rail}}" data-as="r">
+<li class="station"><button type="button" onClick="{{r.pick}}" aria-current="{{r.current}}" aria-label="{{r.title}}" class="st-btn"><span class="st-dot" style="{{r.dotStyle}}"></span><span class="st-lab" style="{{r.labStyle}}"><span class="lab-full">{{r.title}}</span><span class="lab-short">{{r.short}}</span></span></button></li>
+</template>
+</ol>
+<p class="st-now" aria-hidden="true"><span>{{stepNum}} · </span>{{stepName}}</p>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 40px; min-width: 0; max-width: 820px">
+
+<section id="four-numbers" style="{{sec.numbers}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">The four numbers on every plan</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px">
+<template data-sc="for" data-list="{{steps}}" data-as="s">
+<li style="display: flex; gap: 18px; align-items: flex-start; border: 1px solid #BEC3C5; border-radius: 14px; padding: 20px 22px">
+<span style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 999px; background: #164E63; color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center">{{s.n}}</span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700">{{s.word}}</span>
+<span style="font-size: 16px; line-height: 1.55; color: #4F5E69">{{s.def}}</span>
+</span>
+</li>
+</template>
+</ol>
+</section>
+
+<section id="plan-types" style="{{sec.types}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">The three kinds of plans you'll usually see</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<template data-sc="for" data-list="{{types}}" data-as="t">
+<div style="background: #EDEDEB; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 700; color: #164E63">{{t.name}}</span>
+<span style="font-size: 14px; font-weight: 600; color: #243746">{{t.full}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4F5E69">{{t.desc}}</span>
+</div>
+</template>
+</div>
+<p style="margin: 0"><a href="PlanTypes.html" style="font-size: 17px; font-weight: 600; color: #164E63">See how each plan type works, with flowcharts →</a></p>
+</section>
+
+<section id="do-the-math" style="{{sec.math}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Do the math: which plan wins?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">What's best for you? Do you need to spend more in the form of premiums so you can get cheaper medical care throughout the year? Do you value flexibility? Do you have low medical costs and just want to focus on saving?</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5A6973">Answer a few questions about what you already know, and see what three example plans would cost you in total.</p>
+<div style="border: 1px solid #BEC3C5; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<template data-sc="for" data-list="{{questions}}" data-as="q">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-weight: 600; font-size: 16px; padding: 0; margin-bottom: 8px">{{q.label}}</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<template data-sc="for" data-list="{{q.options}}" data-as="o">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="{{o.style}}">{{o.label}}</button>
+</template>
+</div>
+</fieldset>
+</template>
+</div>
+<div style="background: #EDEDEB; border-radius: 12px; padding: 14px 16px; font-size: 16px; line-height: 1.5; color: #243746">Based on your answers, you'd use about <strong>{{careEst}}</strong> of care in a year.</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<template data-sc="for" data-list="{{plans}}" data-as="p">
+<div style="{{p.cardStyle}}">
+<span style="font-size: 14px; font-weight: 600; color: #5A6973">{{p.kind}}</span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 700">{{p.name}}</span>
+<span style="font-size: 14px; line-height: 1.6; color: #4F5E69; white-space: pre-line">{{p.terms}}</span>
+<span style="font-size: 14px; color: #5A6973; padding-top: 6px">Your total for the year</span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 36px; font-weight: 700; color: #243746">{{p.total}}</span>
+<template data-sc="if" data-value="{{p.best}}">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 600; color: #4E7064; background: #DCEFEB; padding: 6px 10px; border-radius: 999px">Cheapest option</span>
+</template>
+<template data-sc="if" data-value="{{p.outTag}}">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 600; color: #2F5247; background: #DCEFEB; padding: 6px 10px; border-radius: 999px">In-network only</span>
+</template>
+<template data-sc="if" data-value="{{p.flexTag}}">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 600; color: #1C4557; background: #EBEBEA; padding: 6px 10px; border-radius: 999px">{{p.flexLabel}}</span>
+</template>
+</div>
+</template>
+</div>
+<template data-sc="if" data-value="{{showFlex}}">
+<div style="background: #EBEBEA; border-radius: 12px; padding: 14px 16px; font-size: 16px; line-height: 1.5; color: #243746">{{flexNote}}</div>
+</template>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #243746">{{tipping}}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5A6973">Example plans and rough care costs, not real ones. Assumes 20% coinsurance after the deductible. Real plans differ: check each plan's network for your doctors.</p>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">There's no right answer, just the best answer for you this year. You can always change your mind next year.</p>
+</section>
+
+<section id="before-enroll" style="{{sec.before}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Before you click "enroll"</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<template data-sc="for" data-list="{{checks}}" data-as="c">
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 17px; line-height: 1.55; color: #4F5E69">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E7064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+<span>{{c.text}}</span>
+</li>
+</template>
+</ul>
+</section>
+
+<section id="life-change" style="{{sec.life}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">If you had a life change</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div id="life-counts" style="display: flex; flex-direction: column; gap: 10px; background: #EDEDEB; border-radius: 14px; padding: 24px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #A8513A">STEP 1</span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Check that it counts</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F5E69">Sometimes you have big life changes that qualify you to enroll in a new plan outside of open enrollment, like having a baby, getting married, or losing coverage through a spouse. These are called qualifying life events. You have 30 days after one happens to apply for coverage and make the change.</p>
+</div>
+<div id="life-proof" style="display: flex; flex-direction: column; gap: 10px; background: #EDEDEB; border-radius: 14px; padding: 24px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #A8513A">STEP 2</span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Gather proof</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F5E69">A birth certificate, a marriage license, or anything else that shows the life event you believe qualifies you for enrollment actually happened.</p>
+</div>
+<div id="life-report" style="display: flex; flex-direction: column; gap: 10px; background: #EDEDEB; border-radius: 14px; padding: 24px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #A8513A">STEP 3</span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Report it quickly</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F5E69">You get at least 30 days to report your life event. Some employers give you more time, so it’s important to check.</p>
+</div>
+</div>
+</section>
+
+<section id="words" style="{{sec.words}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Words from this guide</h2>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #BEC3C5">
+<template data-sc="for" data-list="{{terms}}" data-as="t">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #BEC3C5">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">{{t.word}}</span>
+<span style="flex: 1 1 300px; font-size: 16px; line-height: 1.55; color: #4F5E69">{{t.def}}</span>
+</div>
+</template>
+</div>
+</section>
+
+<nav aria-label="Guide steps" class="no-print" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #BEC3C5; padding-top: 24px">
+<template data-sc="if" data-value="{{hasPrev}}"><button type="button" onClick="{{prev}}" style="font: inherit; font-size: 16px; font-weight: 600; color: #164E63; background: transparent; border: 0; padding: 12px 0; cursor: pointer">← {{prevTitle}}</button></template>
+<template data-sc="if" data-value="{{noPrev}}"><span></span></template>
+<template data-sc="if" data-value="{{hasNext}}"><button type="button" onClick="{{next}}" style="font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; background: #164E63; border: 0; border-radius: 6px; padding: 14px 24px; cursor: pointer">Next: {{nextTitle}} →</button></template>
+</nav>
+
+<a href="MarketplacePlan.html" class="no-print" style="text-decoration: none; color: #FFFFFF; background: #243746; border-radius: 16px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #D8DBDE">Next guide</span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 700">Buying a Plan on the Marketplace</span>
+</span>
+<span style="font-weight: 600; font-size: 16px">Read it →</span>
+</a>
+</div>
+</div>
+
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5A6973">Sources: IRS Rev. Proc. 2026-24 (HSA limits); HealthCare.gov (life change windows). Educational content, not personal insurance or financial advice.</p>
+
+</article>
+</div>
+</template>
+<template id="h2t-tpl-SiteHeader">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; position: relative; z-index: 40">
+<header class="sitehdr" style="position: relative; z-index: 40; background: #FFFFFF; border-bottom: 1px solid #BEC3C5">
+<div class="utilbar" style="background: #EEF1F0; border-bottom: 1px solid #DCE3E1"><div class="utillinks" style="max-width: 1120px; margin: 0 auto; padding: 6px 24px; box-sizing: border-box; display: flex; justify-content: flex-end; gap: 22px; font-size: 13px; font-weight: 600"><a href="Tools.html">Tools</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></div>
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 24px); display: flex; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #243746">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 64 64"><path d="M6 14 H20 L34 32" fill="none" stroke="#2A97A0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 32 H34" fill="none" stroke="#6FAD93" stroke-width="6" stroke-linecap="round"></path><path d="M6 50 H20 L34 32" fill="none" stroke="#E07F66" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M34 32 H52" fill="none" stroke="#1D6A87" stroke-width="7" stroke-linecap="round"></path><circle cx="54" cy="32" r="7" fill="#FFFFFF" stroke="#1D6A87" stroke-width="5"></circle></svg>
+<span style="display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; line-height: 1">Here to There</span><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.32em; color: #5A6973">HEALTHCARE</span></span>
+</a>
+<ul class="navlist" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 2px"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0"><button type="button" class="navbtn" aria-expanded="{{n.open}}" onClick="{{n.toggle}}" style="{{n.style}}">{{n.label}}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{n.chev}}"><path d="M6 9l6 6 6-6"></path></svg></button></li></template></ul>
+<button type="button" class="mmenu-btn" aria-expanded="{{mnav}}" onClick="{{toggleM}}"><template data-sc="if" data-value="{{mnav}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></template><template data-sc="if" data-value="{{mClosed}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></template>{{mLabel}}</button>
+</nav>
+<template data-sc="if" data-value="{{panelOpen}}"><div class="navpanel" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-top: 4px solid {{pn.color}}; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.16)">
+<div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 36px; box-sizing: border-box; display: grid; grid-template-columns: 280px minmax(0, 1fr) 260px; gap: 36px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 16px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul>
+<div><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template></div>
+</div></div></template>
+<template data-sc="if" data-value="{{mnav}}"><div class="msheet" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.18); max-height: calc(100vh - 70px); overflow-y: auto">
+<template data-sc="if" data-value="{{mList}}"><ul style="list-style: none; margin: 0; padding: 8px 0"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0; border-bottom: 1px solid #E4E1DC"><button type="button" onClick="{{n.drill}}" style="font: inherit; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; background: transparent; border: 0; padding: 18px 20px; cursor: pointer; color: #243746"><span aria-hidden="true" style="flex: 0 0 auto; width: 12px; height: 12px; border-radius: 999px; background: {{n.color}}"></span><span style="flex: 1 1 auto; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700">{{n.label}}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></li></template></ul>
+<div class="mutil" style="display: flex; gap: 22px; padding: 14px 20px 20px; font-size: 15px; font-weight: 600"><a href="Tools.html">Tools</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></template>
+<template data-sc="if" data-value="{{mDetail}}"><div style="padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 12px; border-top: 4px solid {{pn.color}}"><button type="button" onClick="{{mBack}}" style="font: inherit; align-self: flex-start; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: #243746; background: transparent; border: 0; padding: 12px 0; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>Back</button><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 15px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><ul style="list-style: none; margin: 0 -14px; padding: 0; display: flex; flex-direction: column"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div></template>
+</div></template>
+</header>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+(function () {
+const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Appeal a Denial", "Write a letter asking your plan to look again.", "AppealLetter.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "", ""], ["What Is Medicare for All?", "", ""]]}];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { nav: '', mnav: false, msec: '' }; }
+  componentDidMount() {
+    this._outside = (e) => {
+      try {
+        const t = e.target;
+        const inside = (e.composedPath ? e.composedPath() : []).some((n) => n && n.classList && n.classList.contains('sitehdr')) || !!(t && t.closest && t.closest('.sitehdr'));
+        if (!inside && (this.state.nav || this.state.mnav)) this.setState({ nav: '', mnav: false, msec: '' });
+      } catch (err) {}
+    };
+    document.addEventListener('click', this._outside);
+  }
+  componentWillUnmount() { try { document.removeEventListener('click', this._outside); } catch (e) {} }
+  renderVals() {
+    const st = this.state;
+    return {
+      navItems: NAV.map((x) => ({
+        label: x.label, color: x.color, open: st.nav === x.key,
+        style: st.nav === x.key ? 'color: ' + x.color + '; border-bottom-color: ' + x.color : '',
+        chev: 'transition: transform .15s ease; transform: rotate(' + (st.nav === x.key ? '180' : '0') + 'deg)',
+        toggle: () => this.setState({ nav: st.nav === x.key ? '' : x.key }),
+        drill: () => this.setState({ msec: x.key })
+      })),
+      panelOpen: !!st.nav, mnav: st.mnav, mList: st.mnav && !st.msec, mDetail: st.mnav && !!st.msec,
+      mLabel: st.mnav ? 'Close' : 'Menu', mClosed: !st.mnav,
+      toggleM: () => this.setState({ mnav: !st.mnav, msec: '' }),
+      mBack: () => this.setState({ msec: '' }),
+      pn: (() => {
+        const x = NAV.find((n) => n.key === (st.nav || st.msec)) || NAV[0];
+        const f = x.feature || [];
+        return { label: x.label, color: x.color, href: x.href, desc: x.desc,
+          links: x.links.map((l) => ({ title: l[0], desc: l[1], href: l[2], live: !!l[2], soon: !l[2], hasDesc: !!l[1] })),
+          hasFeature: !!x.feature, fKicker: f[0], fTitle: f[1], fDesc: f[2], fHref: f[3] };
+      })(),
+    };
+  }
+}
+H2T.define("SiteHeader", Component);
+})();
+</script>
+<script>
+(function () {
+const SECTIONS = [['four-numbers', 'The Basics'], ['plan-types', 'Plan Types'], ['do-the-math', 'Compare Costs'], ['before-enroll', 'Enrollment Checklist'], ['life-change', 'Life Changes'], ['words', 'Glossary of Terms']];
+const SHORT = {"four-numbers": "Basics", "plan-types": "Plan Types", "do-the-math": "Costs", "before-enroll": "Checklist", "life-change": "Life Changes", "words": "Glossary"};
+const KEYS = {'four-numbers':'numbers','plan-types':'types','do-the-math':'math','before-enroll':'before','life-change':'life','words':'words'};
+try {
+  if (!document.documentElement.hasAttribute('data-h2t-jump')) {
+    document.documentElement.setAttribute('data-h2t-jump', '1');
+    document.addEventListener('click', function (e) {
+      try {
+        const a = e.target && e.target.closest ? e.target.closest('a[href^="index.html#"]') : null;
+        if (a) sessionStorage.setItem('h2t-jump', (a.getAttribute('href') || '').split('#')[1] || '');
+      } catch (err) {}
+    }, true);
+  }
+} catch (err) {}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { visits: 1, rx: 0, spec: 0, big: 0, flex: 0, active: 0, all: false }; }
+  go(i) {
+    if (i < 0 || i >= SECTIONS.length) return;
+    this.setState({ active: i });
+    try { const el = document.getElementById('steps'); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  componentDidMount() {
+    try {
+      const id = (window.location.hash || '').slice(1);
+      const k = SECTIONS.findIndex(([sid]) => sid === id);
+      if (k > 0) this.setState({ active: k });
+    } catch (e) {}
+  }
+  download() {
+    this.setState({ all: true });
+    setTimeout(() => {
+      try {
+        const done = () => { this.setState({ all: false }); window.removeEventListener('afterprint', done); };
+        window.addEventListener('afterprint', done);
+        window.print();
+      } catch (e) {}
+    }, 150);
+  }
+  renderVals() {
+    const st = this.state;
+    const Q = [
+      { key: 'visits', label: 'How often do you usually see a doctor?', options: [['Once a year or less', 300], ['A few times a year', 1200], ['Monthly or more', 3600]] },
+      { key: 'rx', label: 'Do you take a regular prescription?', options: [['No', 0], ['Yes, a generic', 300], ['Yes, brand-name or several', 2400]] },
+      { key: 'spec', label: 'Do you see a specialist for an ongoing condition?', options: [['No', 0], ['Yes', 1800]] },
+      { key: 'big', label: 'Is anything big planned this year, like a surgery or a baby?', options: [['No', 0], ['Yes', 15000]] },
+      { key: 'flex', label: 'Is there a doctor or specialist you want to keep who might be out of network?', options: [['No', 0], ['Yes', 0]] }
+    ];
+    const care = Q.reduce((sum, q) => sum + q.options[st[q.key]][1], 0);
+    const pill = (on) => 'font: inherit; font-size: 15px; font-weight: 600; padding: 12px 18px; border-radius: 999px; cursor: pointer; ' + (on ? 'background: #243746; color: #FFFFFF; border: 1px solid #243746' : 'background: #FFFFFF; color: #243746; border: 1px solid #A4ABB0');
+    const questions = Q.map((q) => ({
+      label: q.label,
+      options: q.options.map(([label], i) => ({ label, pressed: st[q.key] === i ? 'true' : 'false', style: pill(st[q.key] === i), pick: () => this.setState({ [q.key]: i }) }))
+    }));
+    const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const shareAt = (c, ded, oop) => Math.min(oop, c <= ded ? c : ded + 0.2 * (c - ded));
+    const share = (ded, oop) => shareAt(care, ded, oop);
+    const defs = [
+      { name: 'Plan A', kind: 'HMO', monthly: 80, ded: 500, oop: 3500, hsa: 0, flexible: false, terms: 'You pay $80 a month\nDeductible: $500\nOut-of-pocket max: $3,500\nNeeds referrals, in-network only' },
+      { name: 'Plan B', kind: 'PPO', monthly: 120, ded: 1000, oop: 4000, hsa: 0, flexible: true, terms: 'You pay $120 a month\nDeductible: $1,000\nOut-of-pocket max: $4,000\nNo referrals, some out-of-network care' },
+      { name: 'Plan C', kind: 'High-deductible + HSA', monthly: 40, ded: 3000, oop: 6000, hsa: 500, flexible: false, terms: 'You pay $40 a month\nDeductible: $3,000\nOut-of-pocket max: $6,000\nEmployer puts $500 in your HSA' }
+    ];
+    const usable = defs.map(() => true);
+    const totals = defs.map((d) => d.monthly * 12 + share(d.ded, d.oop) - d.hsa);
+    const min = Math.min(...totals.filter((t, i) => usable[i]));
+    const plans = defs.map((d, i) => {
+      const best = usable[i] && totals[i] === min;
+      return {
+        name: d.name, kind: d.kind, terms: d.terms, total: fmt(totals[i]), best, flexTag: st.flex === 1 && d.flexible, flexLabel: totals[i] === min ? 'Most flexible' : 'More expensive, but most flexible', outTag: st.flex === 1 && d.kind === 'HMO',
+        cardStyle: 'border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px; ' + ((st.flex === 1 ? d.flexible : best) ? 'background: #EEF6F4; border: 2px solid #4E7064' : !usable[i] ? 'background: #F1F5F7; border: 2px dashed #A4ABB0; opacity: 0.7' : 'background: #FFFFFF; border: 2px solid #BEC3C5')
+      };
+    });
+    const costAt = (d, c) => d.monthly * 12 + shareAt(c, d.ded, d.oop) - d.hsa;
+    const segs = [];
+    for (let c = 0; c <= 30000; c += 25) {
+      const costs = defs.map((d, i) => (usable[i] ? costAt(d, c) : Infinity));
+      const k = costs.indexOf(Math.min(...costs));
+      if (!segs.length || segs[segs.length - 1].k !== k) segs.push({ k, from: c });
+    }
+    const label = (k) => 'the ' + (defs[k].kind === 'High-deductible + HSA' ? 'high-deductible plan' : defs[k].kind);
+    const round = (c) => fmt(Math.round(c / 100) * 100);
+    const tipping = segs.length < 2 ? '' : 'Cheapest by how much care you use: ' + segs.map((g, i) => i === 0 ? label(g.k) + ' up to about ' + round(segs[1].from) : label(g.k) + (i < segs.length - 1 ? ' up to about ' + round(segs[i + 1].from) : ' above that')).join(', then ') + '.';
+    const cheapest = min;
+    const ppo = defs.findIndex((d) => d.flexible);
+    const flexNote = st.flex === 1 ? (totals[ppo] === cheapest ? 'The PPO is your cheapest option and the only one that covers some out-of-network care.' : 'The cheapest plan may not cover your doctor. If keeping them matters, the PPO costs about ' + fmt(totals[ppo] - cheapest) + ' more a year, but it\u2019s the only one that covers some out-of-network care.') : '';
+    const act = st.active || 0;
+    const half = 50 / SECTIONS.length;
+    const lineBase = 'left: ' + half + '%; right: ' + half + '%; background: #A4ABB0';
+    const lineFill = 'left: ' + half + '%; width: ' + (act * 100 / SECTIONS.length) + '%; background: #243746; transition: width 0.3s ease';
+    const rail = SECTIONS.map(([sid, title], i) => ({
+      title, current: i === act ? 'step' : 'false', pick: () => this.go(i),
+      dotStyle: i === act ? 'background: #FFFFFF; border: 5px solid #243746' : i < act ? 'background: #243746; border: 0' : 'background: #FFFFFF; border: 3px solid #A4ABB0',
+      labStyle: i === act ? 'color: #243746; font-weight: 700' : 'color: #5A6973; font-weight: 500',
+      short: SHORT[sid] || title
+    }));
+    const sec = {};
+    SECTIONS.forEach(([sid], i) => { sec[KEYS[sid]] = (i === act || st.all) ? 'display: flex; flex-direction: column; gap: 20px' : 'display: none'; });
+    const n = SECTIONS.length;
+    return {
+      goLife: () => this.go(4), rail, stepNum: (act + 1) + ' of ' + SECTIONS.length, stepName: SECTIONS[act][1], lineBase, lineFill, sec, download: () => this.download(),
+      hasPrev: act > 0, noPrev: act === 0, hasNext: act < n - 1,
+      prevTitle: act > 0 ? SECTIONS[act - 1][1] : '', nextTitle: act < n - 1 ? SECTIONS[act + 1][1] : '',
+      prev: () => this.go(act - 1), next: () => this.go(act + 1),
+      questions, plans, careEst: fmt(care), tipping, flexNote, showFlex: st.flex === 1,
+      steps: [
+        { n: '1', word: 'Premium', def: 'This is the money you pay to an insurance company as a way to ensure that you’re part of the covered group. It’s like your subscription fee.' },
+        { n: '2', word: 'Deductible', def: 'This is the amount of money you pay before your insurance starts sharing costs. If you need a lot of medical care, ideally this number is lower than what you expect to spend on medical care in a year. If you don’t have that many medical costs, your deductible might be higher, but that’s OK because you have the opportunity to put money aside in an HSA (more on that below).' },
+        { n: '3', word: 'Copays and coinsurance', def: 'Once you meet your deductible, you and your insurer split costs, usually via a percentage (coinsurance) or flat fees (copays). However, preventive care (think yearly check-ups, screenings and most vaccines) is usually free when you see an in-network doctor.' },
+        { n: '4', word: 'Out-of-pocket max', def: 'This is the most you’ll spend in a year on care from in-network providers. Once your deductible, copays, and coinsurance for covered in-network care add up to this ceiling, your insurer covers 100% of remaining covered in-network costs for the rest of the plan year.' }
+      ],
+      types: [
+        { name: 'HMO', full: 'Health Maintenance Organization', desc: 'Requires you to establish a relationship with a primary care physician, your main doctor. If your care gets more complicated and you need to see a specialist, your primary care doctor will refer you to one. The plan won’t pay for a specialist without a referral, making this option less flexible. However, the network stays tight, which means your premiums will be lower.' },
+        { name: 'PPO', full: 'Preferred Provider Organization', desc: 'This plan has the most flexibility. You don’t need a referral to see a specialist, and you can see out-of-network doctors (you’ll just pay more). But this flexibility comes with a price: premiums are a bit higher.' },
+        { name: 'HDHP + HSA', full: 'High-deductible health plan', desc: 'Best for folks with fewer medical service needs during the year. Your premiums are low, but your deductible is very high, meaning you have to spend more money before your insurance starts sharing costs. But you’re OK with that because you don’t plan on spending that much. You also get to save money in an HSA, a tax-free account you can spend on HSA-eligible items. Some folks treat their HSA as an extra savings account: the money can earn interest, and you can invest part of it.' }
+      ],
+      checks: [
+        { text: 'Look up your doctors in each plan’s directory. A cheap plan isn’t a deal if your doctor isn’t in it.' },
+        { text: 'Check your prescriptions on each plan’s drug list (the formulary).' },
+        { text: 'Find your worst-case number: a year of premiums plus the out-of-pocket max. Could you cover it?' },
+        { text: 'Ask if your employer puts money into your HSA. In 2027 you can save up to $4,500 for yourself or $9,000 for a family.' },
+        { text: 'Write down your deadline. If you miss it, you usually wait until next year’s open enrollment.' }
+      ],
+      terms: [
+        { word: 'Coinsurance', def: 'The percentage of a covered healthcare cost you pay after meeting your annual deductible, while your insurance plan pays the rest. Usually for bigger amounts, like a hospital stay.' },
+        { word: 'Copay', def: 'A fixed dollar amount you pay for a covered healthcare service or prescription, while your insurance covers the rest. You usually pay it at the time of your visit or when picking up medication.' },
+        { word: 'In-network', def: 'A doctor, hospital, lab, or pharmacy that has a contract with your health insurance plan to provide care at pre-negotiated, discounted rates. Insurance companies want you to stay in network to keep costs low.' },
+        { word: 'HSA', def: 'A savings account used to pay for medical expenses when you are enrolled in an HSA-eligible high-deductible health plan (HDHP). You can spend it on copays and qualified items at the pharmacy (look for the label).' },
+        { word: 'Open enrollment', def: 'The period of time when you can decide which health plan you’d like to enroll in. For job-based plans, it’s usually a few weeks in the fall (your employer sets the dates). The decision you make stays in place until the next open enrollment.' },
+        { word: 'Qualifying life event', def: 'A big life change that qualifies you to enroll in a new plan outside of open enrollment, like having a baby, getting married, or losing coverage through a spouse.' }
+      ].sort((a, b) => a.word.localeCompare(b.word))
+    };
+  }
+}
+H2T.mount(Component);
+})();
+</script>
+</body>
+</html>

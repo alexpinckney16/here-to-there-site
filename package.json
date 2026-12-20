@@ -1,0 +1,13 @@
+{
+  "name": "here-to-there-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Here to There: plain-English health insurance guides",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Plan Types · Here to There</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#164E63}a:hover{color:#1C4557}
+.menu{position:relative}
+.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer;user-select:none}
+.menu-btn:hover{background:#EDEDEB}
+.menu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.menu[open] .menu-btn{background:#243746;color:#FFFFFF}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:240px;max-width:calc(100vw - 48px);background:#FFFFFF;border:1px solid #BEC3C5;border-radius:16px;box-shadow:0 14px 34px rgba(42,36,32,0.16);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:30}
+.menu-link{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;color:#243746;text-decoration:none}
+.menu-link:hover{background:#EDEDEB;color:#243746}
+.navpill{transition:filter .15s ease, box-shadow .15s ease}.navpill:hover{filter:brightness(0.95);box-shadow:0 2px 6px rgba(42,36,32,0.12)}.navpill:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.pt-btn{font:inherit;font-size:17px;font-weight:700;min-height:48px;min-width:84px;padding:10px 18px;border-radius:6px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.pt-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width: 820px){.pt-grid{grid-template-columns:minmax(0,1fr)}}
+.dg *{transition:opacity .45s ease, stroke .45s ease}
+.dot{transition:transform .6s cubic-bezier(.45,.05,.3,1)}
+.sc-btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:9px 14px;border-radius:6px;cursor:pointer;text-align:left}
+@keyframes rIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes rIn2{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.dg *,.dot{transition:none !important}}
+@keyframes drawA{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes drawB{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.draw{animation:none !important}}
+.dg.port{display:none !important}
+@media (max-width: 640px){.dg.land{display:none !important}.dg.port{display:block !important;max-width:420px;margin:0 auto}}
+.utillinks a{color:#243746;text-decoration:none;padding:4px 0}.utillinks a:hover{text-decoration:underline}
+.mutil a{color:#164E63}
+.navbtn{font:inherit;font-size:15px;font-weight:600;color:#243746;background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 10px 9px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;white-space:nowrap}
+.navbtn:hover{color:#164E63;background:#F3F5F4}
+.navbtn:focus-visible,.mmenu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.panlink:hover{background:#F3F5F4}.panfeat:hover{filter:brightness(1.08)}
+.mmenu-btn{display:none;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer}
+@media (max-width: 960px){.navlist,.utilbar,.navpanel{display:none !important}.mmenu-btn{display:inline-flex}}
+@media (min-width: 961px){.msheet{display:none !important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="h2t-root"></div>
+<template id="h2t-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; background: #FAF9F6; min-height: 100vh">
+
+<dc-import name="SiteHeader" hint-size="100%,110px"></dc-import>
+
+<article style="max-width: 1120px; margin: 0 auto; padding: 56px 24px 96px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px; background: #22727A; color: #FFFFFF; border-radius: 24px; padding: 40px 36px">
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #F1F6F7"><a href="index.html" style="color: #F1F6F7">Home</a> / <a href="LearnBasics.html" style="color: #F1F6F7">Learn the Basics</a></p>
+<h1 style="margin: 0; color: #FFFFFF; font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Health Plan Types</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #F1F6F7">Learn the difference between HMOs, PPOs, EPOs and POS plans. These letters show up on every plan, and they mostly tell you one thing: which doctors you can see, and whether you need permission first. Tap a plan type to see how it works.</p>
+</div>
+
+<div role="group" aria-label="Plan type" style="display: flex; flex-wrap: wrap; gap: 8px">
+<template data-sc="for" data-list="{{tabs}}" data-as="t">
+<button type="button" class="pt-btn" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.name}}</button>
+</template>
+</div>
+
+<div class="pt-grid">
+<div style="border: 1px solid #BEC3C5; border-radius: 16px; padding: 18px; background: #FFFFFF">
+<button type="button" onClick="{{openZoom}}" aria-label="Enlarge diagram" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; text-align: left">
+<svg class="dg land" viewBox="0 0 640 350" width="100%" role="img" aria-label="{{diagramLabel}}" style="display:block;font-family:Inter,sans-serif">
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#A4ABB0"></circle></pattern>
+<marker id="mb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#164E63"></path></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#22A06B"></path></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#E8A08C"></path></marker>
+</defs>
+<rect x="16" y="40" width="440" height="250" rx="26" fill="#EDEDEB"></rect>
+<rect x="16" y="40" width="440" height="250" rx="26" fill="url(#dots)" opacity="0.6"></rect>
+<rect x="34" y="24" width="182" height="32" rx="16" fill="#164E63"></rect><text x="125" y="45" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Your plan’s network</text>
+
+<g style="{{o.referral}}"><path d="M310 136 V190" fill="none" stroke="#E8A08C" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#mo)"></path><rect x="322" y="150" width="78" height="26" rx="13" fill="#E8A08C"></rect><text x="361" y="168" font-size="13" font-weight="700" fill="#243746" text-anchor="middle">Referral</text></g>
+<path class="draw" style="{{drawAnim}}" pathLength="1" d="M142 148 Q160 104 184 102" fill="none" stroke="#164E63" stroke-width="4" stroke-linecap="round" marker-end="url(#mb)"></path>
+<g style="{{o.direct}}"><path class="draw" style="{{drawAnim}}" pathLength="1" d="M142 184 Q160 228 184 228" fill="none" stroke="#164E63" stroke-width="4" stroke-linecap="round" marker-end="url(#mb)"></path></g>
+<g style="{{o.outYes}}"><path class="draw" style="{{drawAnim}}" pathLength="1" d="M100 207 Q100 312 300 312 Q548 312 552 210" fill="none" stroke="#22A06B" stroke-width="4" stroke-linecap="round" marker-end="url(#mg)"></path><rect x="214" y="298" width="172" height="28" rx="14" fill="#D6F2E4" stroke="#22A06B" stroke-width="2"></rect><text x="300" y="317" font-size="13" font-weight="700" fill="#145C3D" text-anchor="middle">Covered, costs more</text></g>
+<g style="{{o.outNo}}"><path d="M100 207 Q100 312 300 312 Q548 312 552 210" fill="none" stroke="#B3261E" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"></path><rect x="162" y="298" width="276" height="28" rx="14" fill="#B3261E"></rect><text x="300" y="317" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Not covered (except emergencies)</text><circle cx="470" cy="290" r="14" fill="#FFFFFF" stroke="#B3261E" stroke-width="3"></circle><path d="M464 284 L476 296 M476 284 L464 296" stroke="#B3261E" stroke-width="3" stroke-linecap="round"></path></g>
+<g style="{{o.outRef}}"><path d="M446 102 Q552 102 552 128" fill="none" stroke="#22A06B" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#mg)"></path><rect x="452" y="64" width="176" height="28" rx="14" fill="#D6F2E4" stroke="#22A06B" stroke-width="2"></rect><text x="540" y="83" font-size="12" font-weight="700" fill="#145C3D" text-anchor="middle">With a referral, costs more</text></g>
+
+<circle cx="100" cy="166" r="44" fill="#E8A08C" opacity="0.25"></circle>
+<circle cx="100" cy="166" r="36" fill="#E8A08C"></circle>
+<circle cx="100" cy="155" r="11" fill="#243746"></circle><path d="M80 188 a20 17 0 0 1 40 0 z" fill="#243746"></path>
+<text x="100" y="228" font-size="16" font-weight="800" fill="#243746" text-anchor="middle">You</text>
+
+<rect x="190" y="74" width="256" height="64" rx="16" fill="#243746" opacity="0.08" transform="translate(0 4)"></rect>
+<rect x="190" y="70" width="256" height="64" rx="16" fill="#FFFFFF"></rect>
+<circle cx="227" cy="102" r="20" fill="#164E63"></circle><path d="M227 92 V112 M217 102 H237" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path>
+<text x="255" y="99" font-size="15" font-weight="700" fill="#243746">Primary care physician</text><text x="255" y="117" font-size="12" fill="#5A6973">Your main doctor</text>
+
+<rect x="190" y="200" width="256" height="64" rx="16" fill="#243746" opacity="0.08" transform="translate(0 4)"></rect>
+<rect x="190" y="196" width="256" height="64" rx="16" fill="#FFFFFF"></rect>
+<circle cx="227" cy="228" r="20" fill="#22A06B"></circle><path d="M 227 238 C 214 229 216 218 223 218 C 225 218 227 220 227 222 C 227 220 229 218 231 218 C 238 218 240 229 227 238 Z" fill="#FFFFFF"></path>
+<text x="255" y="220" font-size="15" font-weight="700" fill="#243746">Specialist</text><text x="255" y="237" font-size="12" fill="#5A6973">A doctor who focuses</text><text x="255" y="251" font-size="12" fill="#5A6973">on one area</text>
+
+<rect x="478" y="136" width="150" height="70" rx="16" fill="#243746" opacity="0.06" transform="translate(0 4)"></rect>
+<rect x="478" y="132" width="150" height="70" rx="16" fill="#FFFFFF" stroke="#5A6973" stroke-width="2" stroke-dasharray="5 5"></rect>
+<circle cx="506" cy="167" r="17" fill="#5A6973"></circle><path d="M500 161 L512 173 M512 161 L500 173" stroke="#FFFFFF" stroke-width="0"></path><text x="506" y="173" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">?</text>
+<text x="531" y="162" font-size="14" font-weight="700" fill="#243746">Out-of-</text><text x="531" y="180" font-size="14" font-weight="700" fill="#243746">network</text>
+</svg>
+<svg class="dg port" viewBox="0 0 360 625" width="100%" role="img" aria-label="{{diagramLabel}}" style="display:block;font-family:Inter,sans-serif">
+<defs>
+<pattern id="pd" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#A4ABB0"></circle></pattern>
+<marker id="pb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#164E63"></path></marker>
+<marker id="pg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#22A06B"></path></marker>
+<marker id="po" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#E8A08C"></path></marker>
+</defs>
+<rect x="10" y="24" width="340" height="436" rx="24" fill="#EDEDEB"></rect>
+<rect x="10" y="24" width="340" height="436" rx="24" fill="url(#pd)" opacity="0.6"></rect>
+<rect x="24" y="8" width="182" height="32" rx="16" fill="#164E63"></rect><text x="115" y="29" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Your plan’s network</text>
+<path class="draw" style="{{drawAnim}}" pathLength="1" d="M180 160 V194" fill="none" stroke="#164E63" stroke-width="4" stroke-linecap="round" marker-end="url(#pb)"></path>
+<g style="{{o.referral}}"><path d="M180 262 V314" fill="none" stroke="#E8A08C" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#po)"></path><rect x="194" y="274" width="78" height="26" rx="13" fill="#E8A08C"></rect><text x="233" y="292" font-size="13" font-weight="700" fill="#243746" text-anchor="middle">Referral</text></g>
+<g style="{{o.direct}}"><path class="draw" style="{{drawAnim}}" pathLength="1" d="M216 96 Q330 104 330 240 Q330 340 306 348" fill="none" stroke="#164E63" stroke-width="4" stroke-linecap="round" marker-end="url(#pb)"></path></g>
+<g style="{{o.outYes}}"><path class="draw" style="{{drawAnim}}" pathLength="1" d="M144 98 Q32 106 32 250 V512 Q32 538 54 538" fill="none" stroke="#22A06B" stroke-width="4" stroke-linecap="round" marker-end="url(#pg)"></path><rect x="84" y="584" width="192" height="28" rx="14" fill="#D6F2E4" stroke="#22A06B" stroke-width="2"></rect><text x="180" y="603" font-size="13" font-weight="700" fill="#145C3D" text-anchor="middle">Covered, costs more</text></g>
+<g style="{{o.outNo}}"><path d="M144 98 Q32 106 32 250 V512 Q32 538 54 538" fill="none" stroke="#B3261E" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"></path><circle cx="32" cy="486" r="14" fill="#FFFFFF" stroke="#B3261E" stroke-width="3"></circle><path d="M26 480 L38 492 M38 480 L26 492" stroke="#B3261E" stroke-width="3" stroke-linecap="round"></path><rect x="42" y="584" width="276" height="28" rx="14" fill="#B3261E"></rect><text x="180" y="603" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Not covered (except emergencies)</text></g>
+<g style="{{o.outRef}}"><path d="M58 232 Q32 232 32 300 V512 Q32 538 54 538" fill="none" stroke="#22A06B" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#pg)"></path><rect x="72" y="584" width="216" height="28" rx="14" fill="#D6F2E4" stroke="#22A06B" stroke-width="2"></rect><text x="180" y="603" font-size="13" font-weight="700" fill="#145C3D" text-anchor="middle">With a referral, costs more</text></g>
+<circle cx="180" cy="92" r="42" fill="#E8A08C" opacity="0.25"></circle>
+<circle cx="180" cy="92" r="34" fill="#E8A08C"></circle>
+<circle cx="180" cy="82" r="10" fill="#243746"></circle><path d="M161 112 a19 16 0 0 1 38 0 z" fill="#243746"></path>
+<text x="180" y="150" font-size="16" font-weight="800" fill="#243746" text-anchor="middle">You</text>
+<rect x="50" y="204" width="260" height="60" rx="16" fill="#243746" opacity="0.08"></rect>
+<rect x="50" y="200" width="260" height="60" rx="16" fill="#FFFFFF"></rect>
+<circle cx="92" cy="230" r="19" fill="#164E63"></circle><path d="M92 221 V239 M83 230 H101" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path>
+<text x="122" y="227" font-size="15" font-weight="700" fill="#243746">Primary care physician</text><text x="122" y="245" font-size="12" fill="#5A6973">Your main doctor</text>
+<rect x="50" y="324" width="260" height="60" rx="16" fill="#243746" opacity="0.08"></rect>
+<rect x="50" y="320" width="260" height="60" rx="16" fill="#FFFFFF"></rect>
+<circle cx="92" cy="350" r="19" fill="#22A06B"></circle><path d="M92 360 C79 351 81 340 88 340 C90 340 92 342 92 344 C92 342 94 340 96 340 C103 340 105 351 92 360 Z" fill="#FFFFFF"></path>
+<text x="122" y="342" font-size="15" font-weight="700" fill="#243746">Specialist</text><text x="122" y="359" font-size="12" fill="#5A6973">A doctor who focuses</text><text x="122" y="373" font-size="12" fill="#5A6973">on one area</text>
+<rect x="50" y="512" width="260" height="56" rx="16" fill="#243746" opacity="0.06"></rect>
+<rect x="50" y="508" width="260" height="56" rx="16" fill="#FFFFFF" stroke="#5A6973" stroke-width="2" stroke-dasharray="5 5"></rect>
+<circle cx="92" cy="536" r="17" fill="#5A6973"></circle><text x="92" y="542" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">?</text>
+<text x="122" y="541" font-size="15" font-weight="700" fill="#243746">Out-of-network doctor</text>
+</svg>
+<span style="display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; font-weight: 600; color: #164E63"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4M11 8v6M8 11h6"></path></svg>Tap to enlarge</span>
+</button>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 10px; font-size: 13px; color: #4F5E69">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 22px; height: 3px; background: #164E63"></span>Covered</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 22px; height: 0; border-top: 3px dotted #E8A08C"></span>Needs a referral</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 22px; height: 3px; background: #22A06B"></span>Covered, costs more</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 22px; height: 0; border-top: 3px dotted #B3261E"></span>Not covered</span>
+</div>
+</div>
+<div aria-live="polite" style="display: flex; flex-direction: column; gap: 14px">
+
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-size: 34px; font-weight: 700; color: #164E63">{{cur.name}}</h2>
+<span style="font-size: 15px; color: #5A6973">{{cur.full}}</span>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4F5E69">{{cur.blurb}}</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #BEC3C5">
+<template data-sc="for" data-list="{{cur.facts}}" data-as="f">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #BEC3C5; font-size: 16px"><span style="color: #4F5E69">{{f.k}}</span><span style="font-weight: 600; text-align: right">{{f.v}}</span></div>
+</template>
+</div>
+<div style="background: #DCEFEB; border-radius: 12px; padding: 14px 16px; font-size: 16px; line-height: 1.5"><span style="font-weight: 600; color: #164E63">Best for: </span>{{cur.best}}</div>
+</div>
+</div>
+
+<section style="background: #EDEDEB; border-radius: 16px; padding: 26px 30px; display: flex; flex-direction: column; gap: 10px; max-width: 820px">
+<h2 style="margin: 0; font-size: 24px; font-weight: 700">What about high-deductible plans?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4F5E69">A high-deductible plan (HDHP) isn’t a different kind of network. It’s about how much you pay before your plan starts sharing costs, and any of the four types above can be one. If you have one, you can usually save money for care in an HSA, tax-free.</p>
+<a href="EmployerPlan.html" style="font-size: 16px; font-weight: 600; color: #164E63">Learn more in Picking a plan at work →</a>
+</section>
+
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5A6973">These are the usual rules. Every plan is a little different, so check your plan’s details to be sure.</p>
+</article>
+<template data-sc="if" data-value="{{zoom}}">
+<div role="dialog" aria-modal="true" aria-label="Enlarged diagram" style="position: fixed; inset: 0; z-index: 50; background: rgba(20,30,60,0.72); display: flex; align-items: center; justify-content: center; padding: 16px">
+<button type="button" onClick="{{closeZoom}}" aria-label="Close" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; cursor: zoom-out"></button>
+<div style="position: relative; background: #FFFFFF; border-radius: 18px; width: min(1200px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #BEC3C5">
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; color: #164E63">{{cur.name}}</span>
+<button type="button" onClick="{{closeZoom}}" style="font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 6px; border: 2px solid #A4ABB0; background: #FFFFFF; color: #243746; cursor: pointer">Close ✕</button>
+</div>
+<div style="overflow: auto; padding: 16px">
+<svg class="dg land" viewBox="0 0 640 350" width="100%" style="display:block;font-family:Inter,sans-serif" role="img" aria-label="{{diagramLabel}}">
+<defs>
+<pattern id="dotsz" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#A4ABB0"></circle></pattern>
+<marker id="mbz" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#164E63"></path></marker>
+<marker id="mgz" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#22A06B"></path></marker>
+<marker id="moz" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#E8A08C"></path></marker>
+</defs>
+<rect x="16" y="40" width="440" height="250" rx="26" fill="#EDEDEB"></rect>
+<rect x="16" y="40" width="440" height="250" rx="26" fill="url(#dotsz)" opacity="0.6"></rect>
+<rect x="34" y="24" width="182" height="32" rx="16" fill="#164E63"></rect><text x="125" y="45" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Your plan’s network</text>
+
+<g style="{{o.referral}}"><path d="M310 136 V190" fill="none" stroke="#E8A08C" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#moz)"></path><rect x="322" y="150" width="78" height="26" rx="13" fill="#E8A08C"></rect><text x="361" y="168" font-size="13" font-weight="700" fill="#243746" text-anchor="middle">Referral</text></g>
+<path class="draw" pathLength="1" d="M142 148 Q160 104 184 102" fill="none" stroke="#164E63" stroke-width="4" stroke-linecap="round" marker-end="url(#mbz)"></path>
+<g style="{{o.direct}}"><path class="draw" pathLength="1" d="M142 184 Q160 228 184 228" fill="none" stroke="#164E63" stroke-width="4" stroke-linecap="round" marker-end="url(#mbz)"></path></g>
+<g style="{{o.outYes}}"><path class="draw" pathLength="1" d="M100 207 Q100 312 300 312 Q548 312 552 210" fill="none" stroke="#22A06B" stroke-width="4" stroke-linecap="round" marker-end="url(#mgz)"></path><rect x="214" y="298" width="172" height="28" rx="14" fill="#D6F2E4" stroke="#22A06B" stroke-width="2"></rect><text x="300" y="317" font-size="13" font-weight="700" fill="#145C3D" text-anchor="middle">Covered, costs more</text></g>
+<g style="{{o.outNo}}"><path d="M100 207 Q100 312 300 312 Q548 312 552 210" fill="none" stroke="#B3261E" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"></path><rect x="162" y="298" width="276" height="28" rx="14" fill="#B3261E"></rect><text x="300" y="317" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Not covered (except emergencies)</text><circle cx="470" cy="290" r="14" fill="#FFFFFF" stroke="#B3261E" stroke-width="3"></circle><path d="M464 284 L476 296 M476 284 L464 296" stroke="#B3261E" stroke-width="3" stroke-linecap="round"></path></g>
+<g style="{{o.outRef}}"><path d="M446 102 Q552 102 552 128" fill="none" stroke="#22A06B" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#mgz)"></path><rect x="452" y="64" width="176" height="28" rx="14" fill="#D6F2E4" stroke="#22A06B" stroke-width="2"></rect><text x="540" y="83" font-size="12" font-weight="700" fill="#145C3D" text-anchor="middle">With a referral, costs more</text></g>
+
+<circle cx="100" cy="166" r="44" fill="#E8A08C" opacity="0.25"></circle>
+<circle cx="100" cy="166" r="36" fill="#E8A08C"></circle>
+<circle cx="100" cy="155" r="11" fill="#243746"></circle><path d="M80 188 a20 17 0 0 1 40 0 z" fill="#243746"></path>
+<text x="100" y="228" font-size="16" font-weight="800" fill="#243746" text-anchor="middle">You</text>
+
+<rect x="190" y="74" width="256" height="64" rx="16" fill="#243746" opacity="0.08" transform="translate(0 4)"></rect>
+<rect x="190" y="70" width="256" height="64" rx="16" fill="#FFFFFF"></rect>
+<circle cx="227" cy="102" r="20" fill="#164E63"></circle><path d="M227 92 V112 M217 102 H237" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path>
+<text x="255" y="99" font-size="15" font-weight="700" fill="#243746">Primary care physician</text><text x="255" y="117" font-size="12" fill="#5A6973">Your main doctor</text>
+
+<rect x="190" y="200" width="256" height="64" rx="16" fill="#243746" opacity="0.08" transform="translate(0 4)"></rect>
+<rect x="190" y="196" width="256" height="64" rx="16" fill="#FFFFFF"></rect>
+<circle cx="227" cy="228" r="20" fill="#22A06B"></circle><path d="M 227 238 C 214 229 216 218 223 218 C 225 218 227 220 227 222 C 227 220 229 218 231 218 C 238 218 240 229 227 238 Z" fill="#FFFFFF"></path>
+<text x="255" y="220" font-size="15" font-weight="700" fill="#243746">Specialist</text><text x="255" y="237" font-size="12" fill="#5A6973">A doctor who focuses</text><text x="255" y="251" font-size="12" fill="#5A6973">on one area</text>
+
+<rect x="478" y="136" width="150" height="70" rx="16" fill="#243746" opacity="0.06" transform="translate(0 4)"></rect>
+<rect x="478" y="132" width="150" height="70" rx="16" fill="#FFFFFF" stroke="#5A6973" stroke-width="2" stroke-dasharray="5 5"></rect>
+<circle cx="506" cy="167" r="17" fill="#5A6973"></circle><path d="M500 161 L512 173 M512 161 L500 173" stroke="#FFFFFF" stroke-width="0"></path><text x="506" y="173" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">?</text>
+<text x="531" y="162" font-size="14" font-weight="700" fill="#243746">Out-of-</text><text x="531" y="180" font-size="14" font-weight="700" fill="#243746">network</text>
+</svg>
+<svg class="dg port" viewBox="0 0 360 625" width="100%" role="img" aria-label="{{diagramLabel}}" style="display:block;font-family:Inter,sans-serif">
+<defs>
+<pattern id="pdz" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#A4ABB0"></circle></pattern>
+<marker id="pbz" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#164E63"></path></marker>
+<marker id="pgz" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#22A06B"></path></marker>
+<marker id="poz" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#E8A08C"></path></marker>
+</defs>
+<rect x="10" y="24" width="340" height="436" rx="24" fill="#EDEDEB"></rect>
+<rect x="10" y="24" width="340" height="436" rx="24" fill="url(#pdz)" opacity="0.6"></rect>
+<rect x="24" y="8" width="182" height="32" rx="16" fill="#164E63"></rect><text x="115" y="29" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Your plan’s network</text>
+<path class="draw" pathLength="1" d="M180 160 V194" fill="none" stroke="#164E63" stroke-width="4" stroke-linecap="round" marker-end="url(#pbz)"></path>
+<g style="{{o.referral}}"><path d="M180 262 V314" fill="none" stroke="#E8A08C" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#poz)"></path><rect x="194" y="274" width="78" height="26" rx="13" fill="#E8A08C"></rect><text x="233" y="292" font-size="13" font-weight="700" fill="#243746" text-anchor="middle">Referral</text></g>
+<g style="{{o.direct}}"><path class="draw" pathLength="1" d="M216 96 Q330 104 330 240 Q330 340 306 348" fill="none" stroke="#164E63" stroke-width="4" stroke-linecap="round" marker-end="url(#pbz)"></path></g>
+<g style="{{o.outYes}}"><path class="draw" pathLength="1" d="M144 98 Q32 106 32 250 V512 Q32 538 54 538" fill="none" stroke="#22A06B" stroke-width="4" stroke-linecap="round" marker-end="url(#pgz)"></path><rect x="84" y="584" width="192" height="28" rx="14" fill="#D6F2E4" stroke="#22A06B" stroke-width="2"></rect><text x="180" y="603" font-size="13" font-weight="700" fill="#145C3D" text-anchor="middle">Covered, costs more</text></g>
+<g style="{{o.outNo}}"><path d="M144 98 Q32 106 32 250 V512 Q32 538 54 538" fill="none" stroke="#B3261E" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"></path><circle cx="32" cy="486" r="14" fill="#FFFFFF" stroke="#B3261E" stroke-width="3"></circle><path d="M26 480 L38 492 M38 480 L26 492" stroke="#B3261E" stroke-width="3" stroke-linecap="round"></path><rect x="42" y="584" width="276" height="28" rx="14" fill="#B3261E"></rect><text x="180" y="603" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Not covered (except emergencies)</text></g>
+<g style="{{o.outRef}}"><path d="M58 232 Q32 232 32 300 V512 Q32 538 54 538" fill="none" stroke="#22A06B" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#pgz)"></path><rect x="72" y="584" width="216" height="28" rx="14" fill="#D6F2E4" stroke="#22A06B" stroke-width="2"></rect><text x="180" y="603" font-size="13" font-weight="700" fill="#145C3D" text-anchor="middle">With a referral, costs more</text></g>
+<circle cx="180" cy="92" r="42" fill="#E8A08C" opacity="0.25"></circle>
+<circle cx="180" cy="92" r="34" fill="#E8A08C"></circle>
+<circle cx="180" cy="82" r="10" fill="#243746"></circle><path d="M161 112 a19 16 0 0 1 38 0 z" fill="#243746"></path>
+<text x="180" y="150" font-size="16" font-weight="800" fill="#243746" text-anchor="middle">You</text>
+<rect x="50" y="204" width="260" height="60" rx="16" fill="#243746" opacity="0.08"></rect>
+<rect x="50" y="200" width="260" height="60" rx="16" fill="#FFFFFF"></rect>
+<circle cx="92" cy="230" r="19" fill="#164E63"></circle><path d="M92 221 V239 M83 230 H101" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path>
+<text x="122" y="227" font-size="15" font-weight="700" fill="#243746">Primary care physician</text><text x="122" y="245" font-size="12" fill="#5A6973">Your main doctor</text>
+<rect x="50" y="324" width="260" height="60" rx="16" fill="#243746" opacity="0.08"></rect>
+<rect x="50" y="320" width="260" height="60" rx="16" fill="#FFFFFF"></rect>
+<circle cx="92" cy="350" r="19" fill="#22A06B"></circle><path d="M92 360 C79 351 81 340 88 340 C90 340 92 342 92 344 C92 342 94 340 96 340 C103 340 105 351 92 360 Z" fill="#FFFFFF"></path>
+<text x="122" y="342" font-size="15" font-weight="700" fill="#243746">Specialist</text><text x="122" y="359" font-size="12" fill="#5A6973">A doctor who focuses</text><text x="122" y="373" font-size="12" fill="#5A6973">on one area</text>
+<rect x="50" y="512" width="260" height="56" rx="16" fill="#243746" opacity="0.06"></rect>
+<rect x="50" y="508" width="260" height="56" rx="16" fill="#FFFFFF" stroke="#5A6973" stroke-width="2" stroke-dasharray="5 5"></rect>
+<circle cx="92" cy="536" r="17" fill="#5A6973"></circle><text x="92" y="542" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">?</text>
+<text x="122" y="541" font-size="15" font-weight="700" fill="#243746">Out-of-network doctor</text>
+</svg>
+</div>
+</div>
+</div>
+</template>
+</div>
+</template>
+<template id="h2t-tpl-SiteHeader">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; position: relative; z-index: 40">
+<header class="sitehdr" style="position: relative; z-index: 40; background: #FFFFFF; border-bottom: 1px solid #BEC3C5">
+<div class="utilbar" style="background: #EEF1F0; border-bottom: 1px solid #DCE3E1"><div class="utillinks" style="max-width: 1120px; margin: 0 auto; padding: 6px 24px; box-sizing: border-box; display: flex; justify-content: flex-end; gap: 22px; font-size: 13px; font-weight: 600"><a href="Tools.html">Tools</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></div>
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 24px); display: flex; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #243746">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 64 64"><path d="M6 14 H20 L34 32" fill="none" stroke="#2A97A0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 32 H34" fill="none" stroke="#6FAD93" stroke-width="6" stroke-linecap="round"></path><path d="M6 50 H20 L34 32" fill="none" stroke="#E07F66" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M34 32 H52" fill="none" stroke="#1D6A87" stroke-width="7" stroke-linecap="round"></path><circle cx="54" cy="32" r="7" fill="#FFFFFF" stroke="#1D6A87" stroke-width="5"></circle></svg>
+<span style="display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; line-height: 1">Here to There</span><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.32em; color: #5A6973">HEALTHCARE</span></span>
+</a>
+<ul class="navlist" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 2px"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0"><button type="button" class="navbtn" aria-expanded="{{n.open}}" onClick="{{n.toggle}}" style="{{n.style}}">{{n.label}}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{n.chev}}"><path d="M6 9l6 6 6-6"></path></svg></button></li></template></ul>
+<button type="button" class="mmenu-btn" aria-expanded="{{mnav}}" onClick="{{toggleM}}"><template data-sc="if" data-value="{{mnav}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></template><template data-sc="if" data-value="{{mClosed}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></template>{{mLabel}}</button>
+</nav>
+<template data-sc="if" data-value="{{panelOpen}}"><div class="navpanel" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-top: 4px solid {{pn.color}}; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.16)">
+<div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 36px; box-sizing: border-box; display: grid; grid-template-columns: 280px minmax(0, 1fr) 260px; gap: 36px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 16px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul>
+<div><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template></div>
+</div></div></template>
+<template data-sc="if" data-value="{{mnav}}"><div class="msheet" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.18); max-height: calc(100vh - 70px); overflow-y: auto">
+<template data-sc="if" data-value="{{mList}}"><ul style="list-style: none; margin: 0; padding: 8px 0"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0; border-bottom: 1px solid #E4E1DC"><button type="button" onClick="{{n.drill}}" style="font: inherit; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; background: transparent; border: 0; padding: 18px 20px; cursor: pointer; color: #243746"><span aria-hidden="true" style="flex: 0 0 auto; width: 12px; height: 12px; border-radius: 999px; background: {{n.color}}"></span><span style="flex: 1 1 auto; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700">{{n.label}}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></li></template></ul>
+<div class="mutil" style="display: flex; gap: 22px; padding: 14px 20px 20px; font-size: 15px; font-weight: 600"><a href="Tools.html">Tools</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></template>
+<template data-sc="if" data-value="{{mDetail}}"><div style="padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 12px; border-top: 4px solid {{pn.color}}"><button type="button" onClick="{{mBack}}" style="font: inherit; align-self: flex-start; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: #243746; background: transparent; border: 0; padding: 12px 0; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>Back</button><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 15px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><ul style="list-style: none; margin: 0 -14px; padding: 0; display: flex; flex-direction: column"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div></template>
+</div></template>
+</header>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+(function () {
+const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Appeal a Denial", "Write a letter asking your plan to look again.", "AppealLetter.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "", ""], ["What Is Medicare for All?", "", ""]]}];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { nav: '', mnav: false, msec: '' }; }
+  componentDidMount() {
+    this._outside = (e) => {
+      try {
+        const t = e.target;
+        const inside = (e.composedPath ? e.composedPath() : []).some((n) => n && n.classList && n.classList.contains('sitehdr')) || !!(t && t.closest && t.closest('.sitehdr'));
+        if (!inside && (this.state.nav || this.state.mnav)) this.setState({ nav: '', mnav: false, msec: '' });
+      } catch (err) {}
+    };
+    document.addEventListener('click', this._outside);
+  }
+  componentWillUnmount() { try { document.removeEventListener('click', this._outside); } catch (e) {} }
+  renderVals() {
+    const st = this.state;
+    return {
+      navItems: NAV.map((x) => ({
+        label: x.label, color: x.color, open: st.nav === x.key,
+        style: st.nav === x.key ? 'color: ' + x.color + '; border-bottom-color: ' + x.color : '',
+        chev: 'transition: transform .15s ease; transform: rotate(' + (st.nav === x.key ? '180' : '0') + 'deg)',
+        toggle: () => this.setState({ nav: st.nav === x.key ? '' : x.key }),
+        drill: () => this.setState({ msec: x.key })
+      })),
+      panelOpen: !!st.nav, mnav: st.mnav, mList: st.mnav && !st.msec, mDetail: st.mnav && !!st.msec,
+      mLabel: st.mnav ? 'Close' : 'Menu', mClosed: !st.mnav,
+      toggleM: () => this.setState({ mnav: !st.mnav, msec: '' }),
+      mBack: () => this.setState({ msec: '' }),
+      pn: (() => {
+        const x = NAV.find((n) => n.key === (st.nav || st.msec)) || NAV[0];
+        const f = x.feature || [];
+        return { label: x.label, color: x.color, href: x.href, desc: x.desc,
+          links: x.links.map((l) => ({ title: l[0], desc: l[1], href: l[2], live: !!l[2], soon: !l[2], hasDesc: !!l[1] })),
+          hasFeature: !!x.feature, fKicker: f[0], fTitle: f[1], fDesc: f[2], fHref: f[3] };
+      })(),
+    };
+  }
+}
+H2T.define("SiteHeader", Component);
+})();
+</script>
+<script>
+(function () {
+const TYPES = {"hmo": {"name": "HMO", "full": "Health maintenance organization", "blurb": "An HMO keeps you inside a tight network. You pick a main doctor, and they refer you when you need a specialist. The trade off is flexibility: the plan won’t pay for doctors outside the network unless it’s an emergency. But your premiums are usually lower.", "best": "Folks who are happy with one main doctor and want to keep costs down.", "facts": [["Pick a main doctor", "Yes"], ["Referral to see a specialist", "Yes"], ["Out-of-network care", "Emergencies only"], ["Premiums", "Usually lowest"]]}, "epo": {"name": "EPO", "full": "Exclusive provider organization", "blurb": "An EPO also keeps you inside the network, but you can see a specialist without a referral. The trade off is the same as an HMO: outside the network, you’re on your own unless it’s an emergency.", "best": "Folks who want to skip referrals but don’t need doctors outside the network.", "facts": [["Pick a main doctor", "Usually not required"], ["Referral to see a specialist", "No"], ["Out-of-network care", "Emergencies only"], ["Premiums", "Usually low to middle"]]}, "ppo": {"name": "PPO", "full": "Preferred provider organization", "blurb": "A PPO has the most flexibility. You don’t need referrals, and you can see doctors outside the network (you’ll just pay more). But that flexibility comes with a price: premiums are usually higher.", "best": "Folks who want to keep a specific doctor, see specialists freely, or travel a lot.", "facts": [["Pick a main doctor", "No"], ["Referral to see a specialist", "No"], ["Out-of-network care", "Covered, costs more"], ["Premiums", "Usually highest"]]}, "pos": {"name": "POS", "full": "Point of service", "blurb": "A POS is a mix of an HMO and a PPO. Like an HMO, you pick a main doctor who handles referrals. Like a PPO, you can go out of network, as long as you get a referral first. You’ll pay more when you do.", "best": "Folks who mostly stay in network but want a backup option.", "facts": [["Pick a main doctor", "Yes"], ["Referral to see a specialist", "Yes"], ["Out-of-network care", "With a referral, costs more"], ["Premiums", "Usually middle"]]}};
+const ORDER = ['hmo', 'epo', 'ppo', 'pos'];
+const P = { you: [95, 148], main: [295, 96], spec: [295, 216], out: [550, 150], low: [95, 306], lowR: [550, 306], x: [460, 306], top: [550, 96] };
+const SC = [['doc', 'See your main doctor'], ['spec', 'See a specialist'], ['out', 'See an out-of-network doctor'], ['er', 'Go to the ER']];
+function route(t, c) {
+  if (c === 'doc') return [['you', 'main'], 'ok', 'Covered.', 'Your main doctor is in network, so you pay your usual copay.'];
+  if (c === 'spec') return (t === 'hmo' || t === 'pos') ? [['you', 'main', 'spec'], 'ok', 'Covered, after a referral.', 'You see your main doctor first, and they send you to the specialist.'] : [['you', 'spec'], 'ok', 'Covered, no referral needed.', 'You can book the specialist yourself, as long as they’re in network.'];
+  if (c === 'out') {
+    if (t === 'ppo') return [['you', 'low', 'lowR', 'out'], 'more', 'Covered, but you pay more.', 'Your plan still pays part of it, but your share is bigger than in network.'];
+    if (t === 'pos') return [['you', 'main', 'top', 'out'], 'more', 'Covered with a referral, but you pay more.', 'Your main doctor has to send you, and your share is bigger than in network.'];
+    return [['you', 'low', 'x'], 'no', 'Not covered.', 'Outside the network, you’d pay the whole bill yourself.'];
+  }
+  return [['you', 'low', 'lowR', 'out'], 'ok', 'Covered, even out of network.', 'Emergencies are covered at in-network prices, whatever your plan type.'];
+}
+try {
+  if (!document.documentElement.hasAttribute('data-h2t-jump')) {
+    document.documentElement.setAttribute('data-h2t-jump', '1');
+    document.addEventListener('click', function (e) {
+      try {
+        const a = e.target && e.target.closest ? e.target.closest('a[href^="index.html#"]') : null;
+        if (a) sessionStorage.setItem('h2t-jump', (a.getAttribute('href') || '').split('#')[1] || '');
+      } catch (err) {}
+    }, true);
+  }
+} catch (err) {}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { t: 'hmo', c: '', k: 0, n: 0, zoom: false }; this.timer = null; }
+  componentDidMount() {
+    try { const h = (window.location.hash || '').slice(1).toLowerCase(); if (ORDER.indexOf(h) >= 0) this.setState({ t: h }); } catch (e) {}
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  run(t, c) {
+    if (this.timer) clearInterval(this.timer);
+    const pts = route(t, c)[0];
+    this.setState({ t, c, k: 0, n: this.state.n + 1 });
+    let k = 0;
+    this.timer = setInterval(() => {
+      k += 1;
+      if (k >= pts.length) { clearInterval(this.timer); this.timer = null; return; }
+      this.setState({ k });
+    }, 650);
+  }
+  renderVals() {
+    const st = this.state, k = st.t, c = TYPES[k];
+    const tabs = ORDER.map((id) => ({
+      name: TYPES[id].name, on: id === k ? 'true' : 'false', pick: () => this.setState({ t: id, c: '', n: st.n + 1 }),
+      style: id === k ? 'background: #164E63; color: #FFFFFF; border: 2px solid #164E63' : 'background: #FFFFFF; color: #164E63; border: 2px solid #A4ABB0'
+    }));
+    const show = (b) => 'opacity: ' + (b ? 1 : 0);
+    const r = st.c ? route(k, st.c) : null;
+    const pts = r ? r[0] : ['you'];
+    const at = pts[Math.min(st.k, pts.length - 1)];
+    const done = r && st.k >= pts.length - 1;
+    const dest = r ? pts[pts.length - 1] : '';
+    const hc = (node) => (done && dest === node) ? (r[1] === 'no' ? '#B3261E' : '#E8A08C') : (node === 'out' ? '#5A6973' : '#164E63');
+    const tone = r ? r[1] : 'ok';
+    const bg = { ok: 'background: #DCEFEB; color: #243746', more: 'background: #EDEDEB; color: #243746', no: 'background: #FBEAEA; color: #243746' }[tone];
+    return {
+      tabs,
+      o: { direct: show(k === 'epo' || k === 'ppo'), referral: show(k === 'hmo' || k === 'pos'), outYes: show(k === 'ppo'), outNo: show(k === 'hmo' || k === 'epo'), outRef: show(k === 'pos') },
+      hl: { main: hc('main'), spec: hc('spec'), out: hc('out') },
+      dot: 'transform: translate(' + P[at][0] + 'px, ' + P[at][1] + 'px)',
+      diagramLabel: c.name + ' network diagram',
+      zoom: st.zoom, openZoom: () => this.setState({ zoom: true }), closeZoom: () => this.setState({ zoom: false }),
+      drawAnim: 'animation: ' + (st.n % 2 ? 'drawA' : 'drawB') + ' .7s ease-out both',
+      scen: SC.map(([id, label]) => ({ label, on: st.c === id ? 'true' : 'false', go: () => this.run(k, id), style: st.c === id ? 'background: #243746; color: #FFFFFF; border: 2px solid #243746' : 'background: #FFFFFF; color: #243746; border: 2px solid #A4ABB0' })),
+      hasResult: !!done,
+      result: r ? { head: r[2], body: r[3] } : { head: '', body: '' },
+      resultStyle: bg + '; border-radius: 10px; padding: 12px 14px; font-size: 16px; line-height: 1.5; animation: ' + (st.n % 2 ? 'rIn' : 'rIn2') + ' .35s ease both',
+      cur: { name: c.name, full: c.full, blurb: c.blurb, best: c.best, facts: c.facts.map(([a, b]) => ({ k: a, v: b })) }
+    };
+  }
+}
+H2T.mount(Component);
+})();
+</script>
+</body>
+</html>

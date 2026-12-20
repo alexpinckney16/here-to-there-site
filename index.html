@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Here to There</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#164E63}a:hover{color:#1C4557}
+
+.menu{position:relative}
+.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer;user-select:none}
+.menu-btn:hover{background:#EDEDEB}
+.menu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.menu[open] .menu-btn{background:#243746;color:#FFFFFF}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:240px;max-width:calc(100vw - 48px);background:#FFFFFF;border:1px solid #BEC3C5;border-radius:16px;box-shadow:0 14px 34px rgba(42,36,32,0.16);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:30}
+.menu-link{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;color:#243746;text-decoration:none}
+.menu-link:hover{background:#EDEDEB;color:#243746}
+.navpill{transition:filter .15s ease, box-shadow .15s ease}.navpill:hover{filter:brightness(0.95);box-shadow:0 2px 6px rgba(42,36,32,0.12)}.navpill:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.utillinks a{color:#243746;text-decoration:none;padding:4px 0}.utillinks a:hover{text-decoration:underline}
+.mutil a{color:#164E63}
+.navbtn{font:inherit;font-size:15px;font-weight:600;color:#243746;background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 10px 9px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;white-space:nowrap}
+.navbtn:hover{color:#164E63;background:#F3F5F4}
+.navbtn:focus-visible,.mmenu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.panlink:hover{background:#F3F5F4}.panfeat:hover{filter:brightness(1.08)}
+.mmenu-btn{display:none;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer}
+@media (max-width: 960px){.navlist,.utilbar,.navpanel{display:none !important}.mmenu-btn{display:inline-flex}}
+@media (min-width: 961px){.msheet{display:none !important}}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+section{scroll-margin-top:24px}
+.chk path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .35s ease .05s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.chk path{animation:none;stroke-dashoffset:0}}
+.route .ln{stroke-dasharray:1;animation:routeDraw 1.1s ease-out both}
+.route .ln2{animation-delay:.9s}
+.route .end{animation:endPop .45s ease-out 1.6s both}
+@keyframes routeDraw{from{stroke-dashoffset:1}}
+@keyframes endPop{from{opacity:0}}
+.cardpart{transition:background .15s ease,border-color .15s ease}
+.cardpart:hover{background:#FCEEE9}
+.tryit svg{animation:tapNudge 1.6s ease-in-out 1.2s 3}
+@keyframes tapNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion: reduce){.tryit svg{animation:none}}
+.cardpart:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.doclink{transition:box-shadow .15s ease,transform .15s ease}
+.doclink:hover{box-shadow:0 6px 16px rgba(42,36,32,0.12)}
+.userow:hover{background:#EEF3F0}
+.mtabs{display:none}
+@media (max-width: 700px){
+.route{display:none}
+.mtabs{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;z-index:20;background:#FFFFFF;margin:-24px -16px -8px;padding:10px 8px 0;border-top:1px solid #DCE3E1;border-bottom:1px solid #BEC3C5;box-shadow:0 6px 14px rgba(36,55,70,0.10)}
+.mtabs-label{margin:0;padding:0 8px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#5A6973}
+.mtabrow{display:flex;gap:4px}
+.mtab{flex:1 1 0;min-width:0;font:inherit;font-size:13px;line-height:1.2;font-weight:600;color:#243746;background:transparent;border:0;border-bottom:3px solid transparent;padding:4px 2px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;text-align:center;cursor:pointer;min-height:64px}
+.mtab .ico{display:flex;align-items:center;justify-content:center;width:44px;height:34px;border-radius:12px;background:#E6EDEB;color:#243746}
+.mtab:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.home:not(.tab-router) #router,.home:not(.tab-use) #use,.home:not(.tab-documents) #documents,.home:not(.tab-basics) #basics,.home:not(.tab-basics) .p101{display:none !important}
+#router{margin-top:0 !important}
+}
+.docrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.swipehint{display:none}
+@media (max-width: 700px){
+.docrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:4px 16px 12px;scroll-padding:0 16px}
+.docrow > a{flex:0 0 78%;scroll-snap-align:start}
+.swipehint{display:block}
+}
+@media (prefers-reduced-motion: reduce){.route .ln,.route .end{animation:none}.doclink{transition:none}}
+
+.guide-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;align-items:start}
+.guide-rail{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px}
+.rail-list{position:relative;display:flex;flex-direction:column;gap:2px}
+.rail-list::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:4px;border-radius:4px;background:#BEC3C5}
+.rail-btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;font-size:15px;padding:10px 8px 10px 4px;border:0;background:transparent;cursor:pointer;border-radius:10px}
+.rail-btn:hover{background:#EDEDEB}
+.rail-dot{flex:0 0 auto;box-sizing:border-box;border-radius:999px}
+.rail-mobile{display:none}
+@media (max-width: 860px){
+.guide-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+.guide-rail{display:none}
+.rail-mobile{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;z-index:5;background:#FAF9F6;padding:10px 0 4px;border-bottom:1px solid #BEC3C5;margin:0 -24px;padding-left:24px;padding-right:24px}
+.rail-mobile-line{position:relative;display:flex;justify-content:space-between}
+.rail-mobile-line::before{content:"";position:absolute;left:22px;right:22px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:#BEC3C5}
+.rail-mobile-btn{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;cursor:pointer}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="h2t-root"></div>
+<template id="h2t-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; background: #FAF9F6; min-height: 100vh">
+<dc-import name="SiteHeader" hint-size="100%,110px"></dc-import>
+<main class="{{homeClass}}" style="max-width: 1120px; margin: 0 auto; padding: clamp(28px, 6vw, 56px) clamp(16px, 4vw, 24px) 80px; display: flex; flex-direction: column; gap: clamp(48px, 9vw, 72px)">
+<section id="intro" style="background: #164E63; color: #FFFFFF; border-radius: 24px; padding: clamp(28px, 6vw, 48px) clamp(20px, 5vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 32px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: clamp(34px, 8vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Healthcare, from here to there</h1>
+<p style="margin: 0; max-width: 760px; font-size: clamp(17px, 4.2vw, 20px); line-height: 1.55; color: #E3EAEC">Plain-English guides that meet you where you are and walk you through what comes next, like picking a plan, reading your bill, understanding drug costs, and much more.</p>
+</div>
+<svg class="route" role="img" aria-label="Three paths, a new job, turning 65 and a confusing bill, coming together into one line" viewBox="0 0 440 260" style="width: 100%; max-width: 460px; height: auto; justify-self: center">
+<path class="ln" pathLength="1" d="M150 50 H215 L300 130" fill="none" stroke="#5CC3CB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+<path class="ln" pathLength="1" d="M150 130 H300" fill="none" stroke="#9FD3BD" stroke-width="12" stroke-linecap="round"></path>
+<path class="ln" pathLength="1" d="M150 210 H215 L300 130" fill="none" stroke="#F2A28C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+<path class="ln ln2" pathLength="1" d="M300 130 H392" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"></path>
+<circle cx="150" cy="50" r="9" fill="#5CC3CB"></circle>
+<circle cx="150" cy="130" r="9" fill="#9FD3BD"></circle>
+<circle cx="150" cy="210" r="9" fill="#F2A28C"></circle>
+<circle class="end" cx="408" cy="130" r="16" fill="#164E63" stroke="#FFFFFF" stroke-width="9"></circle>
+<text x="132" y="56" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E3EAEC">A new job</text>
+<text x="132" y="136" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E3EAEC">Turning 65</text>
+<text x="132" y="216" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E3EAEC">A confusing bill</text>
+</svg>
+</section>
+
+<div class="mtabs"><p class="mtabs-label" id="mtabs-label">Explore the site</p><div class="mtabrow" role="tablist" aria-labelledby="mtabs-label"><button type="button" role="tab" class="mtab" aria-selected="{{t_router.on}}" onClick="{{t_router.go}}" style="{{t_router.style}}"><span class="ico" style="{{t_router.ico}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 10h8M8 14h5"></path></svg></span>{{t_router.label}}</button><button type="button" role="tab" class="mtab" aria-selected="{{t_use.on}}" onClick="{{t_use.go}}" style="{{t_use.style}}"><span class="ico" style="{{t_use.ico}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a5 5 0 0 0 10 0V3"></path><path d="M11 13v2a5 5 0 0 0 10 0v-2"></path></svg></span>{{t_use.label}}</button><button type="button" role="tab" class="mtab" aria-selected="{{t_documents.on}}" onClick="{{t_documents.go}}" style="{{t_documents.style}}"><span class="ico" style="{{t_documents.ico}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span>{{t_documents.label}}</button><button type="button" role="tab" class="mtab" aria-selected="{{t_basics.on}}" onClick="{{t_basics.go}}" style="{{t_basics.style}}"><span class="ico" style="{{t_basics.ico}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"></path><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"></path></svg></span>{{t_basics.label}}</button></div></div>
+
+<section id="router" style="display: flex; flex-direction: column; gap: 28px; margin-top: -24px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px">
+<template data-sc="if" data-value="{{canBack}}"><button type="button" onClick="{{back}}" style="font: inherit; font-size: 15px; font-weight: 600; color: #164E63; background: transparent; border: 0; padding: 12px 0; cursor: pointer">← Back</button></template>
+<template data-sc="if" data-value="{{noBack}}"><span style="display: flex; align-items: center; gap: 12px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #164E63">Get covered</span><span style="font-size: 13px; font-weight: 700; color: #FFFFFF; background: #164E63; border-radius: 999px; padding: 5px 12px">Quiz · 3 quick steps</span></span></template>
+<span style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #5A6973">{{stepLabel}}<span aria-hidden="true" style="display: flex; gap: 6px"><template data-sc="for" data-list="{{dots}}" data-as="d"><span style="{{d.style}}"></span></template></span></span>
+</div>
+
+<template data-sc="if" data-value="{{s0}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; font-weight: 700">Figure out which health plan to pick</h2>
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: #243746">Step 1: Choose what’s changing for you.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
+<button type="button" onClick="{{pickWork}}" style="font: inherit; width: 100%; display: flex; align-items: center; gap: 16px; text-align: left; padding: clamp(16px, 4vw, 22px) clamp(16px, 4vw, 24px); border-radius: 14px; cursor: pointer; background: #D3E3EC; border: 2px solid #9EAFBA"><span aria-hidden="true" style="{{rWork.style}}"><template data-sc="if" data-value="{{rWork.on}}"><svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></template></span><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700; color: #243746">Something with work or money</span><span style="font-size: 15px; line-height: 1.55; color: #4F5E69">A job offer, losing a job, working for yourself, a pay cut</span></span></button>
+<button type="button" onClick="{{pickLife}}" style="font: inherit; width: 100%; display: flex; align-items: center; gap: 16px; text-align: left; padding: clamp(16px, 4vw, 22px) clamp(16px, 4vw, 24px); border-radius: 14px; cursor: pointer; background: #D3E3EC; border: 2px solid #9EAFBA"><span aria-hidden="true" style="{{rLife.style}}"><template data-sc="if" data-value="{{rLife.on}}"><svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></template></span><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700; color: #243746">A big life change</span><span style="font-size: 15px; line-height: 1.55; color: #4F5E69">Turning 26 or 65, a baby, getting married or divorced</span></span></button>
+</div>
+<p style="margin: 0; font-size: 15px; color: #4F5E69">If neither one fits, <a href="MedicaidTool.html">try the coverage checker</a>, or <a href="GetCovered.html">browse every coverage guide</a>.</p>
+</template>
+
+<template data-sc="if" data-value="{{s1}}">
+<h2 style="margin: 0; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; font-weight: 700">Figure out which health plan to pick</h2>
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: #243746">Step 2: Pick the one closest to your situation.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
+<template data-sc="for" data-list="{{choices}}" data-as="t">
+<button type="button" onClick="{{t.pick}}" style="font: inherit; width: 100%; display: flex; align-items: center; gap: 16px; text-align: left; padding: clamp(16px, 4vw, 22px) clamp(16px, 4vw, 24px); border-radius: 14px; cursor: pointer; background: #D3E3EC; border: 2px solid #9EAFBA"><span aria-hidden="true" style="{{t.r.style}}"><template data-sc="if" data-value="{{t.r.on}}"><svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></template></span><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700; color: #243746">{{t.label}}</span><span style="font-size: 15px; line-height: 1.55; color: #4F5E69">{{t.hint}}</span></span></button>
+</template>
+</div>
+</template>
+
+<template data-sc="if" data-value="{{s2}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; font-weight: 700">{{routeTitle}}</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4F5E69">{{routeLead}}</p>
+</div>
+<div style="overflow-x: auto"><div style="display: flex; align-items: center; min-width: 680px">
+<div style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; width: 200px">
+<span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; text-align: right"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #164E63">You’re here</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.25">{{routeStart}}</span></span>
+<span aria-hidden="true" style="flex: 0 0 auto; width: 34px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 8px solid #243746; background: #FFFFFF"></span>
+</div>
+<span aria-hidden="true" style="flex: 0 0 36px; height: 6px; background: #243746"></span>
+<div style="position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="{{trunk}}"></span>
+<template data-sc="for" data-list="{{routes}}" data-as="r">
+<div style="display: flex; align-items: center; height: 112px">
+<span aria-hidden="true" style="position: relative; flex: 0 0 64px; height: 8px; border-radius: 0 4px 4px 0; background: {{r.color}}"><span style="{{r.dot}}"></span></span>
+<div style="flex: 1 1 auto; min-width: 0; margin-left: 18px; height: 100%; box-sizing: border-box; border: 2px solid #BEC3C5; border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700">{{r.name}}</span><span style="font-size: 15px; line-height: 1.45; color: #4F5E69">{{r.desc}}</span></span>
+<a href="{{r.href}}" style="flex: 0 0 auto; font-size: 15px; font-weight: 600; color: #164E63; padding: 12px 0">Read the guide →</a>
+</div>
+</div>
+</template>
+</div>
+</div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<template data-sc="if" data-value="{{isFork}}"><a href="{{forkHref}}" style="text-decoration: none; color: #FFFFFF; background: #243746; border-radius: 999px; padding: 14px 22px; font-size: 16px; font-weight: 600">Compare them side by side →</a></template>
+<button type="button" onClick="{{restart}}" style="font: inherit; font-size: 15px; font-weight: 600; color: #164E63; background: transparent; border: 0; padding: 12px 0; cursor: pointer">Start over</button>
+</div>
+</template>
+</section>
+
+<section id="use" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4E7064">Use your coverage</p>
+<h2 style="margin: 0; font-size: clamp(26px, 6vw, 34px); font-weight: 700; color: #243746">Get help with what just happened.</h2>
+</div>
+<div style="background: #FFFFFF; border: 2px solid #C2D5CC; border-radius: 20px; padding: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 4px"><a href="MomentDoctor.html" class="userow" style="text-decoration: none; color: #243746; display: flex; align-items: center; gap: 14px; padding: 16px clamp(12px, 3vw, 20px); border-radius: 14px"><span aria-hidden="true" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; background: #C2D5CC; color: #2F4F45; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a5 5 0 0 0 10 0V3"></path><path d="M11 13v2a5 5 0 0 0 10 0v-2"></path><circle cx="21" cy="11" r="1.5"></circle></svg></span><span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700">At the Doctor</span><span style="font-size: 15px; line-height: 1.5; color: #445761">Referrals, networks, and what a visit will cost.</span></span><span aria-hidden="true" style="flex: 0 0 auto; font-size: 20px; font-weight: 600; color: #4E7064">→</span></a><a href="MomentPharmacy.html" class="userow" style="text-decoration: none; color: #243746; display: flex; align-items: center; gap: 14px; padding: 16px clamp(12px, 3vw, 20px); border-radius: 14px"><span aria-hidden="true" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; background: #C2D5CC; color: #2F4F45; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"></rect><path d="M9.5 8.5l5 7"></path></svg></span><span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700">At the Pharmacy</span><span style="font-size: 15px; line-height: 1.5; color: #445761">Why a drug costs what it does, and how to pay less.</span></span><span aria-hidden="true" style="flex: 0 0 auto; font-size: 20px; font-weight: 600; color: #4E7064">→</span></a><a href="MomentBill.html" class="userow" style="text-decoration: none; color: #243746; display: flex; align-items: center; gap: 14px; padding: 16px clamp(12px, 3vw, 20px); border-radius: 14px"><span aria-hidden="true" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; background: #C2D5CC; color: #2F4F45; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span><span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700">Paying the Bill</span><span style="font-size: 15px; line-height: 1.5; color: #445761">Reading a bill, spotting mistakes, and pushing back.</span></span><span aria-hidden="true" style="flex: 0 0 auto; font-size: 20px; font-weight: 600; color: #4E7064">→</span></a><a href="AppealLetter.html" class="userow" style="text-decoration: none; color: #243746; display: flex; align-items: center; gap: 14px; padding: 16px clamp(12px, 3vw, 20px); border-radius: 14px"><span aria-hidden="true" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; background: #C2D5CC; color: #2F4F45; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg></span><span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700">Appeal a Denial</span><span style="font-size: 15px; line-height: 1.5; color: #445761">Write a letter asking your plan to look again.</span></span><span aria-hidden="true" style="flex: 0 0 auto; font-size: 20px; font-weight: 600; color: #4E7064">→</span></a></div>
+<a href="UseCoverage.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; color: #164E63; padding: 12px 0">See everything in Use Your Coverage →</a>
+</section>
+
+<section id="documents" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A8513A">Decoding healthcare documents</p>
+<h2 style="margin: 0; font-size: clamp(26px, 6vw, 34px); font-weight: 700; color: #243746">Make sense of the paperwork.</h2>
+</div>
+<p class="swipehint" aria-hidden="true" style="margin: 0; font-size: 14px; font-weight: 600; color: #8F4330">Swipe to see more →</p>
+<div class="docrow" role="list" aria-label="Healthcare documents"><a role="listitem" href="BillAndEob.html" class="doclink" style="text-decoration: none; color: #243746; background: #F6E3DC; border-radius: 16px; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="display: flex; flex-direction: column; gap: 7px; height: 128px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E2BFB3; border-radius: 10px; padding: 16px 18px; overflow: hidden"><span style="display: block; height: 10px; width: 45%; border-radius: 3px; background: #E8A08C"></span><span style="display: flex; justify-content: space-between"><span style="display: block; height: 6px; width: 55%; border-radius: 3px; background: #E4E1DC"></span><span style="display: block; height: 6px; width: 18%; border-radius: 3px; background: #E4E1DC"></span></span><span style="display: flex; justify-content: space-between"><span style="display: block; height: 6px; width: 48%; border-radius: 3px; background: #E4E1DC"></span><span style="display: block; height: 6px; width: 18%; border-radius: 3px; background: #E4E1DC"></span></span><span style="display: flex; justify-content: space-between"><span style="display: block; height: 6px; width: 60%; border-radius: 3px; background: #E4E1DC"></span><span style="display: block; height: 6px; width: 18%; border-radius: 3px; background: #E4E1DC"></span></span><span style="display: flex; justify-content: space-between; border-top: 1px solid #C9C4BD; padding-top: 7px"><span style="display: block; height: 8px; width: 30%; border-radius: 3px; background: #243746"></span><span style="display: block; height: 8px; width: 22%; border-radius: 3px; background: #243746"></span></span></span><span style="display: flex; flex-direction: column; gap: 4px; padding: 0 6px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 700">Your Medical Bill and EOB</span><span style="font-size: 15px; font-weight: 600; color: #8F4330">Decode it →</span></span></a><a role="listitem" href="PlanSummary.html" class="doclink" style="text-decoration: none; color: #243746; background: #F6E3DC; border-radius: 16px; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="display: flex; flex-direction: column; gap: 7px; height: 128px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E2BFB3; border-radius: 10px; padding: 16px 18px; overflow: hidden"><span style="display: block; height: 10px; width: 60%; border-radius: 3px; background: #164E63"></span><span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px"><span style="display: block; height: 14px; border-radius: 3px; background: #C9C4BD"></span><span style="display: block; height: 14px; border-radius: 3px; background: #C9C4BD"></span><span style="display: block; height: 14px; border-radius: 3px; background: #C9C4BD"></span><span style="display: block; height: 14px; border-radius: 3px; background: #E4E1DC"></span><span style="display: block; height: 14px; border-radius: 3px; background: #E4E1DC"></span><span style="display: block; height: 14px; border-radius: 3px; background: #E4E1DC"></span><span style="display: block; height: 14px; border-radius: 3px; background: #E4E1DC"></span><span style="display: block; height: 14px; border-radius: 3px; background: #E4E1DC"></span><span style="display: block; height: 14px; border-radius: 3px; background: #E4E1DC"></span></span></span><span style="display: flex; flex-direction: column; gap: 4px; padding: 0 6px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 700">Your Plan Summary</span><span style="font-size: 15px; font-weight: 600; color: #8F4330">Decode it →</span></span></a><a role="listitem" href="DenialLetter.html" class="doclink" style="text-decoration: none; color: #243746; background: #F6E3DC; border-radius: 16px; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="display: flex; flex-direction: column; gap: 7px; height: 128px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E2BFB3; border-radius: 10px; padding: 16px 18px; overflow: hidden"><span style="display: block; height: 10px; width: 35%; border-radius: 3px; background: #243746"></span><span style="display: block; height: 6px; width: 80%; border-radius: 3px; background: #E4E1DC"></span><span style="display: block; height: 6px; width: 70%; border-radius: 3px; background: #E4E1DC"></span><span style="align-self: flex-end; margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #8F4330; border: 2px solid #8F4330; border-radius: 4px; padding: 2px 7px; transform: rotate(-6deg)">DENIED</span><span style="display: block; height: 6px; width: 60%; border-radius: 3px; background: #E4E1DC"></span></span><span style="display: flex; flex-direction: column; gap: 4px; padding: 0 6px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 700">A Denial Letter</span><span style="font-size: 15px; font-weight: 600; color: #8F4330">Decode it →</span></span></a></div>
+<div style="background: #F6E3DC; border: 2px solid #E2BFB3; border-radius: 24px; padding: clamp(16px, 4vw, 32px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px; align-items: center">
+<div style="justify-self: center; width: 100%; max-width: 440px; box-sizing: border-box; background: #FFFFFF; border-radius: 18px; box-shadow: 0 10px 28px rgba(42,36,32,0.14); padding: clamp(16px, 4vw, 24px); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 8px; background: #164E63"></span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; color: #243746">Sample Health Plan</span></span>
+<button type="button" class="cardpart" aria-pressed="{{aType}}" onClick="{{pickType}}" onMouseEnter="{{pickType}}" onFocus="{{pickType}}" style="{{pType}}"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6973">Plan type</span><span style="font-size: 16px; font-weight: 600; color: #243746">PPO</span></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 10px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6973">Member</span><span style="font-size: 16px; font-weight: 600; color: #243746">Jordan Rivera</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" class="cardpart" aria-pressed="{{aMember}}" onClick="{{pickMember}}" onMouseEnter="{{pickMember}}" onFocus="{{pickMember}}" style="{{pMember}}"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6973">Member ID</span><span style="font-size: 16px; font-weight: 600; color: #243746">XKM 4821 0397</span></button>
+<button type="button" class="cardpart" aria-pressed="{{aGroup}}" onClick="{{pickGroup}}" onMouseEnter="{{pickGroup}}" onFocus="{{pickGroup}}" style="{{pGroup}}"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6973">Group</span><span style="font-size: 16px; font-weight: 600; color: #243746">0082741</span></button>
+</div>
+<button type="button" class="cardpart" aria-pressed="{{aCopays}}" onClick="{{pickCopays}}" onMouseEnter="{{pickCopays}}" onFocus="{{pickCopays}}" style="{{pCopays}}"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6973">Copays</span><span style="font-size: 16px; font-weight: 600; color: #243746">Primary care $25 · Specialist $50 · ER $250</span></button>
+<button type="button" class="cardpart" aria-pressed="{{aRx}}" onClick="{{pickRx}}" onMouseEnter="{{pickRx}}" onFocus="{{pickRx}}" style="{{pRx}}"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6973">Rx BIN · PCN</span><span style="font-size: 16px; font-weight: 600; color: #243746">610014 · ADV</span></button>
+</div>
+<div aria-live="polite" style="display: flex; flex-direction: column; gap: 12px; max-width: 460px">
+<p class="tryit" style="margin: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #8F4330; color: #FFFFFF; border-radius: 999px; padding: 10px 18px 10px 14px; font-size: 16px; font-weight: 700"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"></path><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"></path><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L3.6 15a1.5 1.5 0 0 1 2.3-1.9L9 15.5"></path></svg>Try it: tap any part of the card</p>
+<h3 style="margin: 0; font-size: clamp(24px, 5.5vw, 30px); line-height: 1.15; font-weight: 700; color: #243746">{{cur.name}}</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #38424D">{{cur.desc}}</p>
+<a href="InsuranceCard.html" style="align-self: flex-start; text-decoration: none; color: #FFFFFF; background: #243746; border-radius: 999px; padding: 14px 22px; font-size: 16px; font-weight: 600; margin-top: 6px">Decode the whole card →</a>
+</div>
+</div>
+<a href="DecodeDocuments.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; color: #164E63; padding: 12px 0">See everything in Decode Your Documents →</a>
+</section>
+
+<section id="basics" style="background: #277E86; color: #FFFFFF; border-radius: 24px; padding: clamp(24px, 5vw, 36px) clamp(20px, 5vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 28px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">Learn the basics</p>
+<h2 style="margin: 0; font-size: clamp(26px, 6vw, 34px); font-weight: 700; color: #FFFFFF">Start here if you’re new to all this.</h2>
+<a href="LearnBasics.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; color: #FFFFFF; padding: 12px 0">See everything in Learn the Basics →</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px"><a href="PlanTypes.html" style="text-decoration: none; color: #FFFFFF; border: 2px solid rgba(255,255,255,0.55); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700">Health Plan Types →</span><span style="font-size: 15px; line-height: 1.5; color: #FFFFFF">Learn the difference between HMOs, PPOs, EPOs and POS plans.</span></a><a href="Glossary.html" style="text-decoration: none; color: #FFFFFF; border: 2px solid rgba(255,255,255,0.55); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700">Glossary →</span><span style="font-size: 15px; line-height: 1.5; color: #FFFFFF">Every term on this site, in plain words.</span></a></div>
+</section>
+
+<a class="p101" href="Policy101.html" style="text-decoration: none; color: #FFFFFF; background: #243746; border-radius: 16px; padding: clamp(22px, 5vw, 28px) clamp(20px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #E5E7E9">Just curious?</span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 700">Health Policy 101: How the System Works</span>
+</span>
+<span style="font-weight: 600; font-size: 16px">Explore →</span>
+</a>
+</main>
+</div>
+</template>
+<template id="h2t-tpl-SiteHeader">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; position: relative; z-index: 40">
+<header class="sitehdr" style="position: relative; z-index: 40; background: #FFFFFF; border-bottom: 1px solid #BEC3C5">
+<div class="utilbar" style="background: #EEF1F0; border-bottom: 1px solid #DCE3E1"><div class="utillinks" style="max-width: 1120px; margin: 0 auto; padding: 6px 24px; box-sizing: border-box; display: flex; justify-content: flex-end; gap: 22px; font-size: 13px; font-weight: 600"><a href="Tools.html">Tools</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></div>
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 24px); display: flex; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #243746">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 64 64"><path d="M6 14 H20 L34 32" fill="none" stroke="#2A97A0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 32 H34" fill="none" stroke="#6FAD93" stroke-width="6" stroke-linecap="round"></path><path d="M6 50 H20 L34 32" fill="none" stroke="#E07F66" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M34 32 H52" fill="none" stroke="#1D6A87" stroke-width="7" stroke-linecap="round"></path><circle cx="54" cy="32" r="7" fill="#FFFFFF" stroke="#1D6A87" stroke-width="5"></circle></svg>
+<span style="display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; line-height: 1">Here to There</span><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.32em; color: #5A6973">HEALTHCARE</span></span>
+</a>
+<ul class="navlist" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 2px"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0"><button type="button" class="navbtn" aria-expanded="{{n.open}}" onClick="{{n.toggle}}" style="{{n.style}}">{{n.label}}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{n.chev}}"><path d="M6 9l6 6 6-6"></path></svg></button></li></template></ul>
+<button type="button" class="mmenu-btn" aria-expanded="{{mnav}}" onClick="{{toggleM}}"><template data-sc="if" data-value="{{mnav}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></template><template data-sc="if" data-value="{{mClosed}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></template>{{mLabel}}</button>
+</nav>
+<template data-sc="if" data-value="{{panelOpen}}"><div class="navpanel" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-top: 4px solid {{pn.color}}; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.16)">
+<div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 36px; box-sizing: border-box; display: grid; grid-template-columns: 280px minmax(0, 1fr) 260px; gap: 36px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 16px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul>
+<div><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template></div>
+</div></div></template>
+<template data-sc="if" data-value="{{mnav}}"><div class="msheet" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.18); max-height: calc(100vh - 70px); overflow-y: auto">
+<template data-sc="if" data-value="{{mList}}"><ul style="list-style: none; margin: 0; padding: 8px 0"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0; border-bottom: 1px solid #E4E1DC"><button type="button" onClick="{{n.drill}}" style="font: inherit; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; background: transparent; border: 0; padding: 18px 20px; cursor: pointer; color: #243746"><span aria-hidden="true" style="flex: 0 0 auto; width: 12px; height: 12px; border-radius: 999px; background: {{n.color}}"></span><span style="flex: 1 1 auto; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700">{{n.label}}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></li></template></ul>
+<div class="mutil" style="display: flex; gap: 22px; padding: 14px 20px 20px; font-size: 15px; font-weight: 600"><a href="Tools.html">Tools</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></template>
+<template data-sc="if" data-value="{{mDetail}}"><div style="padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 12px; border-top: 4px solid {{pn.color}}"><button type="button" onClick="{{mBack}}" style="font: inherit; align-self: flex-start; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: #243746; background: transparent; border: 0; padding: 12px 0; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>Back</button><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 15px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><ul style="list-style: none; margin: 0 -14px; padding: 0; display: flex; flex-direction: column"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div></template>
+</div></template>
+</header>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+(function () {
+const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Appeal a Denial", "Write a letter asking your plan to look again.", "AppealLetter.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "", ""], ["What Is Medicare for All?", "", ""]]}];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { nav: '', mnav: false, msec: '' }; }
+  componentDidMount() {
+    this._outside = (e) => {
+      try {
+        const t = e.target;
+        const inside = (e.composedPath ? e.composedPath() : []).some((n) => n && n.classList && n.classList.contains('sitehdr')) || !!(t && t.closest && t.closest('.sitehdr'));
+        if (!inside && (this.state.nav || this.state.mnav)) this.setState({ nav: '', mnav: false, msec: '' });
+      } catch (err) {}
+    };
+    document.addEventListener('click', this._outside);
+  }
+  componentWillUnmount() { try { document.removeEventListener('click', this._outside); } catch (e) {} }
+  renderVals() {
+    const st = this.state;
+    return {
+      navItems: NAV.map((x) => ({
+        label: x.label, color: x.color, open: st.nav === x.key,
+        style: st.nav === x.key ? 'color: ' + x.color + '; border-bottom-color: ' + x.color : '',
+        chev: 'transition: transform .15s ease; transform: rotate(' + (st.nav === x.key ? '180' : '0') + 'deg)',
+        toggle: () => this.setState({ nav: st.nav === x.key ? '' : x.key }),
+        drill: () => this.setState({ msec: x.key })
+      })),
+      panelOpen: !!st.nav, mnav: st.mnav, mList: st.mnav && !st.msec, mDetail: st.mnav && !!st.msec,
+      mLabel: st.mnav ? 'Close' : 'Menu', mClosed: !st.mnav,
+      toggleM: () => this.setState({ mnav: !st.mnav, msec: '' }),
+      mBack: () => this.setState({ msec: '' }),
+      pn: (() => {
+        const x = NAV.find((n) => n.key === (st.nav || st.msec)) || NAV[0];
+        const f = x.feature || [];
+        return { label: x.label, color: x.color, href: x.href, desc: x.desc,
+          links: x.links.map((l) => ({ title: l[0], desc: l[1], href: l[2], live: !!l[2], soon: !l[2], hasDesc: !!l[1] })),
+          hasFeature: !!x.feature, fKicker: f[0], fTitle: f[1], fDesc: f[2], fHref: f[3] };
+      })(),
+    };
+  }
+}
+H2T.define("SiteHeader", Component);
+})();
+</script>
+<script>
+(function () {
+const SITS = [{"label": "My job offers insurance", "href": "EmployerJourneySubway.html", "fork": false, "paths": ["A job plan"], "hint": "Choosing between the plans your job offers", "group": "Work and money", "icon": "job"}, {"label": "I lost or left my job", "href": "V2ForkLeavingJob.html", "fork": true, "paths": ["COBRA", "The Marketplace", "Medicaid", "A job plan"], "hint": "Staying covered between jobs", "group": "Work and money", "icon": "lost"}, {"label": "I don\u2019t get insurance at work", "href": "V2ForkMarketplaceMedicaid.html", "fork": true, "paths": ["The Marketplace", "Medicaid"], "hint": "Self-employed, part-time, or gig work", "group": "Work and money", "icon": "self"}, {"label": "My income dropped", "href": "V2ForkMarketplaceMedicaid.html", "fork": true, "paths": ["The Marketplace", "Medicaid"], "hint": "You may qualify for more help", "group": "Work and money", "icon": "income"}, {"label": "I\u2019m turning 26", "href": "V2ForkTurning26.html", "fork": true, "paths": ["A job plan", "The Marketplace", "Medicaid"], "hint": "Coming off a parent\u2019s plan", "group": "Life changes", "icon": "t26"}, {"label": "I\u2019m pregnant or having a baby", "href": "V2ForkBaby.html", "fork": true, "paths": ["A job plan", "The Marketplace", "Medicaid"], "hint": "Covering you and your new baby", "group": "Life changes", "icon": "baby"}, {"label": "I\u2019m getting married or divorced", "href": "V2ForkMarriage.html", "fork": true, "paths": ["A job plan", "The Marketplace"], "hint": "One plan or two", "group": "Life changes", "icon": "rings"}, {"label": "I\u2019m turning 65", "href": "V2ForkTurning65.html", "fork": true, "paths": ["Medicare", "A job plan"], "hint": "Starting Medicare", "group": "Life changes", "icon": "t65"}];
+const OPT = {"A job plan": ["A Job Plan", "If a job, yours or a spouse\u2019s, offers insurance, start here.", "#164E63", "EmployerJourneySubway.html"], "The Marketplace": ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "#164E63", "MarketplacePlan.html"], "Medicaid": ["Medicaid", "Free or low-cost coverage if your income is low enough.", "#4E7064", "V2GuideMedicaid.html"], "COBRA": ["COBRA", "Keep your old job\u2019s plan for a while, at full cost.", "#A8513A", "V2GuideCobra.html"], "Medicare": ["Medicare", "Federal coverage for people 65 and older.", "#243746", "MedicareJourney.html"]};
+const PARTS = {"member": ["Member ID", "Your personal number with the insurance company, and the one you’ll use most. The doctor’s office and the pharmacy will ask for it, and so will anyone you call about a bill."], "group": ["Group number", "Identifies the plan your employer (or another group) set up with the insurer. If you bought your plan on your own, you might not have one."], "type": ["Plan type", "Tells you how your network works, like whether you need a referral to see a specialist. The Health Plan Types page explains each one."], "copays": ["Copays", "The flat amount you pay for common visits, usually at the front desk. If your card says “after deductible” next to one, you pay the full cost until you’ve met your deductible, then the copay kicks in."], "rx": ["Rx BIN and PCN", "Numbers the pharmacy uses to send your prescription to the right place. You don’t need to understand them, just hand over your card. If a pharmacy asks for them over the phone, this is where they are."]};
+const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Appeal a Denial", "Write a letter asking your plan to look again.", "AppealLetter.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "", ""], ["What Is Medicare for All?", "", ""]]}];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 0, group: '', pick: -1, chosen: null, part: 'member', mtab: 'router', nav: '', mnav: false, msec: '' }; }
+  componentDidMount() {
+    this._menuClick = (e) => {
+      try {
+        const t = e.target;
+        if (!(t && t.closest && t.closest('.sitehdr')) && (this.state.nav || this.state.mnav)) this.setState({ nav: '', mnav: false, msec: '' });
+      } catch (err) {}
+    };
+    document.addEventListener('click', this._menuClick);
+    let id = '';
+    try { id = (window.location.hash || '').slice(1); } catch (e) {}
+    try { if (!id) id = sessionStorage.getItem('h2t-jump') || ''; sessionStorage.removeItem('h2t-jump'); } catch (e) {}
+    if (['router', 'use', 'documents', 'basics'].indexOf(id) >= 0) this.setState({ mtab: id });
+    if (id) setTimeout(() => { try { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 150);
+  }
+  componentWillUnmount() { try { document.removeEventListener('click', this._menuClick); } catch (e) {} }
+  choose(key, next) {
+    if (this.state.chosen !== null) return;
+    this.setState({ chosen: key });
+    setTimeout(next, 600);
+  }
+  renderVals() {
+    const st = this.state, ROWH = 112, GAP = 14;
+    const radio = (on) => ({ on, style: 'flex: 0 0 auto; width: 24px; height: 24px; box-sizing: border-box; border-radius: 999px; border: 2px solid #164E63; display: flex; align-items: center; justify-content: center; transition: background .2s ease; background: ' + (on ? '#164E63' : '#FFFFFF') });
+    const choices = SITS.map((x, i) => [x, i]).filter(([x]) => x.group === st.group).map(([x, i]) => {
+      const t = { label: x.label, hint: x.hint, r: radio(st.chosen === i), pick: () => this.choose(i, () => this.setState({ step: 2, pick: i, chosen: null })) };
+      return t;
+    });
+    const x = st.pick >= 0 ? SITS[st.pick] : SITS[1];
+    const n = x.paths.length;
+    const routes = x.paths.map((p) => { const o = OPT[p]; return { name: o[0], desc: o[1], color: o[2], href: o[3], dot: 'position: absolute; right: -11px; top: -7px; width: 22px; height: 22px; box-sizing: border-box; border-radius: 999px; background: #FFFFFF; border: 5px solid ' + o[2] }; });
+    return {
+      s0: st.step === 0, s1: st.step === 1, s2: st.step === 2, canBack: st.step > 0, noBack: st.step === 0,
+      stepLabel: 'Step ' + (st.step + 1) + ' of 3',
+      dots: [0, 1, 2].map((i) => ({ style: 'width: 28px; height: 6px; border-radius: 3px; background: ' + (i <= st.step ? '#164E63' : '#BEC3C5') })),
+      choices, routes, routeStart: x.label,
+      routeTitle: n > 1 ? 'You have ' + n + ' main options' : 'Start with your job\u2019s plan',
+      routeLead: n > 1 ? 'Each line leads to a guide. Not sure which is right? Compare them side by side.' : 'Your job\u2019s plan is usually the best place to start.',
+      trunk: 'position: absolute; left: 0; width: 6px; margin-left: -3px; border-radius: 3px; background: #243746; top: ' + (ROWH / 2 - 3) + 'px; height: ' + ((n - 1) * (ROWH + GAP) + 6) + 'px',
+      isFork: x.fork, forkHref: x.href,
+      rWork: radio(st.chosen === 'work'), rLife: radio(st.chosen === 'life'),
+      pickWork: () => this.choose('work', () => this.setState({ step: 1, group: 'Work and money', chosen: null })),
+      pickLife: () => this.choose('life', () => this.setState({ step: 1, group: 'Life changes', chosen: null })),
+      back: () => this.setState({ step: st.step - 1, chosen: null }),
+      restart: () => this.setState({ step: 0, group: '', pick: -1, chosen: null }),
+      homeClass: 'home tab-' + st.mtab,
+      navItems: NAV.map((x) => ({
+        label: x.label, color: x.color, open: st.nav === x.key,
+        style: st.nav === x.key ? 'color: ' + x.color + '; border-bottom-color: ' + x.color : '',
+        chev: 'transition: transform .15s ease; transform: rotate(' + (st.nav === x.key ? '180' : '0') + 'deg)',
+        toggle: () => this.setState({ nav: st.nav === x.key ? '' : x.key }),
+        drill: () => this.setState({ msec: x.key })
+      })),
+      panelOpen: !!st.nav, mnav: st.mnav, mList: st.mnav && !st.msec, mDetail: st.mnav && !!st.msec,
+      mLabel: st.mnav ? 'Close' : 'Menu', mClosed: !st.mnav,
+      toggleM: () => this.setState({ mnav: !st.mnav, msec: '' }),
+      mBack: () => this.setState({ msec: '' }),
+      pn: (() => {
+        const x = NAV.find((n) => n.key === (st.nav || st.msec)) || NAV[0];
+        const f = x.feature || [];
+        return { label: x.label, color: x.color, href: x.href, desc: x.desc,
+          links: x.links.map((l) => ({ title: l[0], desc: l[1], href: l[2], live: !!l[2], soon: !l[2], hasDesc: !!l[1] })),
+          hasFeature: !!x.feature, fKicker: f[0], fTitle: f[1], fDesc: f[2], fHref: f[3] };
+      })(),
+      ...[['router', 'Get covered', '#164E63'], ['use', 'Use coverage', '#4E7064'], ['documents', 'Decode documents', '#A8513A'], ['basics', 'Policy 101', '#277A82']].reduce((o, [k, label, c]) => {
+        o['t_' + k] = {
+          label, on: st.mtab === k,
+          style: st.mtab === k ? 'color: ' + c + '; font-weight: 700; border-bottom-color: ' + c : '',
+          ico: st.mtab === k ? 'background: ' + c + '; color: #FFFFFF' : '',
+          go: () => {
+            this.setState({ mtab: k });
+            try { const bar = document.querySelector('.mtabs'); if (bar && bar.getBoundingClientRect().top <= 1) { const hero = document.getElementById('intro'); window.scrollTo({ top: hero ? hero.offsetTop + hero.offsetHeight : 0 }); } } catch (e) {}
+          }
+        };
+        return o;
+      }, {}),
+      cur: { name: PARTS[st.part][0], desc: PARTS[st.part][1] },
+      ...['member', 'group', 'type', 'copays', 'rx'].reduce((o, k) => {
+        const K = k[0].toUpperCase() + k.slice(1), on = st.part === k;
+        o['p' + K] = 'font: inherit; text-align: left; cursor: pointer; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; border: 2px ' + (on ? 'solid #C4624A; background: #FCE3DB' : 'dashed #C4624A; background: #FFFFFF');
+        o['a' + K] = on;
+        o['pick' + K] = () => { if (this.state.part !== k) this.setState({ part: k }); };
+        return o;
+      }, {})
+    };
+  }
+}
+H2T.mount(Component);
+})();
+</script>
+</body>
+</html>
