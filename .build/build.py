@@ -41,6 +41,54 @@ def convert_flow(body):
     return body.replace('</sc-if>', '</template>').replace('</sc-for>', '</template>')
 
 
+SITE = 'https://www.heretotherehealthcare.com/'
+SITE_NAME = 'Here to There'
+
+
+def plain(fragment):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', fragment))).strip()
+
+
+def describe(text, limit=160):
+    """The page's own opening words, cut at a sentence end near the limit."""
+    sentences = re.findall(r'[^.!?]+[.!?]+(?:[\u2019"\')]+)?|[^.!?]+$', text)
+    out = ''
+    for sent in sentences:
+        sent = sent.strip()
+        if out and len(out) + 1 + len(sent) > limit:
+            break
+        out = (out + ' ' + sent).strip()
+    return out
+
+
+def seo_head(stem, p):
+    title = p['title']
+    if stem != 'Main' and SITE_NAME not in title:
+        title = title + ' \u00b7 ' + SITE_NAME
+    if stem == 'Main':
+        title = 'Here to There: ' + p['h1']
+    desc = describe(p['lead'])
+    url = SITE + ('' if stem == 'Main' else out_name(stem))
+    share_title = p['h1'] or p['title']
+    e = lambda v: html.escape(v, quote=True)
+    return title, '\n'.join([
+        '<meta name="description" content="%s">' % e(desc),
+        '<link rel="canonical" href="%s">' % e(url),
+        '<link rel="icon" href="logo.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
+        '<meta property="og:site_name" content="%s">' % SITE_NAME,
+        '<meta property="og:type" content="website">',
+        '<meta property="og:title" content="%s">' % e(share_title),
+        '<meta property="og:description" content="%s">' % e(desc),
+        '<meta property="og:url" content="%s">' % e(url),
+        '<meta property="og:image" content="%sshare.png">' % SITE,
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="Here to There Healthcare: Healthcare, from here to there">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ])
+
+
 def parse(path):
     s = open(path, encoding='utf-8').read()
     title = re.search(r'<title>(.*?)</title>', s, re.S)
@@ -53,7 +101,11 @@ def parse(path):
         helmet = hm.group(1)
         inner = inner[:hm.start()] + inner[hm.end():]
     code = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', s, re.S).group(1)
+    h1 = re.search(r'<h1[^>]*>(.*?)</h1>', inner, re.S)
+    lead = re.search(r'<p[^>]*>(.*?)</p>', inner[h1.end():] if h1 else inner, re.S)
     return {
+        'h1': plain(h1.group(1)) if h1 else '',
+        'lead': plain(lead.group(1)) if lead else '',
         'title': title.group(1).strip() if title else 'Here to There',
         'helmet': fix_links(helmet).strip(),
         'body': convert_flow(fix_links(inner)).strip(),
@@ -62,8 +114,9 @@ def parse(path):
     }
 
 
-def page(p, shared):
-    head = [p['helmet']]
+def page(stem, p, shared):
+    title, seo = seo_head(stem, p)
+    head = [seo, p['helmet']]
     tpls, scripts = [], []
     for name in p['imports']:
         c = shared[name]
@@ -76,7 +129,7 @@ def page(p, shared):
         '<head>',
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        '<title>%s</title>' % p['title'],
+        '<title>%s</title>' % html.escape(title, quote=False),
         '\n'.join(h for h in head if h),
         '</head>',
         '<body>',
@@ -106,8 +159,16 @@ def main():
         if stem in SHARED:
             continue
         p = parse(os.path.join(SRC, stem + '.dc.html'))
-        open(os.path.join(OUT, out_name(stem)), 'w', encoding='utf-8').write(page(p, shared))
+        open(os.path.join(OUT, out_name(stem)), 'w', encoding='utf-8').write(page(stem, p, shared))
         built.append(out_name(stem))
+    for a in os.listdir(os.path.join(HERE, 'assets')):
+        shutil.copy(os.path.join(HERE, 'assets', a), os.path.join(OUT, a))
+    urls = [SITE] + [SITE + f for f in sorted(built) if f != 'index.html']
+    open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
+    open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(
+        'User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % SITE)
     shutil.copy(os.path.join(HERE, 'runtime.js'), os.path.join(OUT, 'runtime.js'))
     shutil.copy(os.path.join(HERE, 'server.js'), os.path.join(OUT, 'server.js'))
     shutil.copy(os.path.join(HERE, 'package.json'), os.path.join(OUT, 'package.json'))
