@@ -71,6 +71,7 @@ def seo_head(stem, p):
     url = SITE + ('' if stem == 'Main' else out_name(stem))
     share_title = p['h1'] or p['title']
     e = lambda v: html.escape(v, quote=True)
+    big, small = _big(), _small()
     return title, '\n'.join([
         '<meta name="description" content="%s">' % e(desc),
         '<link rel="canonical" href="%s">' % e(url),
@@ -81,12 +82,29 @@ def seo_head(stem, p):
         '<meta property="og:title" content="%s">' % e(share_title),
         '<meta property="og:description" content="%s">' % e(desc),
         '<meta property="og:url" content="%s">' % e(url),
+    ] + (big if stem == 'Main' else small))
+
+
+# The homepage gets the big name-first picture; every other page gets a small square logo,
+# so shared links stay compact and the headline and description do the talking.
+def _big():
+    return [
         '<meta property="og:image" content="%sshare.png">' % SITE,
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        '<meta property="og:image:alt" content="Here to There Healthcare: Healthcare, from here to there">',
+        '<meta property="og:image:alt" content="Here to There: Plain-English guides to healthcare">',
         '<meta name="twitter:card" content="summary_large_image">',
-    ])
+    ]
+
+
+def _small():
+    return [
+        '<meta property="og:image" content="%sshare-square.png">' % SITE,
+        '<meta property="og:image:width" content="512">',
+        '<meta property="og:image:height" content="512">',
+        '<meta property="og:image:alt" content="Here to There logo">',
+        '<meta name="twitter:card" content="summary">',
+    ]
 
 
 def parse(path):
