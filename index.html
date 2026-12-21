@@ -250,6 +250,16 @@ body{margin:0}
 <span style="font-weight: 600; font-size: 16px">Explore →</span>
 </a>
 </main>
+<template data-sc="if" data-value="{{popupOpen}}"><div style="position: fixed; inset: 0; z-index: 100; background: rgba(36, 55, 70, 0.55); display: flex; justify-content: center; align-items: flex-start; padding: min(150px, 14vh) 16px 0; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="welcome-title" style="position: relative; width: 100%; max-width: 440px; box-sizing: border-box; background: #FFFFFF; border-radius: 20px; padding: 32px 28px 28px; box-shadow: 0 24px 60px rgba(20, 30, 40, 0.30); display: flex; flex-direction: column; gap: 14px; text-align: center; align-items: center">
+<button type="button" aria-label="Close" onClick="{{closePopup}}" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; background: transparent; border-radius: 999px; cursor: pointer; color: #5A6973; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 999px; background: #DCEFEB; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 64 64"><path d="M32 60 C32 60 12 40 12 25 A20 20 0 0 1 52 25 C52 40 32 60 32 60 Z" fill="#164E63"></path><path d="M32 15 V35 M22 25 H42" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path></svg></span>
+<h2 id="welcome-title" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; line-height: 1.2; font-weight: 700; color: #243746">Welcome to Here to There</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #38424D">The site is brand new and still being built. New guides and tools are added often, so look around and check back soon.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4F5E69">While things are being built, a few mistakes may slip through.</p>
+<button type="button" onClick="{{closePopup}}" style="margin-top: 8px; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; background: #164E63; border: 0; border-radius: 999px; padding: 14px 28px; min-height: 48px; cursor: pointer">Start exploring</button>
+</div>
+</div></template>
 </div>
 </template>
 <template id="h2t-tpl-SiteHeader">
@@ -329,8 +339,11 @@ const OPT = {"A job plan": ["A Job Plan", "If a job, yours or a spouse\u2019s, o
 const PARTS = {"member": ["Member ID", "Your personal number with the insurance company, and the one you’ll use most. The doctor’s office and the pharmacy will ask for it, and so will anyone you call about a bill."], "group": ["Group number", "Identifies the plan your employer (or another group) set up with the insurer. If you bought your plan on your own, you might not have one."], "type": ["Plan type", "Tells you how your network works, like whether you need a referral to see a specialist. The Health Plan Types page explains each one."], "copays": ["Copays", "The flat amount you pay for common visits, usually at the front desk. If your card says “after deductible” next to one, you pay the full cost until you’ve met your deductible, then the copay kicks in."], "rx": ["Rx BIN and PCN", "Numbers the pharmacy uses to send your prescription to the right place. You don’t need to understand them, just hand over your card. If a pharmacy asks for them over the phone, this is where they are."]};
 const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Appeal a Denial", "Write a letter asking your plan to look again.", "AppealLetter.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "", ""], ["What Is Medicare for All?", "", ""]]}];
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { step: 0, group: '', pick: -1, chosen: null, part: 'member', mtab: 'router', nav: '', mnav: false, msec: '' }; }
+  constructor(props) { super(props); this.state = { step: 0, group: '', pick: -1, chosen: null, part: 'member', mtab: 'router', nav: '', mnav: false, msec: '', popup: false }; }
   componentDidMount() {
+    let seen = false;
+    try { seen = sessionStorage.getItem('h2t-welcome-seen') === '1'; sessionStorage.setItem('h2t-welcome-seen', '1'); } catch (e) {}
+    if (!seen) this.setState({ popup: true });
     this._menuClick = (e) => {
       try {
         const t = e.target;
@@ -374,6 +387,8 @@ class Component extends DCLogic {
       pickLife: () => this.choose('life', () => this.setState({ step: 1, group: 'Life changes', chosen: null })),
       back: () => this.setState({ step: st.step - 1, chosen: null }),
       restart: () => this.setState({ step: 0, group: '', pick: -1, chosen: null }),
+      popupOpen: st.popup,
+      closePopup: () => this.setState({ popup: false }),
       homeClass: 'home tab-' + st.mtab,
       navItems: NAV.map((x) => ({
         label: x.label, color: x.color, open: st.nav === x.key,
