@@ -182,7 +182,7 @@ body{margin:0}
 <strong style="color: #243746; font-size: 15px">Good to know</strong>
 <span>This is an estimate, not an official decision. Only NY State of Health can confirm what you qualify for.</span>
 <span>Immigration status can change which programs you're eligible for. If that applies to you, NY State of Health or Legal Aid can walk you through your options.</span>
-<span>Starting in 2027, many adults on Medicaid will need to show they work, study or volunteer at least 80 hours a month.</span>
+<span>Starting in 2027, many adults on Medicaid will need to show they work, study, or volunteer at least 80 hours a month.</span>
 <span>{{stateNote}}</span>
 <span>Uses 2026 income limits. These change every year.</span>
 </div>
@@ -203,7 +203,7 @@ body{margin:0}
 <span style="display: flex; flex-wrap: wrap; gap: 4px 18px"><a href="About.html" style="color: #164E63; padding: 4px 0">About</a><a href="Glossary.html" style="color: #164E63; padding: 4px 0">Glossary</a><a href="Tools.html" style="color: #164E63; padding: 4px 0">Tools</a></span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px; max-width: 520px">
-<span>Educational content, not legal, medical or financial advice.</span>
+<span>Educational content, not legal, medical, or financial advice.</span>
 <template data-sc="if" data-value="{{hasUpdated}}"><span style="font-weight: 600; color: #38424D">Last updated {{updated}}</span></template>
 </div>
 </div>
@@ -346,7 +346,7 @@ class Component extends DCLogic {
         preg: 220,
         apply: ['https://gateway.ga.gov', 'Apply at Georgia Gateway →'],
         mktName: 'Georgia Access',
-        note: 'Georgia did not expand Medicaid. Most adults without kids can only get it through Pathways, which requires 80 hours a month of work, school or volunteering.'
+        note: 'Georgia did not expand Medicaid. Most adults without kids can only get it through Pathways, which requires 80 hours a month of work, school, or volunteering.'
       }
     };
     const cfg = STATES[s.st];
@@ -374,7 +374,7 @@ class Component extends DCLogic {
       if (s.kids && pct <= 35) {
         program = 'Medicaid for parents'; why = 'Georgia covers parents with very low incomes, about a third of the poverty line, without a work requirement.'; cost = 'Free.';
       } else if (pct <= 100) {
-        program = 'Georgia Pathways'; why = 'Adults earning up to 100% of the poverty line can get Medicaid through Pathways, if they log 80 hours a month of work, school, job training or volunteering.'; cost = 'Free.';
+        program = 'Georgia Pathways'; why = 'Adults earning up to 100% of the poverty line can get Medicaid through Pathways, if they log 80 hours a month of work, school, job training, or volunteering.'; cost = 'Free.';
         gap = true; gapText = 'If you can’t meet the hours, you may fall into the coverage gap: too little income for Marketplace help, but no Medicaid. Community health centers offer low-cost care on a sliding scale.';
       } else {
         program = 'A Georgia Access plan'; why = 'Georgia didn’t expand Medicaid, so adults above the poverty line shop for a plan on Georgia Access, the state’s marketplace. At your income you’d likely get help lowering the cost.'; cost = 'Cost depends on the plan and your income.';

@@ -142,8 +142,8 @@ body{margin:0}
 <h2 style="margin: 0; font-size: 30px; font-weight: 700">Before you send it</h2>
 <ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; color: #4F5E69">
 <li><strong style="color: #243746">Check the deadline.</strong> You usually have 180 days from the date you got the denial letter. If you’re close, send it now and add more later.</li>
-<li><strong style="color: #243746">Send it the way your denial letter says.</strong> That might be mail, fax or the plan’s website. If you mail it, certified mail gives you proof it arrived.</li>
-<li><strong style="color: #243746">Keep a copy of everything.</strong> The letter, everything you included and the date you sent it.</li>
+<li><strong style="color: #243746">Send it the way your denial letter says.</strong> That might be mail, fax, or the plan’s website. If you mail it, certified mail gives you proof it arrived.</li>
+<li><strong style="color: #243746">Keep a copy of everything.</strong> The letter, everything you included, and the date you sent it.</li>
 <li><strong style="color: #243746">Call a week later to make sure they got it.</strong> Write down who you talked to and when.</li>
 </ol>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4F5E69">Not sure what your denial letter is telling you? <a href="DenialLetter.html">See how to read a denial letter</a>.</p>
@@ -161,7 +161,7 @@ body{margin:0}
 <span style="display: flex; flex-wrap: wrap; gap: 4px 18px"><a href="About.html" style="color: #164E63; padding: 4px 0">About</a><a href="Glossary.html" style="color: #164E63; padding: 4px 0">Glossary</a><a href="Tools.html" style="color: #164E63; padding: 4px 0">Tools</a></span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px; max-width: 520px">
-<span>Educational content, not legal, medical or financial advice.</span>
+<span>Educational content, not legal, medical, or financial advice.</span>
 <template data-sc="if" data-value="{{hasUpdated}}"><span style="font-weight: 600; color: #38424D">Last updated {{updated}}</span></template>
 </div>
 </div>
@@ -316,7 +316,7 @@ class Component extends DCLogic {
     P.push([F('why')]);
     const encs = ENCS.filter((e) => st.enc[e.id]);
     if (encs.length) P.push([T('I have included:\n' + encs.map((e) => '• ' + e.line).join('\n'))]);
-    P.push([T('Please also send me, free of charge, copies of all documents, records and guidelines you used to make this decision.')]);
+    P.push([T('Please also send me, free of charge, copies of all documents, records, and guidelines you used to make this decision.')]);
     P.push([T('Please send me your decision in writing. You can reach me at '), F('contact'), T('.')]);
     P.push([T('Sincerely,\n'), F('name')]);
     return P;
