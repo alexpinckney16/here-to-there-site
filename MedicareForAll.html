@@ -132,14 +132,17 @@ a{color:#164E63}a:hover{color:#1C4557}
 .ck{list-style:none;margin:0;padding:0 0 22px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;line-height:1.45;color:#33434F}
 .ck li{display:flex;gap:9px;align-items:flex-start}.ck i{flex:none;width:14px;height:14px;margin-top:4px}
 .poll{--x:calc(256px + (100% - 376px)*.66);position:relative;display:flex;flex-direction:column;gap:14px}
-.pl{position:absolute;left:var(--x);top:22px;bottom:4px;border-left:2px dashed #1C2B37;margin-left:-2px;z-index:1}
-.mk{position:absolute;left:calc(var(--x) + 9px);bottom:3px;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:500;line-height:1.2;color:#55646F;white-space:nowrap}
-.poll h3{position:relative;font-size:25px;line-height:1.2;color:#1C2B37;padding:22px calc(100% - var(--x) + 14px) 0 0}
+.pl{position:absolute;left:var(--x);top:22px;bottom:22px;border-left:1px solid #1C2B37;margin-left:-1px;z-index:1}
+.mk{position:absolute;left:calc(var(--x) + 7px);bottom:0;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:500;line-height:1.2;color:#55646F;white-space:nowrap}
+.pol .poll h3{position:relative;font-family:Inter,system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.35;color:#1C2B37;padding:0 calc(100% - var(--x) + 48px) 4px 0}
+.pg{display:flex;flex-direction:column;gap:14px;margin:0 -18px;padding:20px 18px 22px}
+.p0{padding-bottom:8px}.pg .pb{background:#FFFFFF}
+.up{background:#E1EDF3}.dn{background:#F8E8E1}
 .pr{display:grid;grid-template-columns:240px minmax(0,1fr) 104px;gap:16px;align-items:center}
 .main .pr p{font-size:16px;line-height:1.35;color:#33434F}.pr b{font-size:16px;font-weight:600;color:#1C2B37;white-space:nowrap}
 .main .p0 p{font-weight:600;color:#1C2B37}
 .pb{position:relative;height:26px;background:#EDF0F1}.pb i{display:block;height:100%}
-@media (max-width:640px){.poll{--x:66%}.pl{top:46px;bottom:0}.pr{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}.pr .pb{grid-column:1/-1;grid-row:2}.main .pr:not(.p0) p{max-width:calc((100% + 108px)*.66 - 10px)}}
+@media (max-width:640px){.poll{--x:66%}.pol .poll h3{padding-right:calc(34% + 14px)}.pg{margin:0 -12px;padding:18px 12px 20px}.pl{top:46px;bottom:20px}.pr{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}.pr .pb{grid-column:1/-1;grid-row:2}.main .pr:not(.p0) p{max-width:calc((100vw - 32px)*.66 - 8px)}}
 .dl{display:flex;flex-direction:column}
 .dl>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px;padding:18px 0;border-top:1px solid #C4CCD0}
 .dl h3{font-size:23px;line-height:1.2}
@@ -340,16 +343,20 @@ body{margin:0}
 <div class="poll">
 <span class="pl" aria-hidden="true"></span>
 <div class="pr p0"><p>Before hearing any arguments</p><div class="pb" aria-hidden="true"><i style="width: 66%; background: #1C2B37"></i></div><b>66% in favor</b></div>
-<h3>Support goes up when people hear it would<span class="mk" aria-hidden="true">66% before</span></h3>
-<div class="pr"><p>Make health insurance a right</p><div class="pb" aria-hidden="true"><i style="width: 76%; background: #1D6A73"></i></div><b>76% in favor</b></div>
-<div class="pr"><p>End premiums, deductibles, and copays</p><div class="pb" aria-hidden="true"><i style="width: 75%; background: #1D6A73"></i></div><b>75% in favor</b></div>
-<h3>Support drops when people hear it could<span class="mk" aria-hidden="true">66% before</span></h3>
-<div class="pr"><p>End private insurance companies</p><div class="pb" aria-hidden="true"><i style="width: 52%; background: #A8513A"></i></div><b>52% in favor</b></div>
-<div class="pr"><p>Threaten the Medicare we have now</p><div class="pb" aria-hidden="true"><i style="width: 38%; background: #A8513A"></i></div><b>38% in favor</b></div>
-<div class="pr"><p>Raise taxes</p><div class="pb" aria-hidden="true"><i style="width: 35%; background: #A8513A"></i></div><b>35% in favor</b></div>
-<div class="pr"><p>Delay medical tests and treatment</p><div class="pb" aria-hidden="true"><i style="width: 24%; background: #A8513A"></i></div><b>24% in favor</b></div>
+<div class="pg up">
+<h3>Support goes up when people hear it would<span class="mk" aria-hidden="true">66%</span></h3>
+<div class="pr"><p>Make health insurance a right</p><div class="pb" aria-hidden="true"><i style="width: 76%; background: #1D6A73"></i></div><b>76%</b></div>
+<div class="pr"><p>End premiums and copays</p><div class="pb" aria-hidden="true"><i style="width: 75%; background: #1D6A73"></i></div><b>75%</b></div>
 </div>
-<p class="src">The dashed line marks the 66% who were in favor at the start. Source: <a href="https://www.kff.org/public-opinion/kff-health-tracking-poll-health-care-issues-in-the-lead-up-to-the-2026-midterm-election/">KFF poll of 1,328 adults, September 2026</a>.</p>
+<div class="pg dn">
+<h3>Support drops when people hear it could<span class="mk" aria-hidden="true">66%</span></h3>
+<div class="pr"><p>End private insurance</p><div class="pb" aria-hidden="true"><i style="width: 52%; background: #A8513A"></i></div><b>52%</b></div>
+<div class="pr"><p>Threaten today’s Medicare</p><div class="pb" aria-hidden="true"><i style="width: 38%; background: #A8513A"></i></div><b>38%</b></div>
+<div class="pr"><p>Raise taxes</p><div class="pb" aria-hidden="true"><i style="width: 35%; background: #A8513A"></i></div><b>35%</b></div>
+<div class="pr"><p>Delay tests and treatment</p><div class="pb" aria-hidden="true"><i style="width: 24%; background: #A8513A"></i></div><b>24%</b></div>
+</div>
+</div>
+<p class="src">Percent in favor after hearing each statement. The line marks the 66% who were in favor at the start. Source: <a href="https://www.kff.org/public-opinion/kff-health-tracking-poll-health-care-issues-in-the-lead-up-to-the-2026-midterm-election/">KFF poll of 1,328 adults, September 2026</a>.</p>
 <p>There’s also some confusion. In the same poll, 57% of people with private insurance thought they’d probably get to keep it. Under both bills, they wouldn’t.</p>
 </div>
 </section>
