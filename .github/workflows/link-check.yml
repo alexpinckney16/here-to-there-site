@@ -1,0 +1,44 @@
+# Checks every outside link on the site once a week.
+# If any are broken, it opens (or updates) an issue in this repo, and GitHub emails you.
+name: Weekly link check
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays, about 8 AM Eastern
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 3
+            --timeout 30
+            --accept 200,204,206,301,302,303,307,308,403,429
+            --exclude "fonts.googleapis.com"
+            --exclude "fonts.gstatic.com"
+            --exclude "cloudflareinsights.com"
+            --exclude "heretotherehealthcare.com"
+            --exclude-path ".build"
+            "./*.html"
+          output: ./link-report.md
+          fail: false
+
+      - name: Open or update an issue if anything is broken
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Broken links found in the weekly check
+          content-filepath: ./link-report.md
+          labels: broken-links
