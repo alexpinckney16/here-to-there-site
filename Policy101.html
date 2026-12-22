@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Health Policy 101 · Here to There</title>
-<meta name="description" content="How the system works: the programs, laws, and debates behind the headlines.">
+<meta name="description" content="The programs, laws, and arguments behind the headlines. Read these when you want to understand how the system works, or why everyone’s fighting about it.">
 <link rel="canonical" href="https://www.heretotherehealthcare.com/Policy101.html">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:site_name" content="Here to There">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Health Policy 101">
-<meta property="og:description" content="How the system works: the programs, laws, and debates behind the headlines.">
+<meta property="og:description" content="The programs, laws, and arguments behind the headlines. Read these when you want to understand how the system works, or why everyone’s fighting about it.">
 <meta property="og:url" content="https://www.heretotherehealthcare.com/Policy101.html">
 <meta property="og:image" content="https://www.heretotherehealthcare.com/share-square.png">
 <meta property="og:image:width" content="512">
@@ -19,9 +19,9 @@
 <meta property="og:image:alt" content="Here to There logo">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FAF9F6}
+body{margin:0;background:#FFFFFF}
 a{color:#164E63}a:hover{color:#1C4557}
 .menu{position:relative}
 .menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
@@ -33,7 +33,6 @@ a{color:#164E63}a:hover{color:#1C4557}
 .menu-link{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;color:#243746;text-decoration:none}
 .menu-link:hover{background:#EDEDEB;color:#243746}
 .navpill{transition:filter .15s ease, box-shadow .15s ease}.navpill:hover{filter:brightness(0.95);box-shadow:0 2px 6px rgba(42,36,32,0.12)}.navpill:focus-visible{outline:3px solid #164E63;outline-offset:2px}
-h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .utillinks a{color:#243746;text-decoration:none;padding:4px 0}.utillinks a:hover{text-decoration:underline}
 .mutil a{color:#164E63}
 .navbtn{font:inherit;font-size:15px;font-weight:600;color:#243746;background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 10px 9px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;white-space:nowrap}
@@ -43,6 +42,39 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .mmenu-btn{display:none;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer}
 @media (max-width: 1100px){.navlist,.utilbar,.navpanel{display:none !important}.mmenu-btn{display:inline-flex}}
 @media (min-width: 1101px){.msheet{display:none !important}}
+.pol{font-family:Inter,system-ui,sans-serif;color:#243746;background:#FFFFFF;min-height:100vh;display:flex;flex-direction:column}
+.pol h1,.pol h2,.pol h3,.serif{font-family:Newsreader,Georgia,'Times New Roman',serif;font-weight:500;margin:0;text-wrap:balance}
+.pol p{margin:0;text-wrap:pretty}
+.mast{background:#1C2B37;color:#FFFFFF}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;box-sizing:border-box;width:100%}
+.kick{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.28);font-size:14px;color:#D3DBE0}
+.kick a{color:#FFFFFF}
+.tog button{font:inherit;cursor:pointer}
+.tog button:focus-visible{outline:3px solid #1D6A73;outline-offset:2px}
+@media (max-width:760px){.wrap{padding:0 16px}}
+.mast h1{font-size:clamp(46px,8.2vw,96px);line-height:0.98;letter-spacing:-0.025em;padding:56px 0 22px}
+.deck{font-family:Newsreader,Georgia,serif;font-size:clamp(21px,2.6vw,28px);line-height:1.42;color:#DCE4E8;max-width:760px;padding-bottom:52px}
+.feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;padding:56px 0;border-bottom:1px solid #C4CCD0;align-items:center;text-decoration:none;color:#243746}
+.feat h2{font-size:clamp(38px,5vw,60px);line-height:1.03;letter-spacing:-0.02em}
+.feat:hover h2,.idx a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.feat p{font-size:19px;line-height:1.6;color:#4F5E69}
+.lbl{font-size:15px;font-weight:600;color:#1D6A73}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#1C2B37;color:#FFFFFF}
+.pair>span{padding:26px 24px 30px;display:flex;flex-direction:column;gap:10px}
+.pair>span+span{border-left:1px solid rgba(255,255,255,0.3)}
+.pair i{font-family:Newsreader,Georgia,serif;font-style:normal;font-size:22px;line-height:1.38}
+.pair b{font-size:15px;font-weight:600}
+.pair .q{grid-column:1/-1;border-bottom:1px solid rgba(255,255,255,0.3);border-left:0;padding:20px 24px;font-size:15px;color:#DCE4E8}
+.pair .q+span{border-left:0}
+.idx{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px 56px;padding:52px 0;border-bottom:1px solid #C4CCD0}
+.idx h2{font-size:30px;line-height:1.12}
+.idx .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;padding:20px 0;border-top:1px solid #C4CCD0;text-decoration:none;color:#243746;align-items:baseline}
+.idx .it h3{font-size:27px;line-height:1.18}
+.idx .it p{grid-column:1;font-size:17px;line-height:1.55;color:#4F5E69}
+.idx .it span{font-size:15px;font-weight:600;color:#1D6A73;white-space:nowrap}
+.idx .soon h3{color:#55646F}.idx .soon span{color:#55646F;font-weight:500}
+@media (max-width:900px){.feat,.idx{grid-template-columns:minmax(0,1fr);padding:40px 0;gap:28px}.idx{gap:14px}}
+@media (max-width:640px){.mast h1{padding:36px 0 16px}.deck{padding-bottom:36px}.pair i{font-size:18px}.pair>span{padding:18px 14px 22px}.pair .q{padding:14px}.idx .it h3{font-size:23px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -56,36 +88,27 @@ body{margin:0}
 <body>
 <div id="h2t-root"></div>
 <template id="h2t-template">
-<div style="font-family: Inter, system-ui, sans-serif; color: #243746; background: #FAF9F6; min-height: 100vh; display: flex; flex-direction: column">
+<div class="pol">
 <dc-import name="SiteHeader" hint-size="100%,110px"></dc-import>
-<main style="background: #EDEDEB; flex: 1 0 auto">
-<div style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 12px; background: #243746; color: #FFFFFF; border-radius: 24px; padding: 40px 36px">
-<p style="margin: 0; font-size: 14px; font-weight: 500; color: #F1F6F7"><a href="index.html" style="color: #F1F6F7">Home</a> / Health Policy 101</p>
-<h1 style="margin: 0; color: #FFFFFF; font-size: 46px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Health Policy 101</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #F1F6F7; max-width: 620px">How the system works: the programs, laws, and debates behind the headlines.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
-<a href="MedicareVsMedicaid.html" style="text-decoration: none; color: #243746; background: #FFFFFF; border: 1px solid #BEC3C5; border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700">Medicare vs. Medicaid</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4F5E69">Two government programs, almost the same name, very different jobs.</span>
-<span style="font-size: 15px; font-weight: 600; color: #164E63; padding-top: 2px">Read the guide →</span>
+<main style="flex: 1 0 auto">
+<div class="mast"><div class="wrap">
+<div class="kick"><span><a href="index.html">Home</a> / Health Policy 101</span></div>
+<h1>Health Policy 101</h1>
+<p class="deck">The programs, laws, and arguments behind the headlines. Read these when you want to understand how the system works, or why everyone’s fighting about it.</p>
+</div></div>
+<div class="wrap">
+<a class="feat" href="MedicareForAll.html">
+<div style="display: flex; flex-direction: column; gap: 16px"><span class="lbl">The debates</span><h2>What Is Medicare for All?</h2><p>What the bills would do, what they’d change for you, and why people disagree.</p><span style="font-size: 16px; font-weight: 600; color: #1D6A73; text-decoration: underline; text-underline-offset: 4px">Read the explainer</span></div>
+<div class="pair" aria-hidden="true"><span class="q">Would families pay less?</span><span><b style="color: #9FD3D8">Supporters say</b><i>You’d stop paying premiums, deductibles, and copays.</i></span><span style="border-left: 1px solid rgba(255,255,255,0.3)"><b style="color: #F2A28C">Critics say</b><i>Those costs don’t disappear, they move to your taxes.</i></span></div>
 </a>
-<div style="color: #243746; background: #FFFFFF; border: 1px dashed #A4ABB0; border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700">The Affordable Care Act 101</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4F5E69">What “Obamacare” actually changed, and why it’s still in the news.</span>
-<span style="font-size: 14px; font-weight: 600; color: #5A6973; padding-top: 2px">Coming soon</span>
-</div>
-<div style="color: #243746; background: #FFFFFF; border: 1px dashed #A4ABB0; border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700">What Is Medicare for All?</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4F5E69">What the proposal would do, and what supporters and critics each argue.</span>
-<span style="font-size: 14px; font-weight: 600; color: #5A6973; padding-top: 2px">Coming soon</span>
-</div>
-</div>
-<a href="index.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; padding: 12px 0">← Back to home</a>
+<section class="idx"><h2>How it works</h2><div>
+<a class="it" href="MedicareVsMedicaid.html"><h3 class="serif">Medicare vs. Medicaid</h3><span>Read</span><p>Two government programs, almost the same name, very different jobs.</p></a>
+<div class="it soon"><h3 class="serif">The Affordable Care Act 101</h3><span>Coming soon</span><p>What “Obamacare” actually changed, and why it’s still in the news.</p></div>
+</div></section>
+<section class="idx" style="border-bottom: 0"><h2>How these are written</h2><div style="display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.65; color: #33434F; max-width: 680px"><p>When people disagree, you’ll see both sides in words their own supporters would recognize, along with what the research can and can’t tell us. Every number links to where it came from.</p><p>Need to pick a plan or read a bill? <a href="GetCovered.html">Get Covered</a> and <a href="DecodeDocuments.html">Decode Your Documents</a> are the places for that.</p></div></section>
 </div>
 </main>
-<dc-import name="SiteFooter" updated="December 2026" hint-size="100%,140px"></dc-import>
+<dc-import name="SiteFooter" updated="December 2026" hint-size="100%,170px"></dc-import>
 </div>
 </template>
 <template id="h2t-tpl-SiteFooter">
@@ -144,7 +167,7 @@ H2T.define("SiteFooter", Component);
 </script>
 <script>
 (function () {
-const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Appeal a Denial", "Write a letter asking your plan to look again.", "AppealLetter.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "", ""], ["What Is Medicare for All?", "", ""]]}];
+const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Appeal a Denial", "Write a letter asking your plan to look again.", "AppealLetter.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "", ""], ["What Is Medicare for All?", "What the bills would do, and why people disagree.", "MedicareForAll.html"]]}];
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { nav: '', mnav: false, msec: '' }; }
   componentDidMount() {
