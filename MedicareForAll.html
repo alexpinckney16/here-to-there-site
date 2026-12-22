@@ -62,7 +62,7 @@ a{color:#164E63}a:hover{color:#1C4557}
 .toc a[aria-current="true"]{color:#1C2B37;font-weight:600}
 .ind{position:absolute;top:0;bottom:0;left:0;width:0;box-sizing:border-box;background:#E6EEEF;border-bottom:4px solid #A8513A;transition:left .4s cubic-bezier(.3,.7,.2,1),width .4s cubic-bezier(.3,.7,.2,1)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.toc .wrap{scroll-behavior:smooth}}
-@media (prefers-reduced-motion:reduce){.ind,.toc a{transition:none}}
+@media (prefers-reduced-motion:reduce){.ind,.toc a,.pg,.pg .pb i{transition:none}}
 .toc a:focus-visible{outline:3px solid #1D6A73;outline-offset:2px}
 @media (max-width:820px){.toc a{font-size:15px;padding:15px 12px 14px}.toc .wrap{justify-content:flex-start;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0}.toc .wrap::-webkit-scrollbar{display:none}}
 .sec{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px 56px;padding:60px 0;border-bottom:1px solid #C4CCD0;scroll-margin-top:56px}
@@ -132,7 +132,16 @@ a{color:#164E63}a:hover{color:#1C4557}
 .ck{list-style:none;margin:0;padding:0 0 22px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;line-height:1.45;color:#33434F}
 .ck li{display:flex;gap:9px;align-items:flex-start}.ck i{flex:none;width:14px;height:14px;margin-top:4px}
 .poll{--x:calc(256px + (100% - 376px)*.66);position:relative;display:flex;flex-direction:column;gap:14px}
-.pl{position:absolute;left:var(--x);top:22px;bottom:22px;width:1.5px;margin-left:-1.5px;background:repeating-linear-gradient(180deg,#1C2B37 0 6px,transparent 6px 11px);z-index:1}
+.pl{position:absolute;left:var(--x);top:-42px;bottom:0;width:1.5px;margin-left:-1.5px;background:repeating-linear-gradient(180deg,#1C2B37 0 6px,transparent 6px 11px);z-index:1}
+.pgi{position:relative;display:flex;flex-direction:column;gap:14px}
+.pscr{position:relative;height:2100px}
+.pscr.flat{height:auto}
+.pscr .poll{position:sticky;top:55px;background:#FFFFFF;padding:26px 0 10px}
+.pscr.flat .poll{position:relative;top:0;padding:0}
+.pg{opacity:0;transition:opacity .45s ease,transform .7s cubic-bezier(.3,.7,.2,1)}
+.pg .pb i{width:66%;transition:width .9s cubic-bezier(.3,.7,.2,1) .25s}
+.p1 .up,.p2 .dn,.p3 .pg,.flat .pg{opacity:1}
+.p1 .up .pb i,.p2 .dn .pb i,.p3 .pg .pb i,.flat .pg .pb i{width:var(--w)}
 .mk{position:absolute;left:calc(var(--x) + 7px);bottom:0;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:500;line-height:1.2;color:#55646F;white-space:nowrap}
 .pol .poll h3{position:relative;font-family:Inter,system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.35;color:#1C2B37;padding:0 calc(100% - var(--x) + 48px) 4px 0}
 .pg{display:flex;flex-direction:column;gap:14px;margin:0 -18px;padding:20px 18px 22px}
@@ -142,7 +151,8 @@ a{color:#164E63}a:hover{color:#1C4557}
 .main .pr p{font-size:16px;line-height:1.35;color:#33434F}.pr b{font-size:16px;font-weight:600;color:#1C2B37;white-space:nowrap}
 .main .p0 p{font-weight:600;color:#1C2B37}
 .pb{position:relative;height:26px;background:#EDF0F1}.pb i{display:block;height:100%}
-@media (max-width:640px){.poll{--x:66%}.pol .poll h3{padding-right:calc(34% + 14px)}.pg{margin:0 -12px;padding:18px 12px 20px}.pl{top:46px;bottom:20px}.pr{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}.pr .pb{grid-column:1/-1;grid-row:2}.main .pr:not(.p0) p{max-width:calc((100vw - 32px)*.66 - 8px)}}
+@media (max-width:760px){.pg{margin:0 -12px;padding:20px 12px 22px}}
+@media (max-width:640px){.poll{--x:66%}.pol .poll h3{padding-right:calc(34% + 14px)}.pg{margin:0 -12px;padding:18px 12px 20px}.pl{top:-40px}.pscr .poll{top:48px;padding-top:18px}.pr{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}.pr .pb{grid-column:1/-1;grid-row:2}.main .pr:not(.p0) p{max-width:calc((100vw - 32px)*.66 - 8px)}}
 .dl{display:flex;flex-direction:column}
 .dl>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px;padding:18px 0;border-top:1px solid #C4CCD0}
 .dl h3{font-size:23px;line-height:1.2}
@@ -329,7 +339,6 @@ body{margin:0}
 <template data-sc="if" data-value="{{q5.show}}"><div>
 <template data-sc="if" data-value="{{showAll}}"><p style="font-size: 14px; color: #D3DBE0; padding-bottom: 14px">Shows when someone picks: Should the government run it?</p></template>
 <div class="vs"><div><span class="tag" style="color: #9FD3D8">Supporters say</span><p>Healthcare is a right, like public school. A public plan answers to voters instead of shareholders.</p></div><div><span class="tag" style="color: #F2A28C">Critics say</span><p>That’s too much power in one place. Your benefits could change with every election, and there’d be less room for new ideas.</p></div></div>
-<div class="ev"><span class="tag">What we know</span><p>Research can’t settle this one. It comes down to what you think the government should do, and people with the same facts land in different places.</p></div>
 </div></template>
 </div>
 </div>
@@ -339,21 +348,22 @@ body{margin:0}
 <section class="sec" id="public">
 <div class="side"><h2>Public opinion</h2><p>Share of adults who favor Medicare for All, before and after hearing one argument about it.</p></div>
 <div class="main">
-<p>Two out of three adults like the idea. That changes fast depending on what they hear next, so it’s worth asking how a poll worded the question.</p>
+<p>Two out of three adults like the idea, but support changes based on how the question is framed.</p>
+<div class="{{pollClass}}" id="pollscroll">
 <div class="poll">
-<span class="pl" aria-hidden="true"></span>
 <div class="pr p0"><p>Before hearing any arguments</p><div class="pb" aria-hidden="true"><i style="width: 66%; background: #1C2B37"></i></div><b>66% in favor</b></div>
-<div class="pg up">
+<div class="pg up"><div class="pgi"><span class="pl" aria-hidden="true"></span>
 <h3>Support goes up when people hear it would<span class="mk" aria-hidden="true">66%</span></h3>
-<div class="pr"><p>Make health insurance a right</p><div class="pb" aria-hidden="true"><i style="width: 76%; background: #1D6A73"></i></div><b>76%</b></div>
-<div class="pr"><p>End premiums and copays</p><div class="pb" aria-hidden="true"><i style="width: 75%; background: #1D6A73"></i></div><b>75%</b></div>
-</div>
-<div class="pg dn">
+<div class="pr"><p>Make health insurance a right</p><div class="pb" aria-hidden="true"><i style="--w: 76%; background: #1D6A73"></i></div><b>76%</b></div>
+<div class="pr"><p>End premiums and copays</p><div class="pb" aria-hidden="true"><i style="--w: 75%; background: #1D6A73"></i></div><b>75%</b></div>
+</div></div>
+<div class="pg dn" style="{{dnStyle}}"><div class="pgi"><span class="pl" aria-hidden="true"></span>
 <h3>Support drops when people hear it could<span class="mk" aria-hidden="true">66%</span></h3>
-<div class="pr"><p>End private insurance</p><div class="pb" aria-hidden="true"><i style="width: 52%; background: #A8513A"></i></div><b>52%</b></div>
-<div class="pr"><p>Threaten today’s Medicare</p><div class="pb" aria-hidden="true"><i style="width: 38%; background: #A8513A"></i></div><b>38%</b></div>
-<div class="pr"><p>Raise taxes</p><div class="pb" aria-hidden="true"><i style="width: 35%; background: #A8513A"></i></div><b>35%</b></div>
-<div class="pr"><p>Delay tests and treatment</p><div class="pb" aria-hidden="true"><i style="width: 24%; background: #A8513A"></i></div><b>24%</b></div>
+<div class="pr"><p>End private insurance</p><div class="pb" aria-hidden="true"><i style="--w: 52%; background: #A8513A"></i></div><b>52%</b></div>
+<div class="pr"><p>Threaten today’s Medicare</p><div class="pb" aria-hidden="true"><i style="--w: 38%; background: #A8513A"></i></div><b>38%</b></div>
+<div class="pr"><p>Raise taxes</p><div class="pb" aria-hidden="true"><i style="--w: 35%; background: #A8513A"></i></div><b>35%</b></div>
+<div class="pr"><p>Delay tests and treatment</p><div class="pb" aria-hidden="true"><i style="--w: 24%; background: #A8513A"></i></div><b>24%</b></div>
+</div></div>
 </div>
 </div>
 <p class="src">Percent in favor after hearing each statement. The dashed line marks the 66% who were in favor at the start. Source: <a href="https://www.kff.org/public-opinion/kff-health-tracking-poll-health-care-issues-in-the-lead-up-to-the-2026-midterm-election/">KFF poll of 1,328 adults, September 2026</a>.</p>
@@ -514,7 +524,7 @@ try {
   }
 } catch (err) {}
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { w: 0, q: 0, step: 0, flat: false, sec: 0, ind: "" }; }
+  constructor(props) { super(props); this.state = { w: 0, q: 0, step: 0, flat: false, sec: 0, ind: "", pstep: 0, pflat: false, uh: 0 }; }
   componentDidMount() {
     this._onScroll = () => {
       const el = document.getElementById('shares');
@@ -525,6 +535,16 @@ class Component extends DCLogic {
         const s = document.getElementById(id);
         if (s && H <= 2400 && s.getBoundingClientRect().top < 140) sec = i;
       });
+      const ps = document.getElementById('pollscroll');
+      if (ps) {
+        const poll = ps.querySelector('.poll'), pflat = H > 2400;
+        const uh = ps.querySelector('.up').offsetHeight + 14;
+        const ptop = window.innerWidth <= 640 ? 48 : 55;
+        const room = ps.offsetHeight - poll.offsetHeight;
+        const q = room > 0 ? (ptop - ps.getBoundingClientRect().top) / room : 0;
+        const pstep = q < 0.08 ? 0 : q < 0.4 ? 1 : q < 0.74 ? 2 : 3;
+        if (pstep !== this.state.pstep || pflat !== this.state.pflat || uh !== this.state.uh) this.setState({ pstep: pstep, pflat: pflat, uh: uh });
+      }
       const row = document.querySelector('.toc .wrap'), tab = row && row.querySelectorAll('a')[sec];
       if (tab) {
         const ind = 'left: ' + tab.offsetLeft + 'px; width: ' + tab.offsetWidth + 'px';
@@ -558,6 +578,8 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, showAll = this.props.showAll ?? false;
     const out = { showAll, indStyle: s.ind };
+    out.pollClass = 'pscr p' + s.pstep + (s.pflat ? ' flat' : '');
+    out.dnStyle = 'transform: translateY(' + (s.pflat || s.pstep === 3 ? 0 : -s.uh) + 'px)';
     for (let i = 0; i < 8; i++) out['t' + i] = i === s.sec ? 'true' : 'false';
     let cls = 'scr n' + s.step + (s.flat ? ' flat' : '');
     for (let i = 1; i <= s.step; i++) cls += ' s' + i;
