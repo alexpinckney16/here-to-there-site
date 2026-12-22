@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:site_name" content="Here to There">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About Here to There">
+<meta property="og:title" content="Healthcare, from here to there.">
 <meta property="og:description" content="Healthcare changes every time your life does. Here to There meets you where you are and walks you to where you need to go, in plain English.">
 <meta property="og:url" content="https://www.heretotherehealthcare.com/About.html">
 <meta property="og:image" content="https://www.heretotherehealthcare.com/share-square.png">
@@ -43,6 +43,23 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .mmenu-btn{display:none;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer}
 @media (max-width: 960px){.navlist,.utilbar,.navpanel{display:none !important}.mmenu-btn{display:inline-flex}}
 @media (min-width: 961px){.msheet{display:none !important}}
+.ab{max-width:1120px;margin:0 auto;padding:56px 24px 104px;display:flex;flex-direction:column}
+.ab-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start;padding-bottom:80px}
+.ab-h1{margin:0;font-size:64px;line-height:1.02;font-weight:800;letter-spacing:-0.025em;color:#FFFFFF}
+.ab-bio{display:flex;flex-direction:column;gap:16px;background:rgba(255,255,255,0.07);border-top:4px solid #A9D9B8;border-radius:4px 4px 18px 18px;padding:30px}
+.ab-quote{margin:0 0 80px;font-size:34px;line-height:1.3;font-weight:700;color:#A9D9B8;max-width:900px;letter-spacing:-0.01em}
+.ab-find{display:grid;grid-template-columns:300px 1fr;gap:40px;border-top:1px solid rgba(255,255,255,0.16);padding:56px 0 72px}
+.ab-h2{margin:0;font-size:34px;line-height:1.15;font-weight:700;color:#FFFFFF}
+.ab-list{list-style:none;margin:0;padding:0}
+.ab-list li{display:grid;grid-template-columns:56px 240px 1fr;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.12)}
+.ab-list li:first-child{padding-top:4px}
+.ab-num{font-size:15px;font-weight:700;color:#A9D9B8}
+.ab-t{font-size:19px;font-weight:700;color:#FFFFFF}
+.ab-d{font-size:16px;line-height:1.55;color:#C5D0D6}
+.ab-prin{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:72px}
+.ab-card{display:flex;flex-direction:column;gap:10px;border:1px solid rgba(255,255,255,0.16);border-radius:18px;padding:26px}
+.ab-contact{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:#A9D9B8;border-radius:22px;padding:36px 40px}
+@media (max-width:900px){.ab-hero,.ab-find{grid-template-columns:1fr;gap:28px}.ab-prin{grid-template-columns:1fr}.ab-list li{grid-template-columns:44px 1fr}.ab-d{grid-column:2}.ab-h1{font-size:46px}.ab-hero{padding-bottom:56px}.ab-contact{padding:28px}.ab-quote{font-size:26px;margin-bottom:56px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -58,47 +75,49 @@ body{margin:0}
 <template id="h2t-template">
 <div style="font-family: Inter, system-ui, sans-serif; color: #243746; background: #FAF9F6; min-height: 100vh; display: flex; flex-direction: column">
 <dc-import name="SiteHeader" hint-size="100%,110px"></dc-import>
-<main style="flex: 1 0 auto">
-<article style="max-width: 820px; margin: 0 auto; padding: 56px 24px 96px; display: flex; flex-direction: column; gap: 44px">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 14px; font-weight: 500; color: #5A6973"><a href="index.html" style="color: #5A6973">Home</a> / About</p>
-<h1 style="margin: 0; font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">About Here to There</h1>
-<p style="margin: 0; font-size: 21px; line-height: 1.55; color: #243746">Healthcare changes every time your life does. Here to There meets you where you are and walks you to where you need to go, in plain English.</p>
+<main style="flex: 1 0 auto; background: #1F3D31; color: #FFFFFF">
+<article class="ab">
+
+<p style="margin: 0 0 28px; font-size: 14px; font-weight: 500; color: #C5D0D6"><a href="index.html" style="color: #C5D0D6">Home</a> / About</p>
+
+<section class="ab-hero">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h1 class="ab-h1" style="font-family: 'Plus Jakarta Sans', sans-serif">Healthcare, from here to there.</h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.55; color: #FFFFFF">Healthcare changes every time your life does. Here to There meets you where you are and walks you to where you need to go, in plain English.</p>
 </div>
-
-<section style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
-<div data-picture-slot="" style="flex: 0 0 200px; width: 200px; aspect-ratio: 1 / 1; border-radius: 999px; background: #BEC3C5; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #5A6973">Your photo</div>
-<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 28px; font-weight: 700">Who’s behind it</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F5E69">Hi, I’m Alex. I work in healthcare policy, digging into how Medicare, drug prices, and hospitals work, and where the money goes. I’m originally from Georgia and live in New York.</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F5E69">Even for people who work in healthcare, this stuff is confusing. For everyone else, it can feel impossible. I started Here to There because most of what’s written about health insurance assumes you already know the words. These guides start at the beginning.</p>
+<div class="ab-bio">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A9D9B8">Who’s behind it</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #FFFFFF">I’m Alexandria “Alex” Pinckney. I work in healthcare policy as a consultant, digging into how Medicare, drug prices, and insurance actually work. Here to There is my personal project. It’s my hope that this resource will help people understand how healthcare works for them.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #FFFFFF">Even for people who work in healthcare, this stuff is confusing. I started Here to There to give people neutral, easy-to-understand information, so they can make the decision that’s right for them without being sold something.</p>
 </div>
 </section>
 
-<section style="display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 28px; font-weight: 700">What you’ll find here</h2>
-<ul style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 18px; line-height: 1.6; color: #4F5E69"><li><strong style="color: #243746">Guides for your situation,</strong> like starting a job, turning 65, or losing coverage, that show only the options that apply to you.</li><li><strong style="color: #243746">Decoders</strong> that walk through the paperwork line by line: your insurance card, a medical bill, a denial letter.</li><li><strong style="color: #243746">Tools</strong> that use your own details, like checking what coverage you might qualify for or writing an appeal letter.</li><li><strong style="color: #243746">Health Policy 101,</strong> for when you want to understand how the whole system fits together.</li></ul>
+<blockquote class="ab-quote" style="font-family: 'Plus Jakarta Sans', sans-serif">“Neutral, easy-to-understand information, without being sold something.”</blockquote>
+
+<section class="ab-find">
+<h2 class="ab-h2" style="font-family: 'Plus Jakarta Sans', sans-serif">What you’ll find here</h2>
+<ol class="ab-list">
+<li><span class="ab-num" style="font-family: 'Plus Jakarta Sans', sans-serif">01</span><span class="ab-t" style="font-family: 'Plus Jakarta Sans', sans-serif">Guides for your situation</span><span class="ab-d">Like starting a job, turning 65, or losing coverage, that show only the options that apply to you.</span></li>
+<li><span class="ab-num" style="font-family: 'Plus Jakarta Sans', sans-serif">02</span><span class="ab-t" style="font-family: 'Plus Jakarta Sans', sans-serif">Decoders</span><span class="ab-d">Walk through the paperwork line by line: your insurance card, a medical bill, a denial letter.</span></li>
+<li><span class="ab-num" style="font-family: 'Plus Jakarta Sans', sans-serif">03</span><span class="ab-t" style="font-family: 'Plus Jakarta Sans', sans-serif">Tools</span><span class="ab-d">Use your own details, like checking what coverage you might qualify for or writing an appeal letter.</span></li>
+<li><span class="ab-num" style="font-family: 'Plus Jakarta Sans', sans-serif">04</span><span class="ab-t" style="font-family: 'Plus Jakarta Sans', sans-serif">Health Policy 101</span><span class="ab-d">For when you want to understand how the whole system fits together.</span></li>
+</ol>
 </section>
 
-<section style="display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 28px; font-weight: 700">How the guides stay accurate</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F5E69">Facts on this site come from official sources like HealthCare.gov, Medicare.gov, CMS, and state agencies. Guides stick to how things work right now and get updated when the rules change. If you spot something that’s wrong or out of date, please tell me.</p>
+<section class="ab-prin">
+<div class="ab-card"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700; color: #FFFFFF">How the guides stay accurate</h2><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C5D0D6">Facts on this site come from official sources like HealthCare.gov, Medicare.gov, CMS, and state agencies. Guides stick to how things work right now and get updated when the rules change. If you spot something that’s wrong or out of date, please tell me.</p></div>
+<div class="ab-card"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700; color: #FFFFFF">Independent and nonpartisan</h2><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C5D0D6">Here to There isn’t connected to any insurance company, hospital, employer, or government agency. The guides explain how things work, not which side to take. When a topic is up for debate, like Medicare for All, you’ll get what supporters and critics each say.</p></div>
+<div class="ab-card"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700; color: #FFFFFF">Education, not advice</h2><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C5D0D6">Everything here is meant to help you understand your options. <strong style="color: #FFFFFF">It isn’t personal insurance, legal, or medical advice.</strong> For decisions about your own coverage, talk to your state’s Medicaid office or a free counselor.</p></div>
 </section>
 
-<section style="display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 28px; font-weight: 700">Independent and nonpartisan</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F5E69">Here to There isn’t connected to any insurance company, hospital, employer, or government agency. The guides explain how things work, not which side to take. When a topic is up for debate, like Medicare for All, you’ll get what supporters and critics each say.</p>
+<section class="ab-contact">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 700; color: #1F3D31">Get in touch</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #2E4A3E">Questions, corrections, or ideas for a guide?</p>
+</div>
+<a href="mailto:heretotherehealth@gmail.com" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 12px 24px; border-radius: 999px; background: #1F3D31; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none">heretotherehealth@gmail.com</a>
 </section>
 
-<section style="background: #F1F1EF; border: 1px solid #BEC3C5; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 22px; font-weight: 700">Education, not advice</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4F5E69">Everything here is meant to help you understand your options. It isn’t personal insurance, legal, or medical advice. For decisions about your own coverage, talk to your plan, your state’s Medicaid office, or a free counselor.</p>
-</section>
-
-<section style="display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 28px; font-weight: 700">Get in touch</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #4F5E69">Questions, corrections, or ideas for a guide? Email [YOUR EMAIL].</p>
-</section>
 </article>
 </main>
 <dc-import name="SiteFooter" hint-size="100%,140px"></dc-import>
