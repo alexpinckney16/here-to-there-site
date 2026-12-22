@@ -44,6 +44,10 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 @media (max-width: 960px){.navlist,.utilbar,.navpanel{display:none !important}.mmenu-btn{display:inline-flex}}
 @media (min-width: 961px){.msheet{display:none !important}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
@@ -95,13 +99,22 @@ body{margin:0}
 </div>
 </div>
 </main>
-<footer style="border-top: 1px solid #BEC3C5; margin-top: auto">
-<div style="max-width: 1120px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; color: #5A6973">
-<span>Here to There Healthcare</span>
-<span>Educational content, not personal insurance or legal advice.</span>
+<dc-import name="SiteFooter" hint-size="100%,140px"></dc-import>
+</div>
+</template>
+<template id="h2t-tpl-SiteFooter">
+<footer style="font-family: Inter, system-ui, sans-serif; border-top: 1px solid #BEC3C5; background: #FFFFFF; color: #5A6973">
+<div style="max-width: 1120px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 24px) 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: flex-start; font-size: 14px; line-height: 1.6">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 700; color: #243746">Here to There Healthcare</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 18px"><a href="About.html" style="color: #164E63; padding: 4px 0">About</a><a href="Glossary.html" style="color: #164E63; padding: 4px 0">Glossary</a><a href="Tools.html" style="color: #164E63; padding: 4px 0">Tools</a></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 520px">
+<span>Educational content, not legal, medical or financial advice.</span>
+<template data-sc="if" data-value="{{hasUpdated}}"><span style="font-weight: 600; color: #38424D">Last updated {{updated}}</span></template>
+</div>
 </div>
 </footer>
-</div>
 </template>
 <template id="h2t-tpl-SiteHeader">
 <div style="font-family: Inter, system-ui, sans-serif; color: #243746; position: relative; z-index: 40">
@@ -130,6 +143,17 @@ body{margin:0}
 </div>
 </template>
 <script src="runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() {
+    const updated = this.props.updated ?? '';
+    return { updated: updated, hasUpdated: !!updated };
+  }
+}
+H2T.define("SiteFooter", Component);
+})();
+</script>
 <script>
 (function () {
 const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Appeal a Denial", "Write a letter asking your plan to look again.", "AppealLetter.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "", ""], ["What Is Medicare for All?", "", ""]]}];
@@ -192,5 +216,6 @@ class Component extends DCLogic {
 H2T.mount(Component);
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "53e1a17e095e4910982421da330f50dd"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

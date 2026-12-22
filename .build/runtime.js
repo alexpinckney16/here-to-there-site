@@ -106,6 +106,14 @@
     if (node.localName === 'dc-import') {
       var host = document.createElement('div');
       host.setAttribute('data-h2t-child', node.getAttribute('name') || '');
+      var cprops = {};
+      Array.prototype.forEach.call(node.attributes, function (at) {
+        if (at.name === 'name' || at.name.indexOf('hint-') === 0) return;
+        var key = at.name.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); });
+        var wm = WHOLE.exec(at.value);
+        cprops[key] = wm ? lookup(scope, wm[1]) : interp(at.value, scope);
+      });
+      host.__props = cprops;
       out.push(host);
       return;
     }
@@ -209,7 +217,7 @@
       var d = defs[name];
       if (!d) continue;
       h.style.display = 'contents';
-      h.__comp = start(d.Component, d.tpl, h);
+      h.__comp = start(d.Component, d.tpl, h, h.__props || {});
     }
   }
 
@@ -222,8 +230,9 @@
     mountChildren(comp.__root);
   }
 
-  function start(Component, tpl, root) {
-    var comp = new Component({});
+  function start(Component, tpl, root, props) {
+    var comp = new Component(props || {});
+    comp.props = props || {};
     if (!comp.state) comp.state = {};
     comp.__tpl = tpl; comp.__root = root;
     render(comp);

@@ -11,7 +11,7 @@ import sys
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHARED = {'SiteHeader'}  # pieces used inside pages, not pages of their own
+SHARED = {'SiteHeader', 'SiteFooter'}  # pieces used inside pages, not pages of their own
 
 
 def out_name(stem):
@@ -43,6 +43,9 @@ def convert_flow(body):
 
 SITE = 'https://www.heretotherehealthcare.com/'
 SITE_NAME = 'Here to There'
+# Cloudflare Web Analytics (cookie-free visitor counts), added to every built page.
+ANALYTICS = ('<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+             'data-cf-beacon=\'{"token": "53e1a17e095e4910982421da330f50dd"}\'></script><!-- End Cloudflare Web Analytics -->')
 
 
 def plain(fragment):
@@ -157,6 +160,7 @@ def page(stem, p, shared):
         '<script src="runtime.js"></script>',
         '\n'.join(scripts),
         '<script>\n(function () {\n%s\nH2T.mount(Component);\n})();\n</script>' % p['code'],
+        ANALYTICS,
         '</body>',
         '</html>',
         '',
