@@ -79,7 +79,6 @@ body{margin:0}
 <template data-sc="for" data-list="{{stateOpts}}" data-as="o">
 <option value="{{o.value}}">{{o.label}}</option>
 </template>
-<option value="" disabled="disabled">More states coming soon</option>
 </select>
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6973" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
 </div>
@@ -134,9 +133,16 @@ body{margin:0}
 </form>
 
 <section aria-live="polite" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<template data-sc="if" data-value="{{noState}}">
+<div style="background: #243746; color: #FFFFFF; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2">Pick your state to see your result</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CBCECF">Income limits are different in every state, so that’s the first thing we need to know.</p>
+</div>
+</template>
+<template data-sc="if" data-value="{{hasState}}">
 
 <div style="background: #243746; color: #FFFFFF; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A9C7B9">You'd most likely qualify for</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A9C7B9">{{kicker}}</p>
 <h2 style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.15">{{program}}</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CBCECF">{{why}}</p>
 <p style="margin: 0; font-size: 16px; font-weight: 600; color: #FFFFFF">{{cost}}</p>
@@ -181,11 +187,13 @@ body{margin:0}
 <div style="background: #FFFFFF; border: 1px solid #BEC3C5; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.55; color: #4F5E69">
 <strong style="color: #243746; font-size: 15px">Good to know</strong>
 <span>This is an estimate, not a decision. Only your state can tell you if you qualify, so it’s worth applying even if you’re not sure.</span>
-<span>Immigration status can change which programs you're eligible for. If that applies to you, NY State of Health or Legal Aid can walk you through your options.</span>
-<span>Starting in 2027, many adults on Medicaid will need to show they work, study, or volunteer at least 80 hours a month.</span>
-<span>{{stateNote}}</span>
-<span>Uses 2026 income limits. These change every year.</span>
+<template data-sc="if" data-value="{{hasNote}}"><span>{{stateNote}}</span></template>
+<template data-sc="if" data-value="{{hasWork}}"><span>Starting in 2027, many adults on Medicaid will need to show they work, study, or volunteer at least 80 hours a month. Some people don’t have to, like parents of kids 13 and under.</span></template>
+<span>Immigration status can change which programs you’re eligible for. If that applies to you, your state’s Medicaid office or a <a href="https://localhelp.healthcare.gov" style="color: #164E63">free local helper</a> can walk you through your options.</span>
+<span>If you have a disability, you may qualify for Medicaid under different rules.</span>
+<span>Uses 2026 income limits, which change every year. Sources: <a href="https://www.kff.org/affordable-care-act/state-indicator/medicaid-and-chip-income-eligibility-limits-for-children-as-a-percent-of-the-federal-poverty-level/" style="color: #164E63">KFF</a> and the <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" style="color: #164E63">federal poverty guidelines</a>.</span>
 </div>
+</template>
 
 </section>
 </div>
@@ -305,116 +313,180 @@ try {
     }, true);
   }
 } catch (err) {}
+const STATES = {
+  AL: {"name": "Alabama", "kidMed": 146, "kidTop": 317, "pregMed": 146, "pregTop": 317, "url": "https://medicaid.alabama.gov/", "chip": "ALL Kids", "parent": 18, "note": "Alabama didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."},
+  AK: {"name": "Alaska", "kidMed": 208, "kidTop": 208, "pregMed": 230, "pregTop": 230, "url": "https://health.alaska.gov/"},
+  AZ: {"name": "Arizona", "kidMed": 138, "kidTop": 230, "pregMed": 161, "pregTop": 161, "url": "https://azahcccs.gov/", "med": "AHCCCS", "chip": "KidsCare"},
+  AR: {"name": "Arkansas", "kidMed": 147, "kidTop": 216, "pregMed": 214, "pregTop": 214, "url": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/health-care-programs/", "chip": "ARKids First"},
+  CA: {"name": "California", "kidMed": 266, "kidTop": 266, "pregMed": 213, "pregTop": 322, "url": "https://www.coveredca.com", "med": "Medi-Cal", "mkt": ["Covered California", "https://www.coveredca.com"], "note": "California stopped accepting new full Medi-Cal applications from undocumented adults in 2026, and brought back asset checks for older and disabled applicants."},
+  CO: {"name": "Colorado", "kidMed": 147, "kidTop": 265, "pregMed": 195, "pregTop": 265, "url": "https://www.healthfirstcolorado.com/", "med": "Health First Colorado", "chip": "Child Health Plan Plus", "mkt": ["Connect for Health Colorado", "https://connectforhealthco.com"]},
+  CT: {"name": "Connecticut", "kidMed": 201, "kidTop": 323, "pregMed": 263, "pregTop": 263, "url": "https://health.ct.gov/", "med": "HUSKY Health", "chip": "HUSKY B", "mkt": ["Access Health CT", "https://www.accesshealthct.com"]},
+  DE: {"name": "Delaware", "kidMed": 138, "kidTop": 217, "pregMed": 217, "pregTop": 217, "url": "https://dhss.delaware.gov/dmma/", "chip": "Delaware Healthy Children Program"},
+  DC: {"name": "District of Columbia", "kidMed": 324, "kidTop": 324, "pregMed": 324, "pregTop": 324, "url": "https://districtdirect.dc.gov/ua/", "mkt": ["DC Health Link", "https://www.dchealthlink.com"], "bhp": ["The Healthy DC Plan", "Healthy DC", "https://www.dchealthlink.com"]},
+  FL: {"name": "Florida", "kidMed": 138, "kidTop": 215, "pregMed": 196, "pregTop": 196, "url": "https://ahca.myflorida.com/", "chip": "Florida KidCare", "parent": 26, "note": "Florida didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."},
+  GA: {"name": "Georgia", "kidMed": 138, "kidTop": 252, "pregMed": 225, "pregTop": 225, "url": "https://gateway.ga.gov", "chip": "PeachCare for Kids", "mkt": ["Georgia Access", "https://georgiaaccess.gov"], "parent": 33, "note": "Georgia didn’t expand Medicaid. Most adults without kids can only get it through Pathways, which requires 80 hours a month of work, school, or volunteering, unless you’re exempt."},
+  HI: {"name": "Hawaii", "kidMed": 313, "kidTop": 313, "pregMed": 196, "pregTop": 196, "url": "https://medquest.hawaii.gov/", "med": "Med-QUEST"},
+  ID: {"name": "Idaho", "kidMed": 138, "kidTop": 190, "pregMed": 138, "pregTop": 138, "url": "https://healthandwelfare.idaho.gov/", "mkt": ["Your Health Idaho", "https://www.yourhealthidaho.org"]},
+  IL: {"name": "Illinois", "kidMed": 318, "kidTop": 318, "pregMed": 213, "pregTop": 213, "url": "https://hfs.illinois.gov/", "mkt": ["Get Covered Illinois", "https://getcovered.illinois.gov"]},
+  IN: {"name": "Indiana", "kidMed": 163, "kidTop": 255, "pregMed": 213, "pregTop": 213, "url": "https://www.in.gov/fssa/dfr/"},
+  IA: {"name": "Iowa", "kidMed": 172, "kidTop": 307, "pregMed": 220, "pregTop": 220, "url": "https://hhs.iowa.gov/", "chip": "Hawki"},
+  KS: {"name": "Kansas", "kidMed": 138, "kidTop": 255, "pregMed": 171, "pregTop": 171, "url": "https://www.kancare.ks.gov/", "med": "KanCare", "parent": 38, "note": "Kansas didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."},
+  KY: {"name": "Kentucky", "kidMed": 218, "kidTop": 218, "pregMed": 195, "pregTop": 218, "url": "https://chfs.ky.gov/", "mkt": ["kynect", "https://kynect.ky.gov"]},
+  LA: {"name": "Louisiana", "kidMed": 217, "kidTop": 255, "pregMed": 138, "pregTop": 214, "url": "https://www.myplan.healthy.la.gov/", "chip": "LaCHIP"},
+  ME: {"name": "Maine", "kidMed": 305, "kidTop": 305, "pregMed": 214, "pregTop": 214, "url": "https://www.maine.gov/dhhs/", "med": "MaineCare", "mkt": ["CoverME.gov", "https://www.coverme.gov"]},
+  MD: {"name": "Maryland", "kidMed": 322, "kidTop": 322, "pregMed": 264, "pregTop": 264, "url": "https://health.maryland.gov/", "mkt": ["Maryland Health Connection", "https://www.marylandhealthconnection.gov"]},
+  MA: {"name": "Massachusetts", "kidMed": 155, "kidTop": 305, "pregMed": 205, "pregTop": 205, "url": "https://www.mass.gov/topics/masshealth", "med": "MassHealth", "chip": "MassHealth", "mkt": ["the Massachusetts Health Connector", "https://www.mahealthconnector.org"]},
+  MI: {"name": "Michigan", "kidMed": 217, "kidTop": 217, "pregMed": 200, "pregTop": 200, "url": "https://www.michigan.gov/mdhhs/"},
+  MN: {"name": "Minnesota", "kidMed": 280, "kidTop": 280, "pregMed": 283, "pregTop": 283, "url": "https://mn.gov/dhs/", "med": "Medical Assistance", "mkt": ["MNsure", "https://www.mnsure.org"], "bhp": ["MinnesotaCare", "MN Care", "https://www.mnsure.org"], "note": "Babies under 2 can qualify at slightly higher incomes than older kids."},
+  MS: {"name": "Mississippi", "kidMed": 138, "kidTop": 214, "pregMed": 199, "pregTop": 199, "url": "https://www.medicaid.ms.gov/", "parent": 21, "note": "Mississippi didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."},
+  MO: {"name": "Missouri", "kidMed": 155, "kidTop": 305, "pregMed": 196, "pregTop": 305, "url": "https://dss.mo.gov/", "med": "MO HealthNet", "chip": "MO HealthNet for Kids"},
+  MT: {"name": "Montana", "kidMed": 148, "kidTop": 266, "pregMed": 162, "pregTop": 162, "url": "https://dphhs.mt.gov/", "chip": "Healthy Montana Kids"},
+  NE: {"name": "Nebraska", "kidMed": 218, "kidTop": 218, "pregMed": 199, "pregTop": 202, "url": "https://dhhs.ne.gov/"},
+  NV: {"name": "Nevada", "kidMed": 138, "kidTop": 205, "pregMed": 205, "pregTop": 205, "url": "https://www.dhs.nv.gov/", "chip": "Nevada Check Up", "mkt": ["Nevada Health Link", "https://www.nevadahealthlink.com"]},
+  NH: {"name": "New Hampshire", "kidMed": 323, "kidTop": 323, "pregMed": 201, "pregTop": 201, "url": "https://www.dhhs.nh.gov/"},
+  NJ: {"name": "New Jersey", "kidMed": 147, "kidTop": 355, "pregMed": 194, "pregTop": 205, "url": "https://www.nj.gov/humanservices/", "med": "NJ FamilyCare", "chip": "NJ FamilyCare", "mkt": ["Get Covered New Jersey", "https://www.nj.gov/getcoverednj/"]},
+  NM: {"name": "New Mexico", "kidMed": 245, "kidTop": 245, "pregMed": 255, "pregTop": 255, "url": "https://www.hca.nm.gov/", "mkt": ["BeWell", "https://bewellnm.com"], "note": "Kids under 6 can qualify at higher incomes than older kids, up to 305% of the poverty line."},
+  NY: {"name": "New York", "kidMed": 154, "kidTop": 405, "pregMed": 223, "pregTop": 223, "url": "https://nystateofhealth.ny.gov", "chip": "Child Health Plus", "mkt": ["NY State of Health", "https://nystateofhealth.ny.gov"], "bhp": ["The Essential Plan", "Essential", "https://nystateofhealth.ny.gov"], "note": "New York’s Essential Plan limit dropped from 250% to 200% of the poverty line in July 2026."},
+  NC: {"name": "North Carolina", "kidMed": 216, "kidTop": 216, "pregMed": 201, "pregTop": 201, "url": "https://medicaid.ncdhhs.gov", "note": "North Carolina expanded Medicaid in December 2023, so adults without kids can now qualify."},
+  ND: {"name": "North Dakota", "kidMed": 205, "kidTop": 205, "pregMed": 175, "pregTop": 175, "url": "https://www.hhs.nd.gov/"},
+  OH: {"name": "Ohio", "kidMed": 211, "kidTop": 211, "pregMed": 205, "pregTop": 205, "url": "https://medicaid.ohio.gov/"},
+  OK: {"name": "Oklahoma", "kidMed": 210, "kidTop": 210, "pregMed": 210, "pregTop": 210, "url": "https://oklahoma.gov/ohca.html", "med": "SoonerCare"},
+  OR: {"name": "Oregon", "kidMed": 305, "kidTop": 305, "pregMed": 190, "pregTop": 190, "url": "https://one.oregon.gov/", "med": "Oregon Health Plan", "mkt": ["Explore Health Oregon", "https://explorehealthor.gov"], "bhp": ["OHP Bridge", "OHP Bridge", "https://one.oregon.gov"]},
+  PA: {"name": "Pennsylvania", "kidMed": 138, "kidTop": 319, "pregMed": 220, "pregTop": 220, "url": "https://www.pa.gov/agencies/dhs", "med": "Medical Assistance", "mkt": ["Pennie", "https://pennie.com"]},
+  RI: {"name": "Rhode Island", "kidMed": 266, "kidTop": 266, "pregMed": 190, "pregTop": 258, "url": "https://eohhs.ri.gov/", "mkt": ["HealthSource RI", "https://healthsourceri.com"]},
+  SC: {"name": "South Carolina", "kidMed": 213, "kidTop": 213, "pregMed": 199, "pregTop": 199, "url": "https://www.scdhhs.gov/", "med": "Healthy Connections", "parent": 67, "note": "South Carolina didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."},
+  SD: {"name": "South Dakota", "kidMed": 187, "kidTop": 209, "pregMed": 138, "pregTop": 138, "url": "https://dss.sd.gov/"},
+  TN: {"name": "Tennessee", "kidMed": 216, "kidTop": 255, "pregMed": 255, "pregTop": 255, "url": "https://www.tn.gov/health.html", "med": "TennCare", "chip": "CoverKids", "parent": 105, "note": "Tennessee didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."},
+  TX: {"name": "Texas", "kidMed": 138, "kidTop": 206, "pregMed": 203, "pregTop": 207, "url": "https://www.hhs.texas.gov/", "parent": 15, "note": "Texas didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."},
+  UT: {"name": "Utah", "kidMed": 138, "kidTop": 205, "pregMed": 144, "pregTop": 144, "url": "https://medicaid.utah.gov/"},
+  VT: {"name": "Vermont", "kidMed": 317, "kidTop": 317, "pregMed": 213, "pregTop": 213, "url": "https://dvha.vermont.gov/", "mkt": ["Vermont Health Connect", "https://info.healthconnect.vermont.gov"]},
+  VA: {"name": "Virginia", "kidMed": 148, "kidTop": 205, "pregMed": 143, "pregTop": 205, "url": "https://www.dmas.virginia.gov/", "chip": "FAMIS", "mkt": ["Virginia’s Insurance Marketplace", "https://www.marketplace.virginia.gov"]},
+  WA: {"name": "Washington", "kidMed": 215, "kidTop": 317, "pregMed": 215, "pregTop": 215, "url": "https://www.hca.wa.gov/", "med": "Apple Health", "chip": "Apple Health for Kids", "mkt": ["Washington Healthplanfinder", "https://www.wahealthplanfinder.org"]},
+  WV: {"name": "West Virginia", "kidMed": 138, "kidTop": 305, "pregMed": 185, "pregTop": 305, "url": "https://dhhr.wv.gov", "chip": "WVCHIP"},
+  WI: {"name": "Wisconsin", "kidMed": 156, "kidTop": 306, "pregMed": 306, "pregTop": 306, "url": "https://www.dhs.wisconsin.gov/", "med": "BadgerCare Plus", "chip": "BadgerCare Plus", "parent": 100, "note": "Wisconsin didn’t expand Medicaid the way most states did, but BadgerCare Plus still covers adults up to the poverty line."},
+  WY: {"name": "Wyoming", "kidMed": 205, "kidTop": 205, "pregMed": 159, "pregTop": 159, "url": "https://health.wyo.gov/", "parent": 43, "note": "Wyoming didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."}
+};
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { st: 'NY', size: 1, income: 2400, age: 'adult', pregnant: false, kids: false };
+    this.state = { st: '', size: 1, income: 2000, age: 'adult', pregnant: false, kids: false };
   }
   renderVals() {
     const s = this.state;
-    const C = { med: '#164E63', mid: '#4E7064', mkt: '#164E63', gap: '#8A5A00' };
-    const STATES = {
-      NY: {
-        name: 'New York', expansion: true,
-        tiers: [[138, 'Medicaid', 'Medicaid', C.med], [200, 'The Essential Plan', 'Essential', C.mid], [null, 'A Marketplace plan', 'Marketplace', C.mkt]],
-        kidMed: 154, kidMid: null, kidMidName: '', kidTop: 'Child Health Plus', kidTopAll: true,
-        preg: 223,
-        apply: ['https://nystateofhealth.ny.gov', 'Apply at NY State of Health →'],
-        mktName: 'NY State of Health',
-        note: 'New York’s Essential Plan limit dropped from 250% to 200% of the poverty line in July 2026.'
-      },
-      CA: {
-        name: 'California', expansion: true,
-        tiers: [[138, 'Medi-Cal', 'Medi-Cal', C.med], [null, 'A Covered California plan', 'Covered California', C.mkt]],
-        kidMed: 266, kidMid: null, kidMidName: '', kidTop: 'A Covered California plan', kidTopAll: false,
-        preg: 213,
-        apply: ['https://www.coveredca.com', 'Apply at Covered California →'],
-        mktName: 'Covered California',
-        note: 'California stopped accepting new full Medi-Cal applications from undocumented adults in 2026, and brought back asset checks for older and disabled applicants.'
-      },
-      NC: {
-        name: 'North Carolina', expansion: true,
-        tiers: [[138, 'NC Medicaid', 'Medicaid', C.med], [null, 'A Marketplace plan', 'Marketplace', C.mkt]],
-        kidMed: 216, kidMid: null, kidMidName: '', kidTop: 'A Marketplace plan', kidTopAll: false,
-        preg: 201,
-        apply: ['https://medicaid.ncdhhs.gov', 'Apply for NC Medicaid →'],
-        mktName: 'HealthCare.gov',
-        note: 'North Carolina expanded Medicaid in December 2023, so adults without kids can now qualify.'
-      },
-      GA: {
-        name: 'Georgia', expansion: false,
-        tiers: [[100, 'Georgia Pathways', 'Pathways*', C.gap], [null, 'A Georgia Access plan', 'Georgia Access', C.mkt]],
-        kidMed: 133, kidMid: 252, kidMidName: 'PeachCare for Kids', kidTop: 'A Georgia Access plan', kidTopAll: false,
-        preg: 220,
-        apply: ['https://gateway.ga.gov', 'Apply at Georgia Gateway →'],
-        mktName: 'Georgia Access',
-        note: 'Georgia did not expand Medicaid. Most adults without kids can only get it through Pathways, which requires 80 hours a month of work, school, or volunteering.'
-      }
-    };
-    const cfg = STATES[s.st];
+    const C = { med: '#164E63', mid: '#4E7064', mkt: '#243746', gap: '#8A5A00' };
+    const cfg = STATES[s.st] || { name: '', kidMed: 138, kidTop: 200, pregMed: 138, pregTop: 138, url: '' };
     const fmt = (n) => '$' + Math.ceil(n).toLocaleString('en-US');
-    const fplMonth = (15960 + 5680 * (s.size - 1)) / 12;
+    const base = s.st === 'AK' ? [19950, 7100] : s.st === 'HI' ? [18360, 6530] : [15960, 5680];
+    const fplMonth = (base[0] + base[1] * (s.size - 1)) / 12;
     const inc = Math.max(0, Number(s.income) || 0);
     const pct = (inc / fplMonth) * 100;
+    const under = (lim) => inc <= Math.ceil(fplMonth * lim / 100);
     const pill = (on) => 'font: inherit; font-size: 15px; font-weight: 600; padding: 12px 18px; border-radius: 999px; cursor: pointer; ' + (on ? 'background: #243746; color: #FFFFFF; border: 1px solid #243746' : 'background: #FFFFFF; color: #243746; border: 1px solid #A4ABB0');
     const opts = (key, list) => list.map(([val, label]) => ({ label, pressed: s[key] === val ? 'true' : 'false', style: pill(s[key] === val), pick: () => this.setState({ [key]: val }) }));
 
-    let program, why, cost, gap = false, gapText = '', showLadder = true;
+    const the = cfg.name === 'District of Columbia' ? 'DC' : cfg.name;
+    const medName = cfg.med ? cfg.med + ' (Medicaid)' : 'Medicaid';
+    const chipName = cfg.chip ? cfg.chip + ' (CHIP)' : 'CHIP';
+    const mktName = cfg.mkt ? cfg.mkt[0] : 'HealthCare.gov';
+    const mktUrl = cfg.mkt ? cfg.mkt[1] : 'https://www.healthcare.gov';
+    const medLink = [cfg.url, 'Go to ' + the + '’s Medicaid site →'];
+    const mktLink = [mktUrl, 'Shop on ' + mktName + ' →'];
+    const exp = cfg.parent === undefined;
+    const partial = s.st === 'GA' || s.st === 'WI';
+    const credit = under(400) ? 'At your income, you may get a tax credit that lowers the monthly cost, unless a job offers you affordable coverage.' : 'At your income, you’d most likely pay full price, since the tax credit stops at 400% of the poverty line.';
+    const mktCost = 'Cost depends on the plan and your income.';
+
+    let kicker = 'You’d most likely qualify for', program, why, cost, link = medLink, gap = false, gapText = '', showLadder = true, ladder;
     if (s.age === 'senior') {
+      kicker = 'You’d most likely start with';
       program = 'Medicare';
-      why = 'At 65 and older, Medicare is your starting point. If your income and savings are low, Medicaid can help pay what Medicare doesn’t, but it uses different rules, including a limit on savings.';
+      why = 'At 65 and older, Medicare is your starting point. If your income and savings are low, Medicaid can help pay what Medicare doesn’t, but it uses different rules, including a limit on savings in most states.';
       cost = 'Most people pay a monthly premium for Part B.';
+      link = ['MedicareJourney.html', 'See how to get on Medicare →'];
       showLadder = false;
+      ladder = [[138, 'Medicaid', C.med]];
     } else if (s.age === 'child') {
-      if (pct <= cfg.kidMed) { program = 'Medicaid'; why = 'Children qualify for Medicaid in ' + cfg.name + ' in households earning up to ' + cfg.kidMed + '% of the poverty line.'; cost = 'Free.'; }
-      else if (cfg.kidMid && pct <= cfg.kidMid) { program = cfg.kidMidName; why = cfg.name + '’s program for kids whose families earn too much for Medicaid, up to ' + cfg.kidMid + '% of the poverty line.'; cost = 'Low cost, with small monthly premiums.'; }
-      else if (cfg.kidTopAll) { program = cfg.kidTop; why = 'New York’s program for kids whose families earn too much for Medicaid. Any child in the state can enroll.'; cost = 'Free or low cost, depending on income.'; }
-      else { program = cfg.kidTop; why = 'Your income is above ' + cfg.name + '’s limit for children’s Medicaid, so you’d look at a family plan through ' + cfg.mktName + '.'; cost = 'Cost depends on the plan and your income.'; }
-    } else if (s.pregnant && pct <= cfg.preg) {
-      program = 'Medicaid'; why = 'Pregnant people in ' + cfg.name + ' qualify for Medicaid with income up to ' + cfg.preg + '% of the poverty line. Count the baby in your household size.'; cost = 'Free.';
-    } else if (!cfg.expansion) {
-      if (s.kids && pct <= 35) {
-        program = 'Medicaid for parents'; why = 'Georgia covers parents with very low incomes, about a third of the poverty line, without a work requirement.'; cost = 'Free.';
-      } else if (pct <= 100) {
-        program = 'Georgia Pathways'; why = 'Adults earning up to 100% of the poverty line can get Medicaid through Pathways, if they log 80 hours a month of work, school, job training, or volunteering.'; cost = 'Free.';
-        gap = true; gapText = 'If you can’t meet the hours, you may fall into the coverage gap: too little income for Marketplace help, but no Medicaid. Community health centers offer low-cost care on a sliding scale.';
-      } else {
-        program = 'A Georgia Access plan'; why = 'Georgia didn’t expand Medicaid, so adults above the poverty line shop for a plan on Georgia Access, the state’s marketplace. At your income you’d likely get help lowering the cost.'; cost = 'Cost depends on the plan and your income.';
-      }
+      if (under(cfg.kidMed)) { program = medName; why = 'Kids in ' + the + ' qualify for Medicaid in households earning up to ' + cfg.kidMed + '% of the poverty line.'; cost = 'Free or low cost.'; }
+      else if (s.st === 'NY') { program = chipName; why = 'New York’s program for kids whose families earn too much for Medicaid. Any child in the state can enroll.'; cost = 'Free or low cost, depending on income. At higher incomes, you’d pay the full premium.'; link = [mktUrl, 'Apply at NY State of Health →']; }
+      else if (under(cfg.kidTop)) { program = chipName; why = the + '’s program for kids whose families earn too much for Medicaid, up to ' + cfg.kidTop + '% of the poverty line. Babies and younger kids may get Medicaid instead.'; cost = 'Free or low cost. Some families pay a small monthly premium.'; }
+      else { kicker = 'You’d most likely look at'; program = 'A Marketplace plan'; why = 'Your income is above ' + the + '’s limit for kids’ coverage, so you’d look at a plan through ' + mktName + '. ' + credit; cost = mktCost; link = mktLink; }
+      ladder = [[cfg.kidMed, 'Medicaid', C.med]];
+      if (s.st === 'NY') ladder.push([null, 'Child Health Plus', C.mid]);
+      else { if (cfg.kidTop > cfg.kidMed) ladder.push([cfg.kidTop, 'CHIP', C.mid]); ladder.push([null, 'Marketplace', C.mkt]); }
+    } else if (s.pregnant && under(cfg.pregTop)) {
+      const reg = under(cfg.pregMed);
+      program = reg ? medName : 'Medicaid or CHIP for pregnancy';
+      why = 'If you’re pregnant in ' + the + ', you can qualify with income up to ' + cfg.pregTop + '% of the poverty line' + (reg ? '.' : ' through a program just for pregnancy.') + ' Count the baby in your household size.';
+      cost = 'Free or low cost.';
+      ladder = [[cfg.pregTop, 'Medicaid', C.med], [null, 'Marketplace', C.mkt]];
     } else {
-      const tier = cfg.tiers.find((t) => t[0] === null || pct <= t[0]);
-      program = tier[1];
-      if (tier === cfg.tiers[0]) { why = 'Adults under 65 in ' + cfg.name + ' qualify in households earning up to ' + tier[0] + '% of the poverty line.'; cost = 'Free.'; }
-      else if (tier[0] !== null) { why = 'New York’s plan for people who earn a bit too much for Medicaid, up to ' + tier[0] + '% of the poverty line.'; cost = 'Free or low cost.'; }
-      else { why = 'You earn above the Medicaid limit, so you’d shop for a plan through ' + cfg.mktName + '. Depending on income, you may get help lowering the monthly cost.'; cost = 'Cost depends on the plan and your income.'; }
+      const market = (lead) => { kicker = 'You’d most likely look at'; program = 'A Marketplace plan'; why = lead + ' so you’d shop for a plan through ' + mktName + '. ' + credit; cost = mktCost; link = mktLink; };
+      if (exp) {
+        ladder = [[138, 'Medicaid', C.med]];
+        if (cfg.bhp) ladder.push([200, cfg.bhp[1], C.mid]);
+        ladder.push([null, 'Marketplace', C.mkt]);
+        if (under(138)) { program = medName; why = 'Adults under 65 in ' + the + ' qualify in households earning up to 138% of the poverty line.'; cost = 'Free or low cost.'; }
+        else if (cfg.bhp && under(200)) { program = cfg.bhp[0]; why = the + '’s plan for people who earn a bit too much for Medicaid, up to 200% of the poverty line. You usually can’t get it if a job offers you affordable coverage.'; cost = 'Free or low cost.'; link = [cfg.bhp[2], 'See how to apply →']; }
+        else market('You earn above the Medicaid limit,');
+      } else if (s.st === 'WI') {
+        ladder = [[100, 'BadgerCare Plus', C.med], [null, 'Marketplace', C.mkt]];
+        if (under(100)) { program = medName; why = 'Adults under 65 in Wisconsin qualify in households earning up to 100% of the poverty line.'; cost = 'Free or low cost.'; }
+        else market('You earn above the BadgerCare Plus limit for adults,');
+      } else if (s.st === 'GA') {
+        ladder = [[100, 'Pathways', C.gap], [null, 'Marketplace', C.mkt]];
+        if (s.kids && under(cfg.parent)) { program = 'Medicaid for parents'; why = 'Georgia covers parents with very low incomes, about a third of the poverty line, without a work requirement.'; cost = 'Free or low cost.'; }
+        else if (under(100)) {
+          program = 'Georgia Pathways'; why = 'Adults earning up to 100% of the poverty line can get Medicaid through Pathways, if they log 80 hours a month of work, school, job training, or volunteering.'; cost = 'Free or low cost.';
+          gap = true; gapText = 'If you can’t meet the hours and you’re not exempt, you may fall into the coverage gap: too little income for Marketplace help, but no Medicaid. Community health centers offer low-cost care on a sliding scale.';
+        } else market('Georgia didn’t expand Medicaid to adults above the poverty line,');
+      } else {
+        ladder = [];
+        if (s.kids) ladder.push([cfg.parent, 'Medicaid', C.med]);
+        if (!s.kids || cfg.parent < 100) ladder.push([100, 'Coverage gap', C.gap]);
+        ladder.push([null, 'Marketplace', C.mkt]);
+        if (s.kids && under(cfg.parent)) { program = medName; why = 'Parents in ' + the + ' can qualify with income up to about ' + cfg.parent + '% of the poverty line.'; cost = 'Free or low cost.'; }
+        else if (pct < 100) {
+          kicker = 'You may be in the'; program = 'Coverage gap';
+          why = the + ' didn’t expand Medicaid, so ' + (s.kids ? 'your income is likely too high for Medicaid as a parent' : 'most adults without kids can’t get it') + ', and help with a Marketplace plan starts at 100% of the poverty line.';
+          cost = 'Community health centers charge based on what you can pay.';
+          gap = true; gapText = 'If you expect to earn at least ' + fmt(fplMonth * 12) + ' next year, you may qualify for help with a Marketplace plan. It’s still worth applying for Medicaid, since some situations have different rules.';
+          link = ['https://findahealthcenter.hrsa.gov', 'Find a health center near you →'];
+        } else market(the + ' didn’t expand Medicaid,');
+      }
     }
 
+    const lastTop = ladder.reduce((m, t) => Math.max(m, t[0] || 0), 0);
+    const scale = lastTop > 200 ? Math.max(300, lastTop + 130) : 300;
     let prev = 0;
-    const tiers = cfg.tiers.map((t) => {
-      const top = t[0] === null ? 300 : t[0];
-      const w = ((top - prev) / 300) * 100;
+    const tiers = ladder.map((t) => {
+      const open = t[0] === null;
+      const w = (((open ? scale : t[0]) - prev) / scale) * 100;
+      const flex = open ? '1 1 0' : '0 0 ' + w.toFixed(2) + '%';
       const out = {
-        short: t[2], from: prev + '%',
-        style: 'flex: ' + (t[0] === null ? '1 1 auto' : '0 0 ' + w.toFixed(2) + '%') + '; background: ' + t[3] + '; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden',
-        tickStyle: 'flex: ' + (t[0] === null ? '1 1 auto' : '0 0 ' + w.toFixed(2) + '%')
+        short: w < 18 ? '' : t[1], from: prev + '%',
+        style: 'flex: ' + flex + '; min-width: 0; background: ' + t[2] + '; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.15; overflow: hidden' + (w < 24 ? '; font-size: 11px' : ''),
+        tickStyle: 'flex: ' + flex + '; min-width: 0'
       };
-      prev = top; return out;
+      prev = t[0]; return out;
     });
-    const limits = cfg.tiers.filter((t) => t[0] !== null).map((t) => ({ label: t[2].replace('*', '') + ' limit for ' + s.size, value: fmt(fplMonth * t[0] / 100) }));
-    if (limits.length === 1) limits.push({ label: 'Kids’ coverage limit for ' + s.size, value: fmt(fplMonth * (cfg.kidMid || cfg.kidMed) / 100) });
+    const limits = ladder.filter((t) => t[0] !== null).map((t) => t[1] === 'Coverage gap'
+      ? { label: 'Marketplace help starts (for ' + s.size + ')', value: fmt(fplMonth) }
+      : { label: t[1] + ' limit for ' + s.size, value: fmt(fplMonth * t[0] / 100) });
+    if (limits.length === 1 && s.age !== 'child') limits.push({ label: 'Kids’ coverage limit for ' + s.size, value: s.st === 'NY' ? 'No limit' : fmt(fplMonth * cfg.kidTop / 100) });
 
     const kidNote = s.kids && s.age === 'adult';
     let kidText;
-    if (pct <= cfg.kidMed) kidText = 'Kids in your household would likely qualify for Medicaid.';
-    else if (cfg.kidMid && pct <= cfg.kidMid) kidText = 'Kids in your household would likely qualify for ' + cfg.kidMidName + '.';
-    else if (cfg.kidTopAll) kidText = 'Kids in your household would likely qualify for Child Health Plus, which covers every child in New York at free or low cost.';
-    else kidText = 'Your income is above ' + cfg.name + '’s limit for children’s coverage, so kids would join a family plan through ' + cfg.mktName + '.';
+    if (under(cfg.kidMed)) kidText = 'Kids in your household would likely qualify for Medicaid.';
+    else if (s.st === 'NY') kidText = 'Kids in your household would likely qualify for Child Health Plus, which any child in New York can join.';
+    else if (under(cfg.kidTop)) kidText = 'Kids in your household would likely qualify for ' + chipName + '.';
+    else kidText = 'Your income is above ' + the + '’s limit for kids’ coverage, so kids would join a family plan through ' + mktName + '.';
 
+    const has = !!STATES[s.st];
     return {
-      st: s.st,
-      onState: (e) => { if (STATES[e.target.value]) this.setState({ st: e.target.value }); },
-      stateOpts: [['CA', 'California'], ['GA', 'Georgia'], ['NY', 'New York'], ['NC', 'North Carolina']].map(([value, label]) => ({ value, label })),
-      stateName: cfg.name,
+      st: s.st, hasState: has, noState: !has,
+      onState: (e) => this.setState({ st: e.target.value }),
+      stateOpts: [{ value: '', label: 'Pick your state' }].concat(Object.keys(STATES).map((k) => ({ value: k, label: STATES[k].name })).sort((a, b) => a.label.localeCompare(b.label))),
+      stateName: the,
       size: s.size,
       income: s.income,
       onIncome: (e) => this.setState({ income: e.target.value }),
@@ -423,14 +495,15 @@ class Component extends DCLogic {
       ages: opts('age', [['child', 'Under 19'], ['adult', '19 to 64'], ['senior', '65 or older']]),
       preg: opts('pregnant', [[true, 'Yes'], [false, 'No']]),
       kids: opts('kids', [[true, 'Yes'], [false, 'No']]),
-      program, why, cost, gap, gapText, showLadder,
-      applyUrl: cfg.apply[0], applyLabel: cfg.apply[1],
+      kicker, program, why, cost, gap, gapText, showLadder,
+      applyUrl: link[0], applyLabel: link[1],
       pct: Math.round(pct) + '%',
-      markerLeft: Math.min(100, (pct / 300) * 100).toFixed(1) + '%',
+      markerLeft: Math.min(97, Math.max(3, (pct / scale) * 100)).toFixed(1) + '%',
       tiers, limits,
-      ladderLabel: 'Income ladder for ' + cfg.name + ': ' + cfg.tiers.map((t) => t[2] + (t[0] ? ' up to ' + t[0] + ' percent' : ' above that')).join(', '),
+      ladderLabel: 'Income ladder for ' + the + ': ' + ladder.map((t) => t[1] + (t[0] ? ' up to ' + t[0] + ' percent' : ' above that')).join(', '),
       kidNote, kidText,
-      stateNote: cfg.note
+      hasNote: !!cfg.note, stateNote: cfg.note || '',
+      hasWork: (exp || partial) && s.age === 'adult' && !s.pregnant
     };
   }
 }
