@@ -99,6 +99,12 @@ section{scroll-margin-top:24px}
 .rail-mobile-line::before{content:"";position:absolute;left:22px;right:22px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:#BEC3C5}
 .rail-mobile-btn{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;cursor:pointer}
 }
+.qrow{border-bottom:1px solid #BEC3C5}
+.qbtn{font:inherit;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:transparent;border:0;padding:20px 0;cursor:pointer;color:#243746;-webkit-tap-highlight-color:transparent}
+.qbtn:hover{color:#164E63}.qbtn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.qbtn h3{margin:0;font-size:21px;font-weight:700;line-height:1.25}
+.qans{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:0 0 24px}
+.qgo{background:#164E63;color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:600;padding:13px 20px;border-radius:999px}.qgo:hover{color:#FFFFFF;background:#243746}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -167,34 +173,22 @@ body{margin:0}
 </template>
 
 <template data-sc="if" data-value="{{s2}}">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; font-weight: 700">{{routeTitle}}</h2>
-<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4F5E69">{{routeLead}}</p>
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: clamp(30px, 7.6vw, 38px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">{{resTitle}}</h2>
+<template data-sc="if" data-value="{{many}}"><p style="margin: 0; font-size: 18px; line-height: 1.5; color: #4F5E69">Tap what sounds most like you.</p></template>
 </div>
-<div style="overflow-x: auto"><div style="display: flex; align-items: center; min-width: 680px">
-<div style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; width: 200px">
-<span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; text-align: right"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #164E63">You’re here</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.25">{{routeStart}}</span></span>
-<span aria-hidden="true" style="flex: 0 0 auto; width: 34px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 8px solid #243746; background: #FFFFFF"></span>
-</div>
-<span aria-hidden="true" style="flex: 0 0 36px; height: 6px; background: #243746"></span>
-<div style="position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<span aria-hidden="true" style="{{trunk}}"></span>
-<template data-sc="for" data-list="{{routes}}" data-as="r">
-<div style="display: flex; align-items: center; height: 112px">
-<span aria-hidden="true" style="position: relative; flex: 0 0 64px; height: 8px; border-radius: 0 4px 4px 0; background: {{r.color}}"><span style="{{r.dot}}"></span></span>
-<div style="flex: 1 1 auto; min-width: 0; margin-left: 18px; height: 100%; box-sizing: border-box; border: 2px solid #BEC3C5; border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
-<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700">{{r.name}}</span><span style="font-size: 15px; line-height: 1.45; color: #4F5E69">{{r.desc}}</span></span>
-<a href="{{r.href}}" style="flex: 0 0 auto; font-size: 15px; font-weight: 600; color: #164E63; padding: 12px 0">Read the guide →</a>
-</div>
-</div>
+<template data-sc="if" data-value="{{many}}"><div style="border-top: 2px solid #243746">
+<template data-sc="for" data-list="{{answers}}" data-as="r">
+<div class="qrow"><button type="button" class="qbtn" aria-expanded="{{r.open}}" onClick="{{r.toggle}}"><h3>{{r.q}}</h3><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#164E63" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{r.chev}}"><path d="M6 9l6 6 6-6"></path></svg></button>
+<template data-sc="if" data-value="{{r.open}}"><div class="qans"><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #38424D"><b style="color: #164E63">{{r.name}}.</b> {{r.desc}}</p><a class="qgo" href="{{r.href}}">{{r.go}} →</a></div></template></div>
 </template>
+</div></template>
+<template data-sc="if" data-value="{{one}}"><div class="qans"><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #38424D"><b style="color: #164E63">{{first.name}}.</b> {{first.desc}}</p><a class="qgo" href="{{first.href}}">{{first.go}} →</a></div></template>
+<template data-sc="if" data-value="{{hasCompare}}"><a href="V2ForkMarketplaceMedicaid.html" style="align-self: flex-start; font-size: 16px; font-weight: 600; color: #164E63; padding: 11px 0">Compare the Marketplace and Medicaid →</a></template>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4F5E69">These are options to look into, not advice to buy a specific plan.</p>
+<button type="button" onClick="{{restart}}" style="align-self: flex-start; font: inherit; font-size: 16px; font-weight: 600; color: #164E63; background: transparent; border: 0; padding: 11px 0; cursor: pointer">Start over</button>
 </div>
-</div></div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
-<template data-sc="if" data-value="{{isFork}}"><a href="{{forkHref}}" style="text-decoration: none; color: #FFFFFF; background: #243746; border-radius: 999px; padding: 14px 22px; font-size: 16px; font-weight: 600">Compare them side by side →</a></template>
-<button type="button" onClick="{{restart}}" style="font: inherit; font-size: 15px; font-weight: 600; color: #164E63; background: transparent; border: 0; padding: 12px 0; cursor: pointer">Start over</button>
-</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4F5E69">These are plan types to look into, based on what you told us. They aren’t a recommendation to buy a specific plan.</p>
 </template>
 </section>
 
@@ -367,12 +361,12 @@ H2T.define("SiteHeader", Component);
 </script>
 <script>
 (function () {
-const SITS = [{"label": "My job offers insurance", "href": "EmployerJourneySubway.html", "fork": false, "paths": ["A job plan"], "hint": "Choosing between the plans your job offers", "group": "Work and money", "icon": "job"}, {"label": "I lost or left my job", "href": "V2ForkLeavingJob.html", "fork": true, "paths": ["COBRA", "The Marketplace", "Medicaid", "A job plan"], "hint": "Staying covered between jobs", "group": "Work and money", "icon": "lost"}, {"label": "I don\u2019t get insurance at work", "href": "V2ForkMarketplaceMedicaid.html", "fork": true, "paths": ["The Marketplace", "Medicaid"], "hint": "Self-employed, part-time, or gig work", "group": "Work and money", "icon": "self"}, {"label": "My income dropped", "href": "V2ForkMarketplaceMedicaid.html", "fork": true, "paths": ["The Marketplace", "Medicaid"], "hint": "You may qualify for more help", "group": "Work and money", "icon": "income"}, {"label": "I\u2019m turning 26", "href": "V2ForkTurning26.html", "fork": true, "paths": ["A job plan", "The Marketplace", "Medicaid"], "hint": "Coming off a parent\u2019s plan", "group": "Life changes", "icon": "t26"}, {"label": "I\u2019m pregnant or having a baby", "href": "V2ForkBaby.html", "fork": true, "paths": ["A job plan", "The Marketplace", "Medicaid"], "hint": "Covering you and your new baby", "group": "Life changes", "icon": "baby"}, {"label": "I\u2019m getting married or divorced", "href": "V2ForkMarriage.html", "fork": true, "paths": ["A job plan", "The Marketplace"], "hint": "One plan or two", "group": "Life changes", "icon": "rings"}, {"label": "I\u2019m turning 65", "href": "V2ForkTurning65.html", "fork": true, "paths": ["Medicare", "A job plan"], "hint": "Starting Medicare", "group": "Life changes", "icon": "t65"}];
-const OPT = {"A job plan": ["A Job Plan", "If a job, yours or a spouse\u2019s, offers insurance, start here.", "#164E63", "EmployerJourneySubway.html"], "The Marketplace": ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "#164E63", "MarketplacePlan.html"], "Medicaid": ["Medicaid", "Free or low-cost coverage if your income is low enough.", "#4E7064", "V2GuideMedicaid.html"], "COBRA": ["COBRA", "Keep your old job\u2019s plan for a while, at full cost.", "#A8513A", "V2GuideCobra.html"], "Medicare": ["Medicare", "Federal coverage for people 65 and older.", "#243746", "MedicareJourney.html"]};
+const SITS = [{"label": "My job offers insurance", "href": "EmployerJourneySubway.html", "fork": false, "paths": ["A job plan"], "hint": "Choosing between the plans your job offers", "group": "Work and money", "icon": "job"}, {"label": "I lost or left my job", "href": "V2ForkLeavingJob.html", "fork": true, "paths": ["COBRA", "The Marketplace", "Medicaid", "A job plan"], "hint": "Staying covered between jobs", "group": "Work and money", "icon": "lost"}, {"label": "I don\u2019t get insurance at work", "href": "V2ForkMarketplaceMedicaid.html", "fork": true, "paths": ["The Marketplace", "Medicaid"], "hint": "Self-employed, part-time, or gig work", "group": "Work and money", "icon": "self"}, {"label": "My income dropped", "href": "V2ForkMarketplaceMedicaid.html", "fork": true, "paths": ["The Marketplace", "Medicaid"], "hint": "You may qualify for more help", "group": "Work and money", "icon": "income"}, {"label": "I\u2019m turning 26", "href": "V2ForkTurning26.html", "fork": true, "paths": ["A job plan", "The Marketplace", "Medicaid"], "hint": "Coming off a family plan", "group": "Life changes", "icon": "t26"}, {"label": "I\u2019m pregnant or having a baby", "href": "V2ForkBaby.html", "fork": true, "paths": ["A job plan", "The Marketplace", "Medicaid"], "hint": "Covering you and your new baby", "group": "Life changes", "icon": "baby"}, {"label": "I\u2019m getting married or divorced", "href": "V2ForkMarriage.html", "fork": true, "paths": ["A job plan", "The Marketplace"], "hint": "One plan or two", "group": "Life changes", "icon": "rings"}, {"label": "I\u2019m turning 65", "href": "V2ForkTurning65.html", "fork": true, "paths": ["Medicare", "A job plan"], "hint": "Starting Medicare", "group": "Life changes", "icon": "t65"}];
+const ANS = [["Your job offers insurance", [["", "A Job Plan", "Your job’s plan is usually the best place to start, since your employer often pays part of the cost.", "EmployerJourneySubway.html", "See how a job plan works"]]], ["You lost or left your job", [["I want to keep the plan I had", "COBRA", "Keep your old job’s plan for a while. The catch is that you pay the full cost.", "V2GuideCobra.html", "Read the COBRA guide"], ["I need a plan of my own", "The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html", "Read the Marketplace guide"], ["I don’t have much money coming in", "Medicaid", "Free or low-cost coverage if your income is low enough. You can apply any time.", "V2GuideMedicaid.html", "Read the Medicaid guide"], ["My spouse gets insurance at work", "A Spouse’s Job Plan", "Losing your coverage lets you join their plan without waiting for open enrollment.", "EmployerJourneySubway.html", "See how a job plan works"]]], ["You don’t get insurance at work", [["I need a plan I can buy myself", "The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html", "Read the Marketplace guide"], ["I don’t have much money coming in", "Medicaid", "Free or low-cost coverage if your income is low enough. You can apply any time.", "V2GuideMedicaid.html", "Read the Medicaid guide"]]], ["Your income dropped", [["I have a Marketplace plan, or want one", "The Marketplace", "The help you get is based on your income. If you already have a plan, update your income and your cost may go down.", "MarketplacePlan.html", "Read the Marketplace guide"], ["I’m not sure I can afford a plan", "Medicaid", "Free or low-cost coverage if your income is low enough. You can apply any time.", "V2GuideMedicaid.html", "Read the Medicaid guide"]]], ["You’re turning 26", [["My job offers insurance", "A Job Plan", "Coming off a family plan lets you join your job’s plan without waiting for open enrollment.", "EmployerJourneySubway.html", "See how a job plan works"], ["I need a plan of my own", "The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html", "Read the Marketplace guide"], ["I don’t have much money coming in", "Medicaid", "Free or low-cost coverage if your income is low enough. You can apply any time.", "V2GuideMedicaid.html", "Read the Medicaid guide"]]], ["You’re having a baby", [["One of us has insurance at work", "A Job Plan", "Once your baby is born, you can add them without waiting for open enrollment.", "EmployerJourneySubway.html", "See how a job plan works"], ["I have a Marketplace plan, or need one", "The Marketplace", "The birth lets you add your baby or sign up for a plan. In most states, being pregnant doesn’t open that window by itself.", "MarketplacePlan.html", "Read the Marketplace guide"], ["I’m pregnant and money is tight", "Medicaid or CHIP", "Pregnant people and kids can qualify at higher incomes than most adults. You can apply any time.", "V2GuideMedicaid.html", "Read the Medicaid guide"]]], ["You’re getting married or divorced", [["One of us has insurance at work", "A Spouse’s Job Plan", "Getting married lets you join your spouse’s plan, or add them to yours, without waiting for open enrollment.", "EmployerJourneySubway.html", "See how a job plan works"], ["We’re married and both need a plan", "The Marketplace", "Plans you buy yourselves. The help you get is based on your income together.", "MarketplacePlan.html", "Read the Marketplace guide"], ["I’m losing coverage in a divorce", "The Marketplace", "Losing your spouse’s plan lets you sign up for your own. The help you get is based on your new household’s income.", "MarketplacePlan.html", "Read the Marketplace guide"]]], ["You’re turning 65", [["I’m ready to start Medicare", "Medicare", "Federal coverage for people 65 and older. Signing up late can mean paying a penalty.", "MedicareJourney.html", "See how to start Medicare"], ["I’m still working, or my spouse is", "Your Job’s Plan, for Now", "You may be able to wait on parts of Medicare without a penalty. It depends on the job, so check before you decide.", "V2GuideMedicare.html", "Read the Medicare guide"]]]];
 const PARTS = {"member": ["Member ID", "Your personal number with the insurance company, and the one you’ll use most. The doctor’s office and the pharmacy will ask for it, and so will anyone you call about a bill."], "group": ["Group number", "Identifies the plan your employer (or another group) set up with the insurer. If you bought your plan on your own, you might not have one."], "type": ["Plan type", "Tells you how your network works, like whether you need a referral to see a specialist. The Health Plan Types page explains each one."], "copays": ["Copays", "The flat amount you pay for common visits, usually at the front desk. If your card says “after deductible” next to one, you pay the full cost until you’ve met your deductible, then the copay kicks in."], "rx": ["Rx BIN and PCN", "Numbers the pharmacy uses to send your prescription to the right place. You don’t need to understand them, just hand over your card. If a pharmacy asks for them over the phone, this is where they are."]};
 const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Appeal a Denial", "Write a letter asking your plan to look again.", "AppealLetter.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs, and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws, and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "", ""], ["What Is Medicare for All?", "What the bills would do, and why people disagree.", "MedicareForAll.html"]]}];
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { step: 0, group: '', pick: -1, chosen: null, part: 'member', mtab: 'router', nav: '', mnav: false, msec: '', popup: false }; }
+  constructor(props) { super(props); this.state = { step: 0, group: '', pick: -1, openQ: { 0: true }, chosen: null, part: 'member', mtab: 'router', nav: '', mnav: false, msec: '', popup: false }; }
   componentDidMount() {
     let seen = false;
     try { seen = sessionStorage.getItem('h2t-welcome-seen') === '1'; sessionStorage.setItem('h2t-welcome-seen', '1'); } catch (e) {}
@@ -394,27 +388,36 @@ class Component extends DCLogic {
   choose(key, next) {
     if (this.state.chosen !== null) return;
     this.setState({ chosen: key });
-    setTimeout(next, 600);
+    setTimeout(() => { next(); this.toTop(); }, 600);
+  }
+  toTop() {
+    setTimeout(() => { try {
+      const el = document.getElementById('router'), bar = document.querySelector('.mtabs');
+      const h = bar ? bar.offsetHeight : 0, t = el.getBoundingClientRect().top;
+      if (t < h) window.scrollTo({ top: window.pageYOffset + t - h - 8 });
+    } catch (e) {} }, 60);
   }
   renderVals() {
-    const st = this.state, ROWH = 112, GAP = 14;
+    const st = this.state;
     const radio = (on) => ({ on, style: 'flex: 0 0 auto; width: 24px; height: 24px; box-sizing: border-box; border-radius: 999px; border: 2px solid #164E63; display: flex; align-items: center; justify-content: center; transition: background .2s ease; background: ' + (on ? '#164E63' : '#FFFFFF') });
     const choices = SITS.map((x, i) => [x, i]).filter(([x]) => x.group === st.group).map(([x, i]) => {
-      const t = { label: x.label, hint: x.hint, r: radio(st.chosen === i), pick: () => this.choose(i, () => this.setState({ step: 2, pick: i, chosen: null })) };
+      const t = { label: x.label, hint: x.hint, r: radio(st.chosen === i), pick: () => this.choose(i, () => this.setState({ step: 2, pick: i, openQ: { 0: true }, chosen: null })) };
       return t;
     });
-    const x = st.pick >= 0 ? SITS[st.pick] : SITS[1];
-    const n = x.paths.length;
-    const routes = x.paths.map((p) => { const o = OPT[p]; return { name: o[0], desc: o[1], color: o[2], href: o[3], dot: 'position: absolute; right: -11px; top: -7px; width: 22px; height: 22px; box-sizing: border-box; border-radius: 999px; background: #FFFFFF; border: 5px solid ' + o[2] }; });
+    const pi = st.pick >= 0 ? st.pick : 1, res = ANS[pi], openQ = st.openQ;
+    const answers = res[1].map(([q, name, desc, href, go], i) => ({ q, name, desc, href, go, open: !!openQ[i],
+      chev: 'flex: 0 0 auto; transform: rotate(' + (openQ[i] ? 180 : 0) + 'deg)',
+      toggle: (e) => {
+        const el = e && e.currentTarget, was = el ? el.getBoundingClientRect().top : 0;
+        this.setState({ openQ: this.state.openQ[i] ? {} : { [i]: true } });
+        if (el) setTimeout(() => { try { window.scrollBy(0, el.getBoundingClientRect().top - was); } catch (err) {} }, 30);
+      } }));
     return {
       s0: st.step === 0, s1: st.step === 1, s2: st.step === 2, canBack: st.step > 0, noBack: st.step === 0,
       stepLabel: 'Step ' + (st.step + 1) + ' of 3',
       dots: [0, 1, 2].map((i) => ({ style: 'width: 28px; height: 6px; border-radius: 3px; background: ' + (i <= st.step ? '#164E63' : '#BEC3C5') })),
-      choices, routes, routeStart: x.label,
-      routeTitle: n > 1 ? 'You have ' + n + ' main options' : 'Start with your job\u2019s plan',
-      routeLead: n > 1 ? 'Each line leads to a guide. Not sure which is right? Compare them side by side.' : 'Your job\u2019s plan is usually the best place to start.',
-      trunk: 'position: absolute; left: 0; width: 6px; margin-left: -3px; border-radius: 3px; background: #243746; top: ' + (ROWH / 2 - 3) + 'px; height: ' + ((n - 1) * (ROWH + GAP) + 6) + 'px',
-      isFork: x.fork, forkHref: x.href,
+      choices, answers, first: answers[0], many: answers.length > 1, one: answers.length === 1,
+      resTitle: res[0], hasCompare: SITS[pi].href.indexOf('V2ForkMarketplaceMedicaid') === 0,
       rWork: radio(st.chosen === 'work'), rLife: radio(st.chosen === 'life'),
       pickWork: () => this.choose('work', () => this.setState({ step: 1, group: 'Work and money', chosen: null })),
       pickLife: () => this.choose('life', () => this.setState({ step: 1, group: 'Life changes', chosen: null })),

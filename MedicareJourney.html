@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Path: Turning 65 · Here to There</title>
-<meta name="description" content="Answer two quick questions and we&#x27;ll show you where you are in the process, and what to do next.">
+<meta name="description" content="Medicare runs on dates, and yours depend on your birthday. Fill this in to see them.">
 <link rel="canonical" href="https://www.heretotherehealthcare.com/MedicareJourney.html">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:site_name" content="Here to There">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Turning 65: Getting on Medicare">
-<meta property="og:description" content="Answer two quick questions and we&#x27;ll show you where you are in the process, and what to do next.">
+<meta property="og:description" content="Medicare runs on dates, and yours depend on your birthday. Fill this in to see them.">
 <meta property="og:url" content="https://www.heretotherehealthcare.com/MedicareJourney.html">
 <meta property="og:image" content="https://www.heretotherehealthcare.com/share-square.png">
 <meta property="og:image:width" content="512">
@@ -43,6 +43,23 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .mmenu-btn{display:none;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer}
 @media (max-width: 1100px){.navlist,.utilbar,.navpanel{display:none !important}.mmenu-btn{display:inline-flex}}
 @media (min-width: 1101px){.msheet{display:none !important}}
+.mc-panel{background:#164E63;color:#FFFFFF;border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;gap:18px}
+.mc-f{display:flex;flex-direction:column;gap:6px}
+.mc-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.mc-f label,.mc-l{font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:700;line-height:1.3}
+.mc-f select{font:inherit;font-size:18px;font-weight:600;color:#243746;background:#FFFFFF;border:0;border-radius:10px;min-height:52px;padding:0 12px;width:100%;box-sizing:border-box;cursor:pointer}
+.mc-f select:focus-visible{outline:3px solid #9FD3BD;outline-offset:3px}
+.mc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.mc-row{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding-bottom:30px}
+.mc-row::before{content:"";position:absolute;left:35px;top:0;bottom:0;width:2px;background:#BEC3C5}
+.mc-row:last-child::before{display:none}
+.mc-tile{position:relative;width:72px;min-height:72px;box-sizing:border-box;border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;align-self:start}
+.mc-tile b{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:700;line-height:1.1}.mc-tile span{font-size:13px;font-weight:600;line-height:1.25}
+.mc-here{position:relative;z-index:1;margin:0 0 30px;background:#A8513A;color:#FFFFFF;border-radius:999px;padding:11px 20px;font-size:16px;font-weight:700;align-self:flex-start}
+.mc-txt{display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.mc-txt h3{margin:0;font-size:20px;line-height:1.25;font-weight:700}.mc-txt p{margin:0;font-size:17px;line-height:1.5;color:#38424D}
+.mc-txt a{align-self:flex-start;font-size:16px;font-weight:600;padding:9px 0}
+@media (min-width:760px){.mc-panel{padding:32px;flex-direction:row;gap:24px}.mc-f{flex:1 1 0}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -56,94 +73,35 @@ body{margin:0}
 <body>
 <div id="h2t-root"></div>
 <template id="h2t-template">
-<div style="font-family: Inter, system-ui, sans-serif; color: #243746; background: #EDEDEB; min-height: 100vh; display: flex; flex-direction: column">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; background: #FAF9F6; min-height: 100vh; display: flex; flex-direction: column">
 
 <dc-import name="SiteHeader" hint-size="100%,110px"></dc-import>
 
-<main style="flex: 1 0 auto; max-width: 1120px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 28px">
-
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<main style="flex: 1 0 auto; max-width: 808px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 40px 24px 72px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; font-size: 14px; font-weight: 500; color: #5A6973"><a href="index.html" style="color: #5A6973">Home</a> / <a href="GetCovered.html" style="color: #5A6973">Get Covered</a></p>
-<h1 style="margin: 0; font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Turning 65: Getting on Medicare</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #4F5E69">Answer two quick questions and we'll show you where you are in the process, and what to do next.</p>
+<h1 style="margin: 0; font-size: clamp(34px, 9vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">Turning 65: Getting on Medicare</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #4F5E69">Medicare runs on dates, and yours depend on your birthday. Fill this in to see them.</p>
 </div>
-
-<div style="background: #FFFFFF; border: 1px solid #BEC3C5; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 24px">
-<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
-<legend style="font-weight: 600; font-size: 17px; padding: 0; margin-bottom: 10px">1. What's going on?</legend>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<template data-sc="for" data-list="{{sits}}" data-as="o">
-<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="{{o.style}}">{{o.label}}</button>
-</template>
+<div class="mc-panel">
+<div class="mc-f"><label for="mc-sit">Which one are you?</label><select id="mc-sit" value="{{sit}}" onChange="{{setSit}}"><option value="soon">Turning 65, no job coverage</option><option value="job">On a job’s health plan</option><option value="missed">I missed signing up</option><option value="on">Already on Medicare</option></select></div>
+<template data-sc="if" data-value="{{isSoon}}"><div class="mc-f" role="group" aria-labelledby="mc-bl"><span id="mc-bl" class="mc-l">When do you turn 65?</span><div class="mc-two"><select id="mc-m" aria-label="Month you turn 65" value="{{bM}}" onChange="{{setM}}"><template data-sc="for" data-list="{{mOpts}}" data-as="o"><option value="{{o.v}}">{{o.name}}</option></template></select><select id="mc-y" aria-label="Year you turn 65" value="{{bY}}" onChange="{{setY}}"><template data-sc="for" data-list="{{yOpts}}" data-as="o"><option value="{{o.v}}">{{o.name}}</option></template></select></div></div></template>
+<template data-sc="if" data-value="{{isJob}}"><div class="mc-f"><label for="mc-e">When does that job or coverage end?</label><select id="mc-e" value="{{eStr}}" onChange="{{setE}}"><option value="x">I’m not sure yet</option><template data-sc="for" data-list="{{eOpts}}" data-as="o"><option value="{{o.v}}">{{o.name}}</option></template></select></div></template>
 </div>
-</fieldset>
-<template data-sc="if" data-value="{{askQ2}}">
-<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
-<legend style="font-weight: 600; font-size: 17px; padding: 0; margin-bottom: 10px">2. Where are you in signing up?</legend>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<template data-sc="for" data-list="{{progs}}" data-as="o">
-<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="{{o.style}}">{{o.label}}</button>
-</template>
-</div>
-</fieldset>
-</template>
-</div>
-
-<section aria-live="polite" style="background: #FFFFFF; border: 1px solid #BEC3C5; border-radius: 18px; padding: 32px 28px; display: flex; flex-direction: column; gap: 28px">
-<h2 style="margin: 0; font-size: 26px; font-weight: 700">Your path</h2>
-
-<div style="overflow-x: auto; margin: 0 -8px; padding: 0 8px">
-<div style="position: relative; min-width: 1000px; height: 640px">
-<svg aria-hidden="true" width="100%" height="640" viewBox="0 0 1000 640" preserveAspectRatio="none" style="position: absolute; inset: 0; display: block"><path d="M 160,100 L 500,100 L 680,280" fill="none" stroke="#E8A08C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="{{opSoon}}"></path><path d="M 160,280 L 680,280" fill="none" stroke="#4E7064" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="{{opWork}}"></path><path d="M 160,460 L 500,460 L 680,280" fill="none" stroke="#A8513A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="{{opMiss}}"></path><path d="M 680,280 L 920,280" fill="none" stroke="#164E63" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="1"></path></svg>
-<template data-sc="for" data-list="{{lines}}" data-as="ln">
-<span style="{{ln.style}}"><span aria-hidden="true" style="{{ln.dot}}"></span>{{ln.label}}</span>
-</template>
-<span style="position: absolute; left: 84.5%; top: 168px; transform: translateX(-50%); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6973; white-space: nowrap">Everyone</span>
-<ol aria-label="Steps to getting on Medicare" style="list-style: none; margin: 0; padding: 0">
-<template data-sc="for" data-list="{{stops}}" data-as="s">
-<li aria-current="{{s.ariaCurrent}}" style="{{s.wrapStyle}}">
-<template data-sc="if" data-value="{{s.current}}">
-<span style="{{s.flagStyle}}">You are here</span>
-</template>
-<span aria-hidden="true" style="{{s.dotStyle}}"></span>
-<div style="{{s.labelStyle}}">
-<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: #243746; line-height: 1.2">{{s.title}}</span>
-<template data-sc="if" data-value="{{s.current}}">
-<a href="{{s.href}}" onClick="{{s.jump}}" style="align-self: center; margin-top: 6px; background: #243746; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 13px; padding: 10px 12px; border-radius: 9px; white-space: nowrap">Start reading here →</a>
-</template>
-</div>
-</li>
+<div aria-live="polite" style="display: flex; flex-direction: column; gap: 24px; margin-top: 8px">
+<h2 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700">{{head}}</h2>
+<template data-sc="if" data-value="{{inTime}}"><p style="margin: -12px 0 0; font-size: 16px; line-height: 1.5; color: #4F5E69">Born on the 1st? Everything here happens one month earlier.</p></template>
+<template data-sc="if" data-value="{{isJob}}"><p style="margin: -12px 0 0; font-size: 16px; line-height: 1.5; color: #4F5E69">This works for your own job or your spouse’s, as long as one of you is still working there.</p></template>
+<ol class="mc-list">
+<template data-sc="for" data-list="{{rows}}" data-as="r">
+<template data-sc="if" data-value="{{r.here}}"><li class="mc-here">You’re here: {{today}}</li></template>
+<template data-sc="if" data-value="{{r.isRow}}"><li class="mc-row"><div class="mc-tile" style="{{r.tile}}"><b>{{r.big}}</b><span>{{r.small}}</span></div>
+<div class="mc-txt"><h3>{{r.title}}</h3><p>{{r.text}}</p><template data-sc="if" data-value="{{r.href}}"><a href="{{r.href}}" onClick="{{r.jump}}">{{r.link}} →</a></template></div></li></template>
 </template>
 </ol>
 </div>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
-<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #164E63">Your next steps</p>
-<h3 style="margin: 0; font-size: 24px; font-weight: 700">{{curTitle}}</h3>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
-<template data-sc="for" data-list="{{steps}}" data-as="n">
-<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.55; color: #4F5E69">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E7064" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
-<span>{{n.text}}</span>
-</li>
-</template>
-</ul>
-<div style="background: #EEF6F4; border: 1px solid #C2D5CC; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.55; color: #243746"><strong>Deadline:</strong> {{deadline}}</div>
-<div style="background: #EDEDEB; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.55; color: #243746"><strong>Free help:</strong> Your state's SHIP program has counselors who explain your options and don't sell plans. <a href="https://www.shiptacenter.org">Find your local SHIP</a>.</div>
-</div>
-<a href="{{guideHref}}" onClick="{{guideJump}}" style="flex: 1 1 280px; min-width: 0; text-decoration: none; background: #243746; color: #FFFFFF; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A9C7B9">Start reading here</span>
-<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.25">{{guideTitle}}</span>
-<span style="font-size: 15px; line-height: 1.55; color: #CBCECF">{{guideDesc}}</span>
-<span style="margin-top: auto; font-size: 16px; font-weight: 600; color: #A9C4D2; padding-top: 8px">{{guideCta}} →</span>
-</a>
-</div>
-</section>
-
-<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5A6973">Your answers stay on this page. Nothing is saved or sent anywhere. Your dates depend on your birthday and your coverage, so confirm them at SSA.gov or with a SHIP counselor.</p>
-
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #38424D"><strong>Want to talk it through?</strong> Every state has free Medicare counselors who don’t sell plans. <a href="https://www.shiphelp.org">Find yours at SHIP</a>.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5A6973">Your answers stay on this page. Nothing is saved or sent anywhere. Confirm your dates at SSA.gov or with a SHIP counselor before you act on them.</p>
 </main>
 
 <dc-import name="SiteFooter" note="guide" updated="December 2026" hint-size="100%,140px"></dc-import>
@@ -260,96 +218,77 @@ try {
     }, true);
   }
 } catch (err) {}
+const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const mName = (i) => MN[i % 12] + ' ' + Math.floor(i / 12);
+const lastDay = (i) => MN[i % 12] + ' ' + new Date(Math.floor(i / 12), i % 12 + 1, 0).getDate();
+const GO = '#C2D5CC', KEY = '#164E63', END = '#F6E3DC', CALM = '#E6EBEA';
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { sit: 'soon', prog: 0 }; }
-  jump(sec) {
-    try { window.localStorage.setItem('h2t-jump', JSON.stringify({ page: 'V2GuideMedicare', sec: sec, t: Date.now() })); } catch (e) {}
-  }
+  constructor(props) { super(props); const d = new Date(); this.now = d.getFullYear() * 12 + d.getMonth(); this.day = d.getDate(); this.state = { sit: 'soon', b: this.now + 6, e: 'x' }; }
+  jump(sec) { try { window.localStorage.setItem('h2t-jump', JSON.stringify({ page: 'V2GuideMedicare', sec: sec, t: Date.now() })); } catch (e) {} }
   renderVals() {
-    const s = this.state;
-    const G = 'V2GuideMedicare.html#';
-    const STOPS = [
-      { id: 'S1', line: 'soon', x: 21, y: 100, title: 'Know your window', guide: 'when',
-        steps: ['Mark the month you turn 65.', 'Your window opens 3 months before that month.', 'It closes 3 months after it.'] },
-      { id: 'S2', line: 'soon', x: 40, y: 100, title: 'Sign up for A and B', guide: 'how',
-        steps: ['Apply at SSA.gov, by phone, or at a local office.', 'If you already get Social Security, check whether you were signed up automatically.', 'Stop HSA contributions before your coverage starts.'] },
-      { id: 'W1', line: 'working', x: 21, y: 280, title: 'Check your job coverage', guide: 'when',
-        steps: ['Ask HR whether your job coverage lets you delay Medicare.', 'If your employer has fewer than 20 employees, Medicare may need to come first.', 'Ask whether your drug coverage counts as creditable, so you avoid a Part D penalty.'] },
-      { id: 'W2', line: 'working', x: 34, y: 280, title: 'Plan your switch date', guide: 'when',
-        steps: ['Pick the date your job or coverage will end.', 'Have Medicare start right after, so there’s no gap.', 'Ask your employer for proof of your coverage dates.'] },
-      { id: 'W3', line: 'working', x: 47, y: 280, title: 'Sign up within 8 months', guide: 'how',
-        steps: ['Apply for Part B within 8 months of the job or coverage ending.', 'Send Social Security your proof of job coverage.', 'COBRA doesn’t count as job coverage for this window.'] },
-      { id: 'M1', line: 'missed', x: 21, y: 460, title: 'Check for a special window', guide: 'when',
-        steps: ['Check whether you had coverage from a current job since turning 65.', 'Ask Social Security about special windows for unusual situations.', 'If neither applies, plan for the yearly window.'] },
-      { id: 'M2', line: 'missed', x: 34, y: 460, title: 'Sign up January to March', guide: 'how',
-        steps: ['Apply between January 1 and March 31.', 'Coverage starts the month after you sign up.', 'Join a drug plan as soon as you can.'] },
-      { id: 'M3', line: 'missed', x: 47, y: 460, title: 'Budget for a late penalty', guide: 'when',
-        steps: ['Part B adds 10% for each full year you could have had it.', 'The penalty lasts as long as you have Part B.', 'If money is tight, ask about programs that help pay Medicare costs.'] },
-      { id: 'C', line: 'all', x: 77, y: 280, title: 'Choose your coverage', guide: 'choice',
-        steps: ['Decide between Original Medicare and Medicare Advantage.', 'With Original Medicare, add a Part D drug plan.', 'Buy Medigap within 6 months of starting Part B, if you want it.'] },
-      { id: 'R', line: 'all', x: 92, y: 280, title: 'Review every fall', guide: 'before-enroll',
-        steps: ['Read the plan change notice you get each fall.', 'Check that your doctors and drugs are still covered.', 'Switch between October 15 and December 7 if needed.'] }
-    ];
-    const ROUTES = {
-      soon: ['S1', 'S2', 'C', 'R'],
-      working: ['W1', 'W2', 'W3', 'C', 'R'],
-      missed: ['M1', 'M2', 'M3', 'C', 'R'],
-      enrolled: ['C', 'R']
-    };
-    const Q2 = {
-      soon: ['Not sure when my window is', 'Ready to sign up', 'Signed up for A and B'],
-      working: ['Not sure if I can wait', 'Planning to leave my job', 'My job or coverage is ending', 'Signed up for A and B'],
-      missed: ['Just realized I missed it', 'I don’t qualify for a special window', 'Signed up, waiting for coverage', 'Coverage has started'],
-      enrolled: []
-    };
-    const route = ROUTES[s.sit];
-    const progIdx = s.sit === 'enrolled' ? route.length - 1 : Math.min(s.prog, Q2[s.sit].length - 1);
-    const curId = route[progIdx];
-    const pill = (on) => 'font: inherit; font-size: 15px; font-weight: 600; padding: 12px 18px; border-radius: 999px; cursor: pointer; ' + (on ? 'background: #243746; color: #FFFFFF; border: 1px solid #243746' : 'background: #FFFFFF; color: #243746; border: 1px solid #A4ABB0');
-    const LINE_COLOR = { soon: '#164E63', working: '#4E7064', missed: '#A8513A', all: '#164E63' };
-    const stops = STOPS.map((st) => {
-      const onRoute = route.includes(st.id);
-      const now = st.id === curId;
-      const passed = onRoute && route.indexOf(st.id) < route.indexOf(curId);
-      const color = LINE_COLOR[st.line];
-      const big = st.line === 'all';
-      const d = now ? 38 : big ? 30 : 24;
-      return {
-        title: st.title, current: now, ariaCurrent: now ? 'step' : 'false', href: G + st.guide, jump: () => this.jump(st.guide),
-        wrapStyle: onRoute ? '' : 'opacity: 0.65',
-        dotStyle: 'position: absolute; left: ' + st.x + '%; top: ' + st.y + 'px; transform: translate(-50%, -50%); box-sizing: border-box; width: ' + d + 'px; height: ' + d + 'px; border-radius: 999px; z-index: 1; ' + (now ? 'background: #FFFFFF; border: 7px solid #164E63; box-shadow: 0 0 0 6px #C2D5CC' : passed ? 'background: ' + color + '; border: 5px solid ' + color : 'background: #FFFFFF; border: 5px solid ' + (big ? '#243746' : color)),
-        flagStyle: 'position: absolute; left: ' + st.x + '%; top: ' + (st.y - 30) + 'px; transform: translate(-50%, -100%); z-index: 2; font-size: 13px; font-weight: 700; color: #FFFFFF; background: #164E63; padding: 5px 11px; border-radius: 999px; white-space: nowrap',
-        labelStyle: 'position: absolute; left: ' + st.x + '%; top: ' + (st.y + 26) + 'px; transform: translateX(-50%); width: 118px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px'
-      };
-    });
-    const LN = [['soon', 'Turning 65 soon', 100], ['working', 'Still working', 280], ['missed', 'Missed signing up', 460]];
-    const lines = LN.map(([id, label, y]) => {
-      const on = s.sit === id;
-      return {
-        label,
-        style: 'position: absolute; left: 0; top: ' + y + 'px; transform: translateY(-50%); width: 150px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; line-height: 1.25; color: ' + (on ? '#243746' : '#5A6973'),
-        dot: 'flex: 0 0 auto; width: 18px; height: 18px; border-radius: 999px; background: ' + LINE_COLOR[id] + '; opacity: ' + (on ? 1 : 0.35)
-      };
-    });
-    const op = (id) => (s.sit === id ? '1' : '0.25');
-    const cur = STOPS.find((x) => x.id === curId);
-    const deadlines = {
-      soon: 'Your first window is 7 months: it starts 3 months before the month you turn 65 and ends 3 months after.',
-      working: 'With coverage from a current job, you can usually wait. You then have 8 months after the job or the coverage ends, whichever comes first.',
-      missed: 'You can sign up January 1 to March 31 each year. Coverage starts the next month, and you may owe a late penalty.',
-      enrolled: 'Medicare open enrollment runs October 15 to December 7 each year.'
-    };
-    return {
-      sits: [['soon', 'I’m turning 65 soon'], ['working', 'I’m 65+ and still working'], ['missed', 'I’m 65+ and missed signing up'], ['enrolled', 'I’m already on Medicare']].map(([val, label]) => ({ label, pressed: s.sit === val ? 'true' : 'false', style: pill(s.sit === val), pick: () => this.setState({ sit: val, prog: 0 }) })),
-      progs: Q2[s.sit].map((label, i) => ({ label, pressed: progIdx === i ? 'true' : 'false', style: pill(progIdx === i), pick: () => this.setState({ prog: i }) })),
-      askQ2: s.sit !== 'enrolled',
-      stops, lines,
-      opSoon: op('soon'), opWork: op('working'), opMiss: op('missed'),
-      curTitle: cur.title,
-      steps: cur.steps.map((text) => ({ text })),
-      deadline: deadlines[s.sit],
-      guideHref: G + cur.guide, guideJump: () => this.jump(cur.guide), guideTitle: cur.title, guideDesc: 'Jump to the part of the Medicare sign-up guide that covers this step.', guideCta: 'Read this part of the guide'
-    };
+    const { sit, b, e } = this.state, now = this.now, pos = now + this.day / 100;
+    const row = (at, big, small, color, title, text, sec, link) => ({ at, isRow: true, here: false, big, small, title, text, link: link || '',
+      href: sec ? 'V2GuideMedicare.html#' + sec : '', jump: () => this.jump(sec), tile: 'background: ' + color + '; color: ' + (color === KEY ? '#FFFFFF' : '#243746') });
+    const on = (i, day, color, title, text, sec, link) => row(i + day / 100, MN[i % 12].slice(0, 3) + (day > 1 ? ' ' + day : ''), String(Math.floor(i / 12)), color, title, text, sec, link);
+    const next = (m, day) => { const y = Math.floor(now / 12) * 12 + m; return y + day / 100 < pos ? y + 12 : y; };
+    let rows = [], head = '';
+    const late = sit === 'soon' && b + 3 < now;
+    if (sit === 'soon' && !late) {
+      head = 'Your Medicare dates';
+      const fall = Math.floor(b / 12) * 12 + 9 > b ? Math.floor(b / 12) * 12 + 9 : Math.floor(b / 12) * 12 + 21;
+      rows = [
+        on(b - 3, 1, GO, 'Your sign-up window opens', 'Sign up for Parts A and B with Social Security. If you already get Social Security checks, you’re signed up automatically, and your card should come in the mail around now.', 'how', 'See how to sign up'),
+        on(b - 1, new Date(Math.floor((b - 1) / 12), (b - 1) % 12 + 1, 0).getDate(), GO, 'Last day to sign up without a gap', 'Sign up by ' + lastDay(b - 1) + ' and Medicare starts ' + MN[b % 12] + ' 1. If you have an HSA, stop putting money in before Medicare starts.', '', ''),
+        on(b, 1, KEY, 'You turn 65 this month', 'Decide between Original Medicare and Medicare Advantage. If you want Medigap, you get 6 months to buy it from the month Part B starts.', 'choice', 'Compare your two paths'),
+        on(b + 3, new Date(Math.floor((b + 3) / 12), (b + 3) % 12 + 1, 0).getDate(), END, 'Your window closes', 'If you sign up after this and don’t have coverage from a job, you may pay a penalty for as long as you have Part B.', 'when', 'See how the penalty works'),
+        on(fall, 15, CALM, 'Your first yearly checkup', 'From October 15 to December 7, check that your doctors and drugs are still covered next year. You can switch plans if they aren’t.', '', '')
+      ];
+    } else if (sit === 'job') {
+      const known = e !== 'x', n = Number(e);
+      head = known ? 'Your Medicare dates' : 'What happens, in order';
+      rows = [
+        row(-1, 'Now', '', GO, 'Ask HR two questions', '“Does this plan stay my main coverage after 65?” and “Is my drug coverage creditable?” If the company has fewer than 20 employees, you may need Medicare as soon as you turn 65.', 'when', 'See who can wait'),
+        known ? on(n - 1, 1, GO, 'Sign up a month ahead', 'Ask for Medicare to start right when your job coverage stops, so there’s no gap. Your employer fills out a form that proves you were covered.', 'how', 'See which forms you need')
+          : row(1, 'Month', 'before', GO, 'Sign up a month ahead', 'Ask for Medicare to start right when your job coverage stops, so there’s no gap. Your employer fills out a form that proves you were covered.', 'how', 'See which forms you need'),
+        known ? on(n, new Date(Math.floor(n / 12), n % 12 + 1, 0).getDate(), KEY, 'Your job or coverage ends', 'Whichever ends first starts an 8-month clock. COBRA doesn’t pause it.', 'choice', 'Compare your two paths')
+          : row(2, 'The day', 'it ends', KEY, 'Your 8-month clock starts', 'It starts when the job or the coverage ends, whichever comes first. COBRA doesn’t pause it.', 'choice', 'Compare your two paths'),
+        known ? on(n + 8, new Date(Math.floor((n + 8) / 12), (n + 8) % 12 + 1, 0).getDate(), END, 'Last day to sign up for Part B', 'After this, you may pay a penalty for as long as you have Part B. Drug coverage has a shorter clock: join a plan within 63 days of losing yours.', 'when', 'See how the penalty works')
+          : row(3, '8 mo.', 'later', END, 'Last chance to sign up for Part B', 'After this, you may pay a penalty for as long as you have Part B. Drug coverage has a shorter clock: join a plan within 63 days of losing yours.', 'when', 'See how the penalty works')
+      ];
+      if (known && n <= now) {
+        const now2 = row(pos + 0.001, 'Now', '', GO, 'Sign up for Part B', 'You don’t need to wait for a yearly window. You’ll need a form from your employer that proves you were covered, so ask for it today.', 'how', 'See which forms you need');
+        rows = [rows[2], now2, rows[3]].sort((p, q) => p.at - q.at);
+        if (n + 8 < now) rows = rows.slice(0, 2);
+      }
+    } else if (sit === 'missed' || late) {
+      head = late ? 'Your first window has closed. Here’s your next chance.' : 'Your next chance to sign up';
+      const m = now % 12, jan = Math.floor(now / 12) * 12 + (m <= 2 ? 0 : 12);
+      rows = [
+        row(-1, 'Now', '', GO, 'Check for a special window', 'If you’ve had coverage from a current job since you turned 65, you may be able to sign up right away. Ask Social Security at 1-800-772-1213.', 'when', 'Find your situation'),
+        on(jan, 1, GO, 'The yearly window opens', 'Anyone who missed signing up can do it now. Coverage starts the month after you sign up.', 'how', 'See how to sign up'),
+        on(jan + 2, 31, END, 'The yearly window closes', 'After this, you’d wait until next January.', '', ''),
+        row(jan + 4, 'Next', '', CALM, 'Plan for a penalty', 'Part B costs 10% more for each full year you could have had it. If money is tight, ask your state about a Medicare Savings Program.', 'when', 'See how the penalty works')
+      ];
+    } else {
+      head = 'Your Medicare year';
+      const ma = now % 12 <= 2 ? Math.floor(now / 12) * 12 : Math.floor(now / 12) * 12 + 12;
+      rows = [
+        on(ma, 1, CALM, 'If you have Medicare Advantage', 'You get one chance to switch plans, or go back to Original Medicare, from January 1 to March 31.', 'choice', 'Compare your two paths'),
+        on(next(8, 30), 30, GO, 'Read the letter from your plan', 'By the end of September, your plan tells you what’s changing next year, like costs and covered drugs.', '', ''),
+        on(next(9, 15), 15, KEY, 'Open enrollment starts', 'Check that your doctors and drugs are still covered, then compare plans at medicare.gov/plan-compare.', 'before-enroll', 'See the checklist'),
+        on(next(11, 7), 7, END, 'Last day to switch', 'Your new plan starts January 1. If you don’t switch, you usually stay in the plan you have.', '', '')
+      ];
+      rows.sort((p, q) => p.at - q.at);
+    }
+    if (rows[0].at >= 0 && rows[0].big !== 'Now') {
+      let k = rows.findIndex((r) => r.at > pos); if (k < 0) k = rows.length;
+      rows = [...rows.slice(0, k), { here: true, isRow: false }, ...rows.slice(k)];
+    }
+    const opts = (from, to) => { const o = []; for (let i = from; i <= to; i++) o.push({ v: String(i), name: mName(i) }); return o; };
+    const val = (ev) => ev.target.value;
+    return { sit, isSoon: sit === 'soon', inTime: sit === 'soon' && !late, isJob: sit === 'job', bM: String(b % 12), bY: String(Math.floor(b / 12)), eStr: String(e), head, rows, today: MN[now % 12] + ' ' + this.day,
+      mOpts: MN.map((name, i) => ({ v: String(i), name })), yOpts: [0, 1, 2, 3, 4].map((i) => Math.floor((now - 3) / 12) + i).map((y) => ({ v: String(y), name: String(y) })), eOpts: opts(now - 8, now + 36),
+      setSit: (ev) => this.setState({ sit: val(ev) }), setM: (ev) => this.setState({ b: Math.floor(this.state.b / 12) * 12 + Number(val(ev)) }), setY: (ev) => this.setState({ b: Number(val(ev)) * 12 + this.state.b % 12 }), setE: (ev) => this.setState({ e: val(ev) }) };
   }
 }
 H2T.mount(Component);
