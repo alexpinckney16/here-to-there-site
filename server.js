@@ -17,10 +17,20 @@ const TYPES = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
+// Old pages that were replaced by the homepage quiz results.
+const MOVED = {
+  '/V2ForkLeavingJob.html': '/#left-job',
+  '/V2ForkTurning26.html': '/#turning-26',
+  '/V2ForkBaby.html': '/#new-baby',
+  '/V2ForkMarriage.html': '/#marriage',
+  '/V2ForkTurning65.html': '/#turning-65',
+};
+
 http.createServer((req, res) => {
   let p = decodeURIComponent((req.url || '/').split('?')[0].split('#')[0]);
   if (p === '/' || p === '') p = '/index.html';
   if (!path.extname(p)) p += '.html';
+  if (Object.prototype.hasOwnProperty.call(MOVED, p)) { res.writeHead(301, { Location: MOVED[p] }); return res.end(); }
   const file = path.normalize(path.join(ROOT, p));
   if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])\./.test(path.relative(ROOT, file)) ||
       ['server.js', 'package.json'].includes(path.basename(file))) {
