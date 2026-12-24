@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Help · Here to There</title>
+<meta name="description" content="Pick your state to find free help near you.">
+<link rel="canonical" href="https://www.heretotherehealthcare.com/GetHelp.html">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="Here to There">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Get Help">
+<meta property="og:description" content="Pick your state to find free help near you.">
+<meta property="og:url" content="https://www.heretotherehealthcare.com/GetHelp.html">
+<meta property="og:image" content="https://www.heretotherehealthcare.com/share-square.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Here to There logo">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#164E63}a:hover{color:#1C4557}
+.menu{position:relative}
+.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer;user-select:none}
+.menu-btn:hover{background:#EDEDEB}
+.menu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.menu[open] .menu-btn{background:#243746;color:#FFFFFF}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:240px;max-width:calc(100vw - 48px);background:#FFFFFF;border:1px solid #BEC3C5;border-radius:16px;box-shadow:0 14px 34px rgba(42,36,32,0.16);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:30}
+.menu-link{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;color:#243746;text-decoration:none}
+.menu-link:hover{background:#EDEDEB;color:#243746}
+.navpill{transition:filter .15s ease, box-shadow .15s ease}.navpill:hover{filter:brightness(0.95);box-shadow:0 2px 6px rgba(42,36,32,0.12)}.navpill:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.utillinks a{color:#243746;text-decoration:none;padding:4px 0}.utillinks a:hover{text-decoration:underline}
+.mutil a{color:#164E63}
+.navbtn{font:inherit;font-size:15px;font-weight:600;color:#243746;background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 10px 9px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;white-space:nowrap}
+.navbtn:hover{color:#164E63;background:#F3F5F4}
+.navbtn:focus-visible,.mmenu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.panlink:hover{background:#F3F5F4}.panfeat:hover{filter:brightness(1.08)}
+.mmenu-btn{display:none;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer}
+@media (max-width: 1100px){.navlist,.utilbar,.navpanel{display:none !important}.mmenu-btn{display:inline-flex}}
+@media (min-width: 1101px){.msheet{display:none !important}}
+.gh{max-width:820px;margin:0 auto;box-sizing:border-box;padding:18px 16px 56px;display:flex;flex-direction:column;gap:16px}
+.gh h1{margin:0;font-size:34px;line-height:1.08;font-weight:700;letter-spacing:-0.02em}
+.gh-s{display:flex;flex-direction:column;gap:6px}.gh-s label{font-size:16px;font-weight:600}
+.gh-s select{font:inherit;font-size:18px;font-weight:600;color:#243746;background:#FFFFFF;border:2px solid #164E63;border-radius:10px;min-height:52px;padding:0 12px;width:100%;max-width:420px;box-sizing:border-box}
+.gh-s select:focus-visible{outline:3px solid #9EAFBA;outline-offset:2px}
+.gl2{border-top:2px solid #243746}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:13px 0;border-bottom:1px solid #BEC3C5}
+.gr>div{min-width:0}.gr h2{margin:0;font-size:18px;line-height:1.25;font-weight:700}.gr p{margin:3px 0 0;font-size:15px;line-height:1.4;color:#4F5E69}
+.gb{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:8px 16px;border-radius:999px;background:#164E63;color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}.gb:hover{color:#FFFFFF;background:#243746}
+.nat{background:#C2D5CC;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}.nat h2{margin:0;font-size:20px;font-weight:700}
+.nat p{margin:0;font-size:16px;line-height:1.45}.nat a{font-weight:700;white-space:nowrap}
+@media (min-width:760px){.gh{padding:40px 24px 72px;gap:26px}.gh h1{font-size:46px}.gr{padding:18px 0}.gr h2{font-size:21px}.gr p{font-size:16px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="h2t-root"></div>
+<template id="h2t-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; background: #FAF9F6; min-height: 100vh; display: flex; flex-direction: column">
+<dc-import name="SiteHeader" hint-size="100%,110px"></dc-import>
+<main style="background: #FAF9F6; flex: 1 0 auto"><div class="gh">
+<div><h1>Get Help</h1><p style="margin: 5px 0 0; font-size: 16px; line-height: 1.4; color: #4F5E69">Pick your state to find free help near you.</p></div>
+<div class="gh-s"><label for="gh-st">Where do you live?</label><select id="gh-st" value="{{st}}" onChange="{{setSt}}"><option value="">Pick your state</option><template data-sc="for" data-list="{{opts}}" data-as="o"><option value="{{o.v}}">{{o.name}}</option></template></select></div>
+<template data-sc="if" data-value="{{has}}"><div class="gl2" aria-live="polite">
+<div class="gr"><div><h2>{{medName}}</h2><p>Apply, renew, or ask a question.</p></div><div><a class="gb" href="{{medUrl}}">Website</a></div></div><div class="gr"><div><h2>{{mktName}}</h2><p>Compare and buy your own plan.</p></div><div><a class="gb" href="{{mktUrl}}">Website</a></div></div><div class="gr"><div><h2>Free local helpers</h2><p>{{navNote}}</p></div><div><a class="gb" href="{{navUrl}}">Find one</a></div></div><div class="gr"><div><h2>Medicare counselors</h2><p>{{shipLine}} {{shipNote}}</p></div><div><a class="gb" href="{{shipTel}}" aria-label="{{shipAria}}">{{shipNum}}</a></div></div>
+</div></template>
+<div class="nat"><h2>National numbers</h2>
+<p><strong>HealthCare.gov:</strong> <a href="tel:18003182596">1-800-318-2596</a>. For plans in states that use HealthCare.gov.</p>
+<p><strong>Medicare:</strong> <a href="tel:18006334227">1-800-633-4227</a>. For questions about your coverage or a claim.</p>
+<p><strong>Social Security:</strong> <a href="tel:18007721213">1-800-772-1213</a>. This is who you call to sign up for Medicare.</p></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4F5E69">Fighting a denied claim? <a href="AppealLetter.html">Write an appeal letter</a>. Not sure what you qualify for? <a href="MedicaidTool.html">Try the coverage checker</a>.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5A6973">Your state stays on this page and isn’t saved. Medicare counselor numbers come from the official Medicare &amp; You 2027 handbook.</p>
+</div></main>
+<dc-import name="SiteFooter" updated="December 2026" hint-size="100%,140px"></dc-import>
+</div>
+</template>
+<template id="h2t-tpl-SiteFooter">
+<footer style="font-family: Inter, system-ui, sans-serif; border-top: 1px solid #BEC3C5; background: #FFFFFF; color: #5A6973">
+<template data-sc="if" data-value="{{showGuideNote}}"><div style="background: #EDEDEB; border-bottom: 1px solid #BEC3C5"><p style="max-width: 1120px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 24px); box-sizing: border-box; font-size: 15px; line-height: 1.6; color: #38424D">This guide is general education. It isn’t medical, legal, financial, or insurance advice. Rules and costs vary, so check the details with your plan or the official site before you decide. <a href="Disclaimer.html" style="color: #164E63">Read the full disclaimer</a></p></div></template>
+<div style="max-width: 1120px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 24px) 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: flex-start; font-size: 14px; line-height: 1.6">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 700; color: #243746">Here to There Healthcare</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 18px"><a href="About.html" style="color: #164E63; padding: 4px 0">About</a><a href="Glossary.html" style="color: #164E63; padding: 4px 0">Glossary</a><a href="Tools.html" style="color: #164E63; padding: 4px 0">Tools</a><a href="GetHelp.html" style="color: #164E63; padding: 4px 0">Get Help</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 18px"><a href="Disclaimer.html" style="color: #164E63; padding: 4px 0">Disclaimer</a><a href="Terms.html" style="color: #164E63; padding: 4px 0">Terms of use</a><a href="Privacy.html" style="color: #164E63; padding: 4px 0">Privacy policy</a></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 520px">
+<span>Educational content, not legal, medical, or financial advice.</span>
+<template data-sc="if" data-value="{{hasUpdated}}"><span style="font-weight: 600; color: #38424D">Last updated {{updated}}</span></template>
+</div>
+</div>
+</footer>
+</template>
+<template id="h2t-tpl-SiteHeader">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; position: relative; z-index: 40">
+<header class="sitehdr" style="position: relative; z-index: 40; background: #FFFFFF; border-bottom: 1px solid #BEC3C5">
+<div class="utilbar" style="background: #EEF1F0; border-bottom: 1px solid #DCE3E1"><div class="utillinks" style="max-width: 1120px; margin: 0 auto; padding: 6px 24px; box-sizing: border-box; display: flex; justify-content: flex-end; gap: 22px; font-size: 13px; font-weight: 600"><a href="Tools.html">Tools</a><a href="GetHelp.html">Get Help</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></div>
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 24px); display: flex; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #164E63">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 64 64"><path d="M32 60 C32 60 12 40 12 25 A20 20 0 0 1 52 25 C52 40 32 60 32 60 Z" fill="#164E63"></path><path d="M32 15 V35 M22 25 H42" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; line-height: 1">Here to There</span><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.32em; color: #5A6973">HEALTHCARE</span></span>
+</a>
+<ul class="navlist" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 2px"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0"><button type="button" class="navbtn" aria-expanded="{{n.open}}" onClick="{{n.toggle}}" style="{{n.style}}">{{n.label}}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{n.chev}}"><path d="M6 9l6 6 6-6"></path></svg></button></li></template></ul>
+<button type="button" class="mmenu-btn" aria-expanded="{{mnav}}" onClick="{{toggleM}}"><template data-sc="if" data-value="{{mnav}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></template><template data-sc="if" data-value="{{mClosed}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></template>{{mLabel}}</button>
+</nav>
+<template data-sc="if" data-value="{{panelOpen}}"><div class="navpanel" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-top: 4px solid {{pn.color}}; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.16)">
+<div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 36px; box-sizing: border-box; display: grid; grid-template-columns: 280px minmax(0, 1fr) 260px; gap: 36px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 16px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul>
+<div><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template></div>
+</div></div></template>
+<template data-sc="if" data-value="{{mnav}}"><div class="msheet" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.18); max-height: calc(100vh - 70px); overflow-y: auto">
+<template data-sc="if" data-value="{{mList}}"><ul style="list-style: none; margin: 0; padding: 8px 0"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0; border-bottom: 1px solid #E4E1DC"><button type="button" onClick="{{n.drill}}" style="font: inherit; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; background: transparent; border: 0; padding: 18px 20px; cursor: pointer; color: #243746"><span aria-hidden="true" style="flex: 0 0 auto; width: 12px; height: 12px; border-radius: 999px; background: {{n.color}}"></span><span style="flex: 1 1 auto; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700">{{n.label}}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></li></template></ul>
+<div class="mutil" style="display: flex; gap: 22px; padding: 14px 20px 20px; font-size: 15px; font-weight: 600"><a href="Tools.html">Tools</a><a href="GetHelp.html">Get Help</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></template>
+<template data-sc="if" data-value="{{mDetail}}"><div style="padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 12px; border-top: 4px solid {{pn.color}}"><button type="button" onClick="{{mBack}}" style="font: inherit; align-self: flex-start; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: #243746; background: transparent; border: 0; padding: 12px 0; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>Back</button><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 15px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><ul style="list-style: none; margin: 0 -14px; padding: 0; display: flex; flex-direction: column"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div></template>
+</div></template>
+</header>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() {
+    const updated = this.props.updated ?? '';
+    return { updated: updated, hasUpdated: !!updated, showGuideNote: this.props.note === 'guide' };
+  }
+}
+H2T.define("SiteFooter", Component);
+})();
+</script>
+<script>
+(function () {
+const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Appeal a Denial", "Write a letter asking your plan to look again.", "AppealLetter.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "", ""], ["What Is Medicare for All?", "What the bills would do, and why people disagree.", "MedicareForAll.html"]]}];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { nav: '', mnav: false, msec: '' }; }
+  componentDidMount() {
+    this._outside = (e) => {
+      try {
+        const t = e.target;
+        const inside = (e.composedPath ? e.composedPath() : []).some((n) => n && n.classList && n.classList.contains('sitehdr')) || !!(t && t.closest && t.closest('.sitehdr'));
+        if (!inside && (this.state.nav || this.state.mnav)) this.setState({ nav: '', mnav: false, msec: '' });
+      } catch (err) {}
+    };
+    document.addEventListener('click', this._outside);
+  }
+  componentWillUnmount() { try { document.removeEventListener('click', this._outside); } catch (e) {} }
+  renderVals() {
+    const st = this.state;
+    return {
+      navItems: NAV.map((x) => ({
+        label: x.label, color: x.color, open: st.nav === x.key,
+        style: st.nav === x.key ? 'color: ' + x.color + '; border-bottom-color: ' + x.color : '',
+        chev: 'transition: transform .15s ease; transform: rotate(' + (st.nav === x.key ? '180' : '0') + 'deg)',
+        toggle: () => this.setState({ nav: st.nav === x.key ? '' : x.key }),
+        drill: () => this.setState({ msec: x.key })
+      })),
+      panelOpen: !!st.nav, mnav: st.mnav, mList: st.mnav && !st.msec, mDetail: st.mnav && !!st.msec,
+      mLabel: st.mnav ? 'Close' : 'Menu', mClosed: !st.mnav,
+      toggleM: () => this.setState({ mnav: !st.mnav, msec: '' }),
+      mBack: () => this.setState({ msec: '' }),
+      pn: (() => {
+        const x = NAV.find((n) => n.key === (st.nav || st.msec)) || NAV[0];
+        const f = x.feature || [];
+        return { label: x.label, color: x.color, href: x.href, desc: x.desc,
+          links: x.links.map((l) => ({ title: l[0], desc: l[1], href: l[2], live: !!l[2], soon: !l[2], hasDesc: !!l[1] })),
+          hasFeature: !!x.feature, fKicker: f[0], fTitle: f[1], fDesc: f[2], fHref: f[3] };
+      })(),
+    };
+  }
+}
+H2T.define("SiteHeader", Component);
+})();
+</script>
+<script>
+(function () {
+try {
+  if (!document.documentElement.hasAttribute('data-h2t-jump')) {
+    document.documentElement.setAttribute('data-h2t-jump', '1');
+    document.addEventListener('click', function (e) {
+      try {
+        const a = e.target && e.target.closest ? e.target.closest('a[href^="index.html#"]') : null;
+        if (a) sessionStorage.setItem('h2t-jump', (a.getAttribute('href') || '').split('#')[1] || '');
+      } catch (err) {}
+    }, true);
+  }
+} catch (err) {}
+const HELP = {"AL": ["Alabama", "Medicaid", "https://medicaid.alabama.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-800-243-5463", ""], "AK": ["Alaska", "Medicaid", "https://health.alaska.gov/", "HealthCare.gov", "https://www.healthcare.gov", "Medicare Information Office", "1-800-478-6065", ""], "AZ": ["Arizona", "AHCCCS", "https://azahcccs.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-800-432-4040", ""], "AR": ["Arkansas", "Medicaid", "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/health-care-programs/", "HealthCare.gov", "https://www.healthcare.gov", "SHIIP", "1-800-224-6330", ""], "CA": ["California", "Medi-Cal", "https://www.dhcs.ca.gov/Medi-Cal/Pages/apply.aspx", "Covered California", "https://www.coveredca.com", "HICAP", "1-800-434-0222", ""], "CO": ["Colorado", "Health First Colorado", "https://www.healthfirstcolorado.com/", "Connect for Health Colorado", "https://connectforhealthco.com", "SHIP", "1-888-696-7213", ""], "CT": ["Connecticut", "HUSKY Health", "https://health.ct.gov/", "Access Health CT", "https://www.accesshealthct.com", "CHOICES", "1-800-994-9422", ""], "DE": ["Delaware", "Medicaid", "https://dhss.delaware.gov/dmma/", "HealthCare.gov", "https://www.healthcare.gov", "Delaware Medicare Assistance Bureau", "1-800-336-9500", ""], "DC": ["District of Columbia", "Medicaid", "https://districtdirect.dc.gov/ua/", "DC Health Link", "https://www.dchealthlink.com", "SHIP", "202-727-8370", ""], "FL": ["Florida", "Medicaid", "https://ahca.myflorida.com/", "HealthCare.gov", "https://www.healthcare.gov", "SHINE", "1-800-963-5337", ""], "GA": ["Georgia", "Medicaid", "https://gateway.ga.gov", "Georgia Access", "https://georgiaaccess.gov", "SHIP", "1-866-552-4464", "Pick option 4."], "HI": ["Hawaii", "Med-QUEST", "https://medquest.hawaii.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-888-875-9229", ""], "ID": ["Idaho", "Medicaid", "https://healthandwelfare.idaho.gov/", "Your Health Idaho", "https://www.yourhealthidaho.org", "SHIBA", "1-800-247-4422", ""], "IL": ["Illinois", "Medicaid", "https://hfs.illinois.gov/", "Get Covered Illinois", "https://getcovered.illinois.gov", "SHIP", "1-800-252-8966", ""], "IN": ["Indiana", "Medicaid", "https://www.in.gov/fssa/dfr/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-800-452-4800", ""], "IA": ["Iowa", "Medicaid", "https://hhs.iowa.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIIP", "1-800-351-4664", ""], "KS": ["Kansas", "KanCare", "https://www.kancare.ks.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHICK", "1-800-860-5260", ""], "KY": ["Kentucky", "Medicaid", "https://chfs.ky.gov/", "Kynect", "https://kynect.ky.gov", "SHIP", "1-877-293-7447", ""], "LA": ["Louisiana", "Medicaid", "https://www.myplan.healthy.la.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIIP", "1-800-259-5300", ""], "ME": ["Maine", "MaineCare", "https://www.maine.gov/dhhs/", "CoverME.gov", "https://www.coverme.gov", "SHIP", "1-800-262-2232", ""], "MD": ["Maryland", "Medicaid", "https://health.maryland.gov/", "Maryland Health Connection", "https://www.marylandhealthconnection.gov", "SHIP", "1-800-243-3425", ""], "MA": ["Massachusetts", "MassHealth", "https://www.mass.gov/topics/masshealth", "The Massachusetts Health Connector", "https://www.mahealthconnector.org", "SHINE", "1-800-243-4636", ""], "MI": ["Michigan", "Medicaid", "https://www.michigan.gov/mdhhs/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-800-803-7174", ""], "MN": ["Minnesota", "Medical Assistance", "https://mn.gov/dhs/", "MNsure", "https://www.mnsure.org", "Senior LinkAge Line", "1-800-333-2433", ""], "MS": ["Mississippi", "Medicaid", "https://www.medicaid.ms.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-844-822-4622", ""], "MO": ["Missouri", "MO HealthNet", "https://dss.mo.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-800-390-3330", ""], "MT": ["Montana", "Medicaid", "https://dphhs.mt.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-800-551-3191", ""], "NE": ["Nebraska", "Medicaid", "https://dhhs.ne.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-800-234-7119", ""], "NV": ["Nevada", "Medicaid", "https://www.dhs.nv.gov/", "Nevada Health Link", "https://www.nevadahealthlink.com", "MAP", "1-800-307-4444", ""], "NH": ["New Hampshire", "Medicaid", "https://www.dhhs.nh.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-866-634-9412", ""], "NJ": ["New Jersey", "NJ FamilyCare", "https://www.nj.gov/humanservices/", "Get Covered New Jersey", "https://www.nj.gov/getcoverednj/", "SHIP", "1-800-792-8820", ""], "NM": ["New Mexico", "Medicaid", "https://www.hca.nm.gov/", "BeWell", "https://bewellnm.com", "SHIP", "1-800-432-2080", ""], "NY": ["New York", "Medicaid", "https://nystateofhealth.ny.gov", "NY State of Health", "https://nystateofhealth.ny.gov", "HIICAP", "1-800-701-0501", ""], "NC": ["North Carolina", "Medicaid", "https://medicaid.ncdhhs.gov", "HealthCare.gov", "https://www.healthcare.gov", "SHIIP", "1-855-408-1212", ""], "ND": ["North Dakota", "Medicaid", "https://www.hhs.nd.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIC", "1-888-575-6611", ""], "OH": ["Ohio", "Medicaid", "https://medicaid.ohio.gov/", "HealthCare.gov", "https://www.healthcare.gov", "OSHIIP", "1-800-686-1578", ""], "OK": ["Oklahoma", "SoonerCare", "https://oklahoma.gov/ohca.html", "HealthCare.gov", "https://www.healthcare.gov", "MAP", "1-800-763-2828", "If your area code isn’t 405, 918, or 580, call 405-521-6628."], "OR": ["Oregon", "Oregon Health Plan", "https://one.oregon.gov/", "Explore Health Oregon", "https://explorehealthor.gov", "SHIBA", "1-800-722-4134", ""], "PA": ["Pennsylvania", "Medical Assistance", "https://www.pa.gov/agencies/dhs", "Pennie", "https://pennie.com", "PA MEDI", "1-800-783-7067", ""], "RI": ["Rhode Island", "Medicaid", "https://eohhs.ri.gov/", "HealthSource RI", "https://healthsourceri.com", "SHIP", "1-888-884-8721", ""], "SC": ["South Carolina", "Healthy Connections", "https://www.scdhhs.gov/", "HealthCare.gov", "https://www.healthcare.gov", "South Carolina Department on Aging", "1-800-868-9095", ""], "SD": ["South Dakota", "Medicaid", "https://dss.sd.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIINE", "1-888-854-5321", ""], "TN": ["Tennessee", "TennCare", "https://www.tn.gov/tenncare/members-applicants/how-do-i-apply-for-tenncare.html", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-877-801-0044", ""], "TX": ["Texas", "Medicaid", "https://www.hhs.texas.gov/", "HealthCare.gov", "https://www.healthcare.gov", "HICAP", "1-800-252-9240", ""], "UT": ["Utah", "Medicaid", "https://medicaid.utah.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-800-541-7735", ""], "VT": ["Vermont", "Medicaid", "https://dvha.vermont.gov/", "Vermont Health Connect", "https://info.healthconnect.vermont.gov", "SHIP", "1-800-642-5119", ""], "VA": ["Virginia", "Medicaid", "https://www.dmas.virginia.gov/", "Virginia’s Insurance Marketplace", "https://www.marketplace.virginia.gov", "VICAP", "1-800-552-3402", ""], "WA": ["Washington", "Apple Health", "https://www.hca.wa.gov/", "Washington Healthplanfinder", "https://www.wahealthplanfinder.org", "SHIBA", "1-800-562-6900", ""], "WV": ["West Virginia", "Medicaid", "https://dhhr.wv.gov", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-877-987-4463", ""], "WI": ["Wisconsin", "BadgerCare Plus", "https://www.dhs.wisconsin.gov/", "HealthCare.gov", "https://www.healthcare.gov", "SHIP", "1-800-242-1060", ""], "WY": ["Wyoming", "Medicaid", "https://health.wyo.gov/", "HealthCare.gov", "https://www.healthcare.gov", "WSHIIP", "1-800-856-4398", ""]};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { st: '' }; }
+  renderVals() {
+    const st = this.state.st, h = HELP[st] || ['', '', '', '', '', '', '', ''];
+    const fed = h[3] === 'HealthCare.gov';
+    return {
+      st, has: !!HELP[st], setSt: (e) => this.setState({ st: e.target.value }),
+      opts: Object.keys(HELP).map((k) => ({ v: k, name: HELP[k][0] })).sort((a, b) => a.name.localeCompare(b.name)),
+      medName: h[1] === 'Medicaid' ? h[0] + ' Medicaid' : h[1] + (h[1] === 'Medical Assistance' ? ' (' + h[0] + ' Medicaid)' : ' (Medicaid)'), medUrl: h[2],
+      mktName: h[3], mktUrl: h[4],
+      navUrl: fed ? 'https://localhelp.healthcare.gov/' : h[4], navNote: fed ? 'Look for assisters. They’re free and don’t sell plans.' : 'Look for “find help” on the site.',
+      shipLine: h[5] === 'SHIP' ? 'The program is called SHIP.' : st === 'SC' ? 'Run by the state’s Department on Aging.' : 'Your state calls it ' + h[5] + '.', shipNum: h[6], shipTel: 'tel:' + h[6].replace(/-/g, ''), shipAria: 'Call ' + h[6], shipNote: h[7]
+    };
+  }
+}
+H2T.mount(Component);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "53e1a17e095e4910982421da330f50dd"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
