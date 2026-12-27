@@ -177,6 +177,7 @@ body{margin:0}
 <div style="background: #EDEDEB; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="color: #5A6973">{{l.label}}</span><strong style="font-size: 17px">{{l.value}} / mo</strong></div>
 </template>
 </div>
+<template data-sc="if" data-value="{{approx}}"><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5A6973">*This limit is approximate. It’s based on a family of three, so yours may be a little different. If you’re close, apply anyway.</p></template>
 </div>
 </template>
 
@@ -191,7 +192,7 @@ body{margin:0}
 <template data-sc="if" data-value="{{hasWork}}"><span>Starting in 2027, many adults on Medicaid will need to show they work, study, or volunteer at least 80 hours a month. Some people don’t have to, like parents of kids 13 and under.</span></template>
 <span>Immigration status can change which programs you’re eligible for. If that applies to you, your state’s Medicaid office or a <a href="https://localhelp.healthcare.gov" style="color: #164E63">free local helper</a> can walk you through your options.</span>
 <span>If you have a disability, you may qualify for Medicaid under different rules.</span>
-<span>Uses 2026 income limits, which change every year. Sources: <a href="https://www.kff.org/affordable-care-act/state-indicator/medicaid-and-chip-income-eligibility-limits-for-children-as-a-percent-of-the-federal-poverty-level/" style="color: #164E63">KFF</a> and the <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" style="color: #164E63">federal poverty guidelines</a>.</span>
+<span>Uses 2026 income limits, which change every year. Sources: <a href="https://www.kff.org/affordable-care-act/state-indicator/medicaid-and-chip-income-eligibility-limits-for-children-as-a-percent-of-the-federal-poverty-level/" style="color: #164E63">KFF limits for kids</a>, <a href="https://www.kff.org/affordable-care-act/state-indicator/medicaid-and-chip-income-eligibility-limits-for-pregnant-women-as-a-percent-of-the-federal-poverty-level/" style="color: #164E63">pregnancy</a>, and <a href="https://www.kff.org/affordable-care-act/state-indicator/medicaid-income-eligibility-limits-for-adults-as-a-percent-of-the-federal-poverty-level/" style="color: #164E63">adults</a>; <a href="https://pamms.dhs.ga.gov/dfcs/medicaid/appendix-a2/2026-family-limits/" style="color: #164E63">Georgia’s family limits</a>; and the <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" style="color: #164E63">federal poverty guidelines</a>.</span>
 </div>
 </template>
 
@@ -325,7 +326,7 @@ const STATES = {
   DE: {"name": "Delaware", "kidMed": 138, "kidTop": 217, "pregMed": 217, "pregTop": 217, "url": "https://dhss.delaware.gov/dmma/", "chip": "Delaware Healthy Children Program"},
   DC: {"name": "District of Columbia", "kidMed": 324, "kidTop": 324, "pregMed": 324, "pregTop": 324, "url": "https://districtdirect.dc.gov/ua/", "mkt": ["DC Health Link", "https://www.dchealthlink.com"], "bhp": ["The Healthy DC Plan", "Healthy DC", "https://www.dchealthlink.com"]},
   FL: {"name": "Florida", "kidMed": 138, "kidTop": 215, "pregMed": 196, "pregTop": 196, "url": "https://ahca.myflorida.com/", "chip": "Florida KidCare", "parent": 26, "note": "Florida didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."},
-  GA: {"name": "Georgia", "kidMed": 138, "kidTop": 252, "pregMed": 225, "pregTop": 225, "url": "https://gateway.ga.gov", "chip": "PeachCare for Kids", "mkt": ["Georgia Access", "https://georgiaaccess.gov"], "parent": 33, "note": "Georgia didn’t expand Medicaid. Most adults without kids can only get it through Pathways, which requires 80 hours a month of work, school, or volunteering, unless you’re exempt."},
+  GA: {"name": "Georgia", "kidMed": 138, "kidTop": 252, "pregMed": 225, "pregTop": 225, "url": "https://gateway.ga.gov", "chip": "PeachCare for Kids", "mkt": ["Georgia Access", "https://georgiaaccess.gov"], "parent": 29, "note": "Georgia didn’t expand Medicaid. Most adults without kids can only get it through Pathways, which requires 80 hours a month of work, school, or volunteering, unless you’re exempt."},
   HI: {"name": "Hawaii", "kidMed": 313, "kidTop": 313, "pregMed": 196, "pregTop": 196, "url": "https://medquest.hawaii.gov/", "med": "Med-QUEST"},
   ID: {"name": "Idaho", "kidMed": 138, "kidTop": 190, "pregMed": 138, "pregTop": 138, "url": "https://healthandwelfare.idaho.gov/", "mkt": ["Your Health Idaho", "https://www.yourhealthidaho.org"]},
   IL: {"name": "Illinois", "kidMed": 318, "kidTop": 318, "pregMed": 213, "pregTop": 213, "url": "https://hfs.illinois.gov/", "mkt": ["Get Covered Illinois", "https://getcovered.illinois.gov"]},
@@ -357,7 +358,7 @@ const STATES = {
   RI: {"name": "Rhode Island", "kidMed": 266, "kidTop": 266, "pregMed": 190, "pregTop": 258, "url": "https://eohhs.ri.gov/", "mkt": ["HealthSource RI", "https://healthsourceri.com"]},
   SC: {"name": "South Carolina", "kidMed": 213, "kidTop": 213, "pregMed": 199, "pregTop": 199, "url": "https://www.scdhhs.gov/", "med": "Healthy Connections", "parent": 67, "note": "South Carolina didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."},
   SD: {"name": "South Dakota", "kidMed": 187, "kidTop": 209, "pregMed": 138, "pregTop": 138, "url": "https://dss.sd.gov/"},
-  TN: {"name": "Tennessee", "kidMed": 216, "kidTop": 255, "pregMed": 255, "pregTop": 255, "url": "https://www.tn.gov/health.html", "med": "TennCare", "chip": "CoverKids", "parent": 105, "note": "Tennessee didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."},
+  TN: {"name": "Tennessee", "kidMed": 133, "kidTop": 255, "pregMed": 255, "pregTop": 255, "url": "https://www.tn.gov/health.html", "med": "TennCare", "chip": "CoverKids", "parent": 105, "note": "Tennessee didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability. Kids already on TennCare can sometimes keep it at a higher income."},
   TX: {"name": "Texas", "kidMed": 138, "kidTop": 206, "pregMed": 203, "pregTop": 207, "url": "https://www.hhs.texas.gov/", "parent": 15, "note": "Texas didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."},
   UT: {"name": "Utah", "kidMed": 138, "kidTop": 205, "pregMed": 144, "pregTop": 144, "url": "https://medicaid.utah.gov/"},
   VT: {"name": "Vermont", "kidMed": 317, "kidTop": 317, "pregMed": 213, "pregTop": 213, "url": "https://dvha.vermont.gov/", "mkt": ["Vermont Health Connect", "https://info.healthconnect.vermont.gov"]},
@@ -367,6 +368,10 @@ const STATES = {
   WI: {"name": "Wisconsin", "kidMed": 156, "kidTop": 306, "pregMed": 306, "pregTop": 306, "url": "https://www.dhs.wisconsin.gov/", "med": "BadgerCare Plus", "chip": "BadgerCare Plus", "parent": 100, "note": "Wisconsin didn’t expand Medicaid the way most states did, but BadgerCare Plus still covers adults up to the poverty line."},
   WY: {"name": "Wyoming", "kidMed": 205, "kidTop": 205, "pregMed": 159, "pregTop": 159, "url": "https://health.wyo.gov/", "parent": 43, "note": "Wyoming didn’t expand Medicaid, so adults without kids usually can’t get it unless they’re pregnant or have a disability."}
 };
+// Georgia sets its parent limit in dollars a month by family size, not as a percent (state manual, Appendix A2, March 2026).
+// These states' parent limits come from KFF, which bases them on a family of three. South Carolina's is a set 67%, and Georgia's is in GA_PARENT.
+const APPROX = ['AL', 'FL', 'KS', 'MS', 'TN', 'TX', 'WY'];
+const GA_PARENT = [376, 546, 662, 787, 909, 1006, 1106, 1196];
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -435,7 +440,7 @@ class Component extends DCLogic {
         else market('You earn above the BadgerCare Plus limit for adults,');
       } else if (s.st === 'GA') {
         ladder = [[100, 'Pathways', C.gap], [null, 'Marketplace', C.mkt]];
-        if (s.kids && under(cfg.parent)) { program = 'Medicaid for parents'; why = 'Georgia covers parents with very low incomes, about a third of the poverty line, without a work requirement.'; cost = 'Free or low cost.'; }
+        if (s.kids && inc <= GA_PARENT[s.size - 1]) { program = 'Medicaid for parents'; why = 'Georgia covers parents with very low incomes, up to ' + fmt(GA_PARENT[s.size - 1]) + ' a month for a household of ' + s.size + ', without a work requirement.'; cost = 'Free or low cost.'; }
         else if (under(100)) {
           program = 'Georgia Pathways'; why = 'Adults earning up to 100% of the poverty line can get Medicaid through Pathways, if they log 80 hours a month of work, school, job training, or volunteering.'; cost = 'Free or low cost.';
           gap = true; gapText = 'If you can’t meet the hours and you’re not exempt, you may fall into the coverage gap: too little income for Marketplace help, but no Medicaid. Community health centers offer low-cost care on a sliding scale.';
@@ -445,7 +450,7 @@ class Component extends DCLogic {
         if (s.kids) ladder.push([cfg.parent, 'Medicaid', C.med]);
         if (!s.kids || cfg.parent < 100) ladder.push([100, 'Coverage gap', C.gap]);
         ladder.push([null, 'Marketplace', C.mkt]);
-        if (s.kids && under(cfg.parent)) { program = medName; why = 'Parents in ' + the + ' can qualify with income up to about ' + cfg.parent + '% of the poverty line.'; cost = 'Free or low cost.'; }
+        if (s.kids && under(cfg.parent)) { program = medName; why = 'Parents in ' + the + ' can qualify with income up to about ' + cfg.parent + '% of the poverty line' + (APPROX.indexOf(s.st) >= 0 ? '.*' : '.'); cost = 'Free or low cost.'; }
         else if (pct < 100) {
           kicker = 'You may be in the'; program = 'Coverage gap';
           why = the + ' didn’t expand Medicaid, so ' + (s.kids ? 'your income is likely too high for Medicaid as a parent' : 'most adults without kids can’t get it') + ', and help with a Marketplace plan starts at 100% of the poverty line.';
@@ -470,9 +475,10 @@ class Component extends DCLogic {
       };
       prev = t[0]; return out;
     });
+    const approx = APPROX.indexOf(s.st) >= 0 && s.age === 'adult' && s.kids && !(s.pregnant && under(cfg.pregTop));
     const limits = ladder.filter((t) => t[0] !== null).map((t) => t[1] === 'Coverage gap'
       ? { label: 'Marketplace help starts (for ' + s.size + ')', value: fmt(fplMonth) }
-      : { label: t[1] + ' limit for ' + s.size, value: fmt(fplMonth * t[0] / 100) });
+      : { label: t[1] + ' limit for ' + s.size + (approx && t[0] === cfg.parent ? '*' : ''), value: (approx && t[0] === cfg.parent ? 'About ' : '') + fmt(fplMonth * t[0] / 100) });
     if (limits.length === 1 && s.age !== 'child') limits.push({ label: 'Kids’ coverage limit for ' + s.size, value: s.st === 'NY' ? 'No limit' : fmt(fplMonth * cfg.kidTop / 100) });
 
     const kidNote = s.kids && s.age === 'adult';
@@ -502,7 +508,7 @@ class Component extends DCLogic {
       markerLeft: Math.min(97, Math.max(3, (pct / scale) * 100)).toFixed(1) + '%',
       tiers, limits,
       ladderLabel: 'Income ladder for ' + the + ': ' + ladder.map((t) => t[1] + (t[0] ? ' up to ' + t[0] + ' percent' : ' above that')).join(', '),
-      kidNote, kidText,
+      kidNote, kidText, approx,
       hasNote: !!cfg.note, stateNote: cfg.note || '',
       hasWork: (exp || partial) && s.age === 'adult' && !s.pregnant
     };
