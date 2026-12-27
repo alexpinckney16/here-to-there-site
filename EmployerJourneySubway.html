@@ -104,7 +104,7 @@ body{margin:0}
 </ol>
 <template data-sc="if" data-value="{{all}}"><p role="status" style="margin: 0; font-size: 18px; line-height: 1.5; font-weight: 600; color: #164E63">{{doneMsg}}</p></template>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5A6973">Your checkmarks stay on your device and clear when you close this tab. Nothing is sent anywhere. Every employer sets its own rules, so confirm your dates with HR.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5A6973">Your checkmarks stay on your device and clear when you close this tab. Nothing is sent anywhere. Every employer sets its own rules, so confirm your dates with HR. Sources: <a href="https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/life-changes-require-health-choices" style="color: #164E63">Department of Labor, life changes</a>, <a href="https://www.dol.gov/sites/dolgov/files/EBSA/about-ebsa/our-activities/resource-center/fact-sheets/changes-to-hipaa-under-chip.pdf" style="color: #164E63">losing Medicaid or CHIP</a>.</p>
 </main>
 
 <dc-import name="SiteFooter" note="guide" updated="December 2026" hint-size="100%,140px"></dc-import>
@@ -233,7 +233,7 @@ const SITS = {
   open: { label: 'It’s open enrollment', ask: 'What’s the last day to enroll?', note: 'It’s in the email or packet from HR. After it closes, you usually can’t switch until next year unless your life changes.', add: 0, dueLabel: 'Enroll by', items: [
     ['back', 'Look back at this year', 'Think about how much care you used, and anything that cost more than you expected.', P + '#four-numbers', 'Review the four numbers'],
     ['chg', 'See what’s changing', 'Read the notice from your employer. Look for new premiums, deductibles, and plans that were added or dropped.', '', ''], DOCS, MATH, SIGN], doneMsg: 'That’s everything. Your new plan usually starts with the new plan year, so keep using your current card until then.' },
-  life: { label: 'I had a life change', ask: 'What day did it happen?', note: 'You get at least 30 days after a birth, adoption, or marriage, or after losing other coverage. Some employers give you more time.', add: 30, dueLabel: 'Tell HR and enroll by', items: [
+  life: { label: 'I had a life change', ask: 'What day did it happen?', note: 'You get at least 30 days after a birth, adoption, or marriage, or after losing other coverage. If you lost Medicaid or CHIP, you get at least 60. Some employers give you more time.', add: 30, dueLabel: 'Tell HR and enroll by', items: [
     ['count', 'Check that it counts', 'Marriage, divorce, a new baby or adoption, and losing other coverage usually do. Wanting a cheaper plan doesn’t.', P + '#life-change', 'See what counts'],
     ['tell', 'Tell HR right away', 'Don’t wait on the paperwork. Ask when your new coverage will start.', '', ''],
     ['proof', 'Gather proof', 'You’ll need something that shows the change and its date, like a birth certificate, a marriage license, or a letter saying your coverage ended.', '', ''], DOCS, MATH, SIGN], doneMsg: 'That’s everything. Keep copies of what you sent HR until your new card shows up.' },

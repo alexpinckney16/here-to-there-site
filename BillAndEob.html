@@ -111,7 +111,7 @@ body{margin:0}
 <section style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
 <h2 style="margin: 0; font-size: 30px; font-weight: 700">Check your bill in four steps</h2>
 <ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; color: #4F5E69">
-<li><strong style="color: #243746">Wait for the EOB before you pay.</strong> It usually shows up a few weeks after your visit, in the mail or in your insurance company’s app or website.</li>
+<li><strong style="color: #243746">Wait for the EOB before you pay.</strong> It should come before the bill. Look for it in the mail, or in your insurance company’s app or website.</li>
 <li><strong style="color: #243746">Make sure they’re about the same visit.</strong> Look for the same provider, the same date of service, and the same patient.</li>
 <li><strong style="color: #243746">Compare the bottom lines.</strong> The balance on your bill should match “What you owe” on your EOB.</li>
 <li><strong style="color: #243746">If the bill is higher, call before you pay.</strong> Call the billing office number on the bill with both pages in front of you, and ask: “My EOB says I owe $580 for this visit. Can you tell me why my bill is different?”</li>
@@ -274,6 +274,8 @@ body{margin:0}
 </section>
 
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5A6973">The bill and EOB on this page are made-up examples. Names, numbers, and prices are for illustration only.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5A6973; max-width: 820px">Sources: <a href="https://www.cms.gov/medical-bill-rights/help/guides/how-to-read-bill" style="color: #164E63">CMS, how to read your medical bill</a>, <a href="https://www.cms.gov/medical-bill-rights/help/guides/explanation-of-benefits" style="color: #164E63">CMS, how to read an EOB</a>, <a href="https://www.cms.gov/medical-bill-rights/help/guides/bill-errors" style="color: #164E63">CMS, how to check your bill for errors</a>, <a href="https://www.patientadvocate.org/wp-content/uploads/Navigating-the-insurance-appeals-guide-pages-1.pdf" style="color: #164E63">Patient Advocate Foundation</a>.</p>
+
 </article>
 
 <dc-import name="SiteFooter" note="guide" updated="December 2026" hint-size="100%,140px"></dc-import>
@@ -381,7 +383,7 @@ H2T.define("SiteHeader", Component);
 (function () {
 const DOCS = {
   bill: { name: 'medical bill', label: 'The medical bill', note: 'From the provider: Riverside Imaging Center', fields: [
-    { key: 'b_due', kind: 'head', label: 'Pay by', value: 'Dec 10, 2026', title: 'Due date', text: 'When the provider wants to be paid. If the amount doesn’t match your EOB, call before this date and ask them to hold the bill while you sort it out. Most billing offices will if you ask.' },
+    { key: 'b_due', kind: 'head', label: 'Pay by', value: 'Dec 10, 2026', title: 'Due date', text: 'When the provider wants to be paid. If the amount doesn’t match your EOB, call before this date and ask them to hold the bill while you sort it out. They don’t have to say yes, but it’s worth asking.' },
     { key: 'b_service', kind: 'full', label: 'Date of service · Description', value: 'Oct 3, 2026 · MRI, knee, without contrast (73721)', title: 'Date of service and what was done', text: 'When you got care and what you got. The number in parentheses is a billing code. Check that every line is something you actually had. If the bill only shows a total, call and ask for an itemized bill.' },
     { key: 'b_charges', kind: 'money', label: 'Total charges', value: '$2,400.00', title: 'Total charges', match: 'e_billed', text: 'The provider’s full price before insurance. If you have insurance and stay in network, you almost never pay this number. Your plan has a lower agreed price, which you’ll see on the EOB.' },
     { key: 'b_adj', kind: 'money', label: 'Adjustments', value: '−$1,500.00', title: 'Adjustments', match: 'e_discount', text: 'The discount the provider agreed to by being in your plan’s network. They wrote it off, so you don’t owe it. If a bill shows the full charge with no adjustment, the provider may not have billed your insurance yet.' },
