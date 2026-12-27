@@ -85,12 +85,12 @@ body{margin:0}
 </div>
 <div class="mc-panel">
 <div class="mc-f"><label for="mc-sit">Which one are you?</label><select id="mc-sit" value="{{sit}}" onChange="{{setSit}}"><option value="soon">Turning 65, no job coverage</option><option value="job">On a job’s health plan</option><option value="missed">I missed signing up</option><option value="on">Already on Medicare</option></select></div>
-<template data-sc="if" data-value="{{isSoon}}"><div class="mc-f" role="group" aria-labelledby="mc-bl"><span id="mc-bl" class="mc-l">When do you turn 65?</span><div class="mc-two"><select id="mc-m" aria-label="Month you turn 65" value="{{bM}}" onChange="{{setM}}"><template data-sc="for" data-list="{{mOpts}}" data-as="o"><option value="{{o.v}}">{{o.name}}</option></template></select><select id="mc-y" aria-label="Year you turn 65" value="{{bY}}" onChange="{{setY}}"><template data-sc="for" data-list="{{yOpts}}" data-as="o"><option value="{{o.v}}">{{o.name}}</option></template></select></div></div></template>
+<template data-sc="if" data-value="{{isSoon}}"><div class="mc-f" role="group" aria-labelledby="mc-bl"><span id="mc-bl" class="mc-l">When do you turn 65?</span><div class="mc-two"><select id="mc-m" aria-label="Month you turn 65" value="{{bM}}" onChange="{{setM}}"><template data-sc="for" data-list="{{mOpts}}" data-as="o"><option value="{{o.v}}">{{o.name}}</option></template></select><select id="mc-y" aria-label="Year you turn 65" value="{{bY}}" onChange="{{setY}}"><template data-sc="for" data-list="{{yOpts}}" data-as="o"><option value="{{o.v}}">{{o.name}}</option></template></select></div><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; font-size: 16px; font-weight: 500; cursor: pointer"><input type="checkbox" checked="{{first}}" onChange="{{setFirst}}" style="width: 22px; height: 22px; margin: 0; accent-color: #164E63">My birthday is on the 1st</label></div></template>
 <template data-sc="if" data-value="{{isJob}}"><div class="mc-f"><label for="mc-e">When does that job or coverage end?</label><select id="mc-e" value="{{eStr}}" onChange="{{setE}}"><option value="x">I’m not sure yet</option><template data-sc="for" data-list="{{eOpts}}" data-as="o"><option value="{{o.v}}">{{o.name}}</option></template></select></div></template>
 </div>
 <div aria-live="polite" style="display: flex; flex-direction: column; gap: 24px; margin-top: 8px">
 <h2 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700">{{head}}</h2>
-<template data-sc="if" data-value="{{inTime}}"><p style="margin: -12px 0 0; font-size: 16px; line-height: 1.5; color: #4F5E69">Born on the 1st? Everything here happens one month earlier.</p></template>
+<template data-sc="if" data-value="{{showFirst}}"><p style="margin: -12px 0 0; font-size: 16px; line-height: 1.5; color: #4F5E69">Your birthday is on the 1st, so your sign-up window and your start date are one month earlier.</p></template>
 <template data-sc="if" data-value="{{isJob}}"><p style="margin: -12px 0 0; font-size: 16px; line-height: 1.5; color: #4F5E69">This works for your own job or your spouse’s, as long as one of you is still working there.</p></template>
 <ol class="mc-list">
 <template data-sc="for" data-list="{{rows}}" data-as="r">
@@ -102,6 +102,7 @@ body{margin:0}
 </div>
 <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #38424D"><strong>Want to talk it through?</strong> Every state has free Medicare counselors who don’t sell plans. <a href="https://www.shiphelp.org">Find yours at SHIP</a>.</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5A6973">Your answers stay on this page. Nothing is saved or sent anywhere. Confirm your dates at SSA.gov or with a SHIP counselor before you act on them.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5A6973">Sources: <a href="https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start" style="color: #164E63">Medicare.gov, when coverage starts</a>, <a href="https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan" style="color: #164E63">joining a plan</a>, <a href="https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan/special-enrollment-periods" style="color: #164E63">special enrollment periods</a>, <a href="https://www.medicare.gov/basics/get-started-with-medicare/before-65" style="color: #164E63">automatic sign-up</a>, <a href="https://www.medicare.gov/basics/get-started-with-medicare/medicare-basics/working-past-65" style="color: #164E63">working past 65</a>, <a href="https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties" style="color: #164E63">late penalties</a>, <a href="https://www.cms.gov/training-education/find-provider-type/employers-unions/top-five-medicare-enrollment" style="color: #164E63">CMS, 5 things to know about signing up</a>.</p>
 </main>
 
 <dc-import name="SiteFooter" note="guide" updated="December 2026" hint-size="100%,140px"></dc-import>
@@ -224,24 +225,24 @@ const mName = (i) => MN[i % 12] + ' ' + Math.floor(i / 12);
 const lastDay = (i) => MN[i % 12] + ' ' + new Date(Math.floor(i / 12), i % 12 + 1, 0).getDate();
 const GO = '#C2D5CC', KEY = '#164E63', END = '#F6E3DC', CALM = '#E6EBEA';
 class Component extends DCLogic {
-  constructor(props) { super(props); const d = new Date(); this.now = d.getFullYear() * 12 + d.getMonth(); this.day = d.getDate(); this.state = { sit: 'soon', b: this.now + 6, e: 'x' }; }
+  constructor(props) { super(props); const d = new Date(); this.now = d.getFullYear() * 12 + d.getMonth(); this.day = d.getDate(); this.state = { sit: 'soon', b: this.now + 6, e: 'x', first: false }; }
   jump(sec) { try { window.localStorage.setItem('h2t-jump', JSON.stringify({ page: 'V2GuideMedicare', sec: sec, t: Date.now() })); } catch (e) {} }
   renderVals() {
-    const { sit, b, e } = this.state, now = this.now, pos = now + this.day / 100;
+    const { sit, b, e, first } = this.state, w = first ? b - 1 : b, now = this.now, pos = now + this.day / 100;
     const row = (at, big, small, color, title, text, sec, link) => ({ at, isRow: true, here: false, big, small, title, text, link: link || '',
       href: sec ? 'V2GuideMedicare.html#' + sec : '', jump: () => this.jump(sec), tile: 'background: ' + color + '; color: ' + (color === KEY ? '#FFFFFF' : '#243746') });
     const on = (i, day, color, title, text, sec, link) => row(i + day / 100, MN[i % 12].slice(0, 3) + (day > 1 ? ' ' + day : ''), String(Math.floor(i / 12)), color, title, text, sec, link);
     const next = (m, day) => { const y = Math.floor(now / 12) * 12 + m; return y + day / 100 < pos ? y + 12 : y; };
     let rows = [], head = '';
-    const late = sit === 'soon' && b + 3 < now;
+    const late = sit === 'soon' && w + 3 < now;
     if (sit === 'soon' && !late) {
       head = 'Your Medicare dates';
       const fall = Math.floor(b / 12) * 12 + 9 > b ? Math.floor(b / 12) * 12 + 9 : Math.floor(b / 12) * 12 + 21;
       rows = [
-        on(b - 3, 1, GO, 'Your sign-up window opens', 'Sign up for Parts A and B with Social Security. If you already get Social Security checks, you’re signed up automatically, and your card should come in the mail around now.', 'how', 'See how to sign up'),
-        on(b - 1, new Date(Math.floor((b - 1) / 12), (b - 1) % 12 + 1, 0).getDate(), GO, 'Last day to sign up without a gap', 'Sign up by ' + lastDay(b - 1) + ' and Medicare starts ' + MN[b % 12] + ' 1. If you have an HSA, stop putting money in before Medicare starts.', '', ''),
+        on(w - 3, 1, GO, 'Your sign-up window opens', 'Sign up for Parts A and B with Social Security. If your Social Security checks started at least 4 months before you turn 65, you’re signed up automatically, and your card should come in the mail around now.', 'how', 'See how to sign up'),
+        on(w - 1, new Date(Math.floor((w - 1) / 12), (w - 1) % 12 + 1, 0).getDate(), GO, 'Last day to sign up without a gap', 'Sign up by ' + lastDay(w - 1) + ' and Medicare starts ' + MN[w % 12] + ' 1. If you have an HSA, stop putting money in before Medicare starts.', '', ''),
         on(b, 1, KEY, 'You turn 65 this month', 'Decide between Original Medicare and Medicare Advantage. If you want Medigap, you get 6 months to buy it from the month Part B starts.', 'choice', 'Compare your two paths'),
-        on(b + 3, new Date(Math.floor((b + 3) / 12), (b + 3) % 12 + 1, 0).getDate(), END, 'Your window closes', 'If you sign up after this and don’t have coverage from a job, you may pay a penalty for as long as you have Part B.', 'when', 'See how the penalty works'),
+        on(w + 3, new Date(Math.floor((w + 3) / 12), (w + 3) % 12 + 1, 0).getDate(), END, 'Your window closes', 'If you sign up after this and don’t have coverage from a job, you may pay a penalty for as long as you have Part B.', 'when', 'See how the penalty works'),
         on(fall, 15, CALM, 'Your first yearly checkup', 'From October 15 to December 7, check that your doctors and drugs are still covered next year. You can switch plans if they aren’t.', '', '')
       ];
     } else if (sit === 'job') {
@@ -249,17 +250,19 @@ class Component extends DCLogic {
       head = known ? 'Your Medicare dates' : 'What happens, in order';
       rows = [
         row(-1, 'Now', '', GO, 'Ask HR two questions', '“Does this plan stay my main coverage after 65?” and “Is my drug coverage creditable?” If the company has fewer than 20 employees, you may need Medicare as soon as you turn 65.', 'when', 'See who can wait'),
+        row(-0.5, 'Now', '', GO, 'Check whether you have an HSA', 'If you have an HSA, stop putting money in about 6 months before you sign up. Free Part A can reach back up to 6 months, and money you add during that time can mean a tax penalty.', 'how', 'See how to sign up'),
         known ? on(n - 1, 1, GO, 'Sign up a month ahead', 'Ask for Medicare to start right when your job coverage stops, so there’s no gap. Your employer fills out a form that proves you were covered.', 'how', 'See which forms you need')
           : row(1, 'Month', 'before', GO, 'Sign up a month ahead', 'Ask for Medicare to start right when your job coverage stops, so there’s no gap. Your employer fills out a form that proves you were covered.', 'how', 'See which forms you need'),
         known ? on(n, new Date(Math.floor(n / 12), n % 12 + 1, 0).getDate(), KEY, 'Your job or coverage ends', 'Whichever ends first starts an 8-month clock. COBRA doesn’t pause it.', 'choice', 'Compare your two paths')
           : row(2, 'The day', 'it ends', KEY, 'Your 8-month clock starts', 'It starts when the job or the coverage ends, whichever comes first. COBRA doesn’t pause it.', 'choice', 'Compare your two paths'),
-        known ? on(n + 8, new Date(Math.floor((n + 8) / 12), (n + 8) % 12 + 1, 0).getDate(), END, 'Last day to sign up for Part B', 'After this, you may pay a penalty for as long as you have Part B. Drug coverage has a shorter clock: join a plan within 63 days of losing yours.', 'when', 'See how the penalty works')
-          : row(3, '8 mo.', 'later', END, 'Last chance to sign up for Part B', 'After this, you may pay a penalty for as long as you have Part B. Drug coverage has a shorter clock: join a plan within 63 days of losing yours.', 'when', 'See how the penalty works')
+        known ? on(n + 2, new Date(Math.floor((n + 2) / 12), (n + 2) % 12 + 1, 0).getDate(), END, 'Last day to join a drug plan or Medicare Advantage', 'Joining a Part D or Medicare Advantage plan has a shorter clock: 2 full months after the month your job coverage ends. Going 63 days or more in a row without drug coverage can mean a penalty.', 'choice', 'Compare your two paths')
+          : row(2.5, '2 mo.', 'later', END, 'Last chance to join a drug plan or Medicare Advantage', 'Joining a Part D or Medicare Advantage plan has a shorter clock: 2 full months after the month your job coverage ends. Going 63 days or more in a row without drug coverage can mean a penalty.', 'choice', 'Compare your two paths'),
+        known ? on(n + 8, new Date(Math.floor((n + 8) / 12), (n + 8) % 12 + 1, 0).getDate(), END, 'Last day to sign up for Part B', 'After this, you may pay a penalty for as long as you have Part B.', 'when', 'See how the penalty works')
+          : row(3, '8 mo.', 'later', END, 'Last chance to sign up for Part B', 'After this, you may pay a penalty for as long as you have Part B.', 'when', 'See how the penalty works')
       ];
       if (known && n <= now) {
         const now2 = row(pos + 0.001, 'Now', '', GO, 'Sign up for Part B', 'You don’t need to wait for a yearly window. You’ll need a form from your employer that proves you were covered, so ask for it today.', 'how', 'See which forms you need');
-        rows = [rows[2], now2, rows[3]].sort((p, q) => p.at - q.at);
-        if (n + 8 < now) rows = rows.slice(0, 2);
+        rows = [rows[3], now2, rows[4], rows[5]].sort((p, q) => p.at - q.at);
       }
     } else if (sit === 'missed' || late) {
       head = late ? 'Your first window has closed. Here’s your next chance.' : 'Your next chance to sign up';
@@ -267,7 +270,8 @@ class Component extends DCLogic {
       rows = [
         row(-1, 'Now', '', GO, 'Check for a special window', 'If you’ve had coverage from a current job since you turned 65, you may be able to sign up right away. Ask Social Security at 1-800-772-1213.', 'when', 'Find your situation'),
         on(jan, 1, GO, 'The yearly window opens', 'Anyone who missed signing up can do it now. Coverage starts the month after you sign up.', 'how', 'See how to sign up'),
-        on(jan + 2, 31, END, 'The yearly window closes', 'After this, you’d wait until next January.', '', ''),
+        on(jan + 2, 31, END, 'The yearly window closes', 'After this, you’d wait until next January for Part B. If your Part A is free, you can sign up for it any time.', '', ''),
+        row(jan + 3, '2 mo.', 'to pick', KEY, 'Pick your plan', 'Once your Medicare starts, you get 2 full months to join a drug plan or Medicare Advantage.', 'choice', 'Compare your two paths'),
         row(jan + 4, 'Next', '', CALM, 'Plan for a penalty', 'Part B costs 10% more for each full year you could have had it. If money is tight, ask your state about a Medicare Savings Program.', 'when', 'See how the penalty works')
       ];
     } else {
@@ -287,7 +291,7 @@ class Component extends DCLogic {
     }
     const opts = (from, to) => { const o = []; for (let i = from; i <= to; i++) o.push({ v: String(i), name: mName(i) }); return o; };
     const val = (ev) => ev.target.value;
-    return { sit, isSoon: sit === 'soon', inTime: sit === 'soon' && !late, isJob: sit === 'job', bM: String(b % 12), bY: String(Math.floor(b / 12)), eStr: String(e), head, rows, today: MN[now % 12] + ' ' + this.day,
+    return { sit, isSoon: sit === 'soon', showFirst: sit === 'soon' && !late && first, first, setFirst: (ev) => this.setState({ first: !!ev.target.checked }), isJob: sit === 'job', bM: String(b % 12), bY: String(Math.floor(b / 12)), eStr: String(e), head, rows, today: MN[now % 12] + ' ' + this.day,
       mOpts: MN.map((name, i) => ({ v: String(i), name })), yOpts: [0, 1, 2, 3, 4].map((i) => Math.floor((now - 3) / 12) + i).map((y) => ({ v: String(y), name: String(y) })), eOpts: opts(now - 8, now + 36),
       setSit: (ev) => this.setState({ sit: val(ev) }), setM: (ev) => this.setState({ b: Math.floor(this.state.b / 12) * 12 + Number(val(ev)) }), setY: (ev) => this.setState({ b: Number(val(ev)) * 12 + this.state.b % 12 }), setE: (ev) => this.setState({ e: val(ev) }) };
   }
