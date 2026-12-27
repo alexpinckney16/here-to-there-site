@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Your Plan Says No · Here to There</title>
+<meta name="description" content="If your insurance turned down something your doctor ordered, or won’t pay for care you already got, this guide is for you.">
+<link rel="canonical" href="https://www.heretotherehealthcare.com/DenialGuide.html">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="Here to There">
+<meta property="og:type" content="website">
+<meta property="og:title" content="When Your Plan Says No">
+<meta property="og:description" content="If your insurance turned down something your doctor ordered, or won’t pay for care you already got, this guide is for you.">
+<meta property="og:url" content="https://www.heretotherehealthcare.com/DenialGuide.html">
+<meta property="og:image" content="https://www.heretotherehealthcare.com/share-square.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Here to There logo">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#164E63}a:hover{color:#1C4557}
+.menu{position:relative}
+.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer;user-select:none}
+.menu-btn:hover{background:#EDEDEB}
+.menu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.menu[open] .menu-btn{background:#243746;color:#FFFFFF}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:240px;max-width:calc(100vw - 48px);background:#FFFFFF;border:1px solid #BEC3C5;border-radius:16px;box-shadow:0 14px 34px rgba(42,36,32,0.16);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:30}
+.menu-link{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;color:#243746;text-decoration:none}
+.menu-link:hover{background:#EDEDEB;color:#243746}
+.navpill{transition:filter .15s ease, box-shadow .15s ease}.navpill:hover{filter:brightness(0.95);box-shadow:0 2px 6px rgba(42,36,32,0.12)}.navpill:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+section{scroll-margin-top:24px}
+.guide-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;align-items:start}
+.guide-rail{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px}
+.rail-list{position:relative;display:flex;flex-direction:column;gap:2px}
+.rail-list::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:4px;border-radius:4px;background:#BEC3C5}
+.rail-btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;font-size:15px;padding:10px 8px 10px 4px;border:0;background:transparent;cursor:pointer;border-radius:10px}
+.rail-btn:hover{background:#EDEDEB}
+.rail-dot{flex:0 0 auto;box-sizing:border-box;border-radius:999px}
+.rail-mobile{display:none}
+@media (max-width: 860px){
+.guide-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+.guide-rail{display:none}
+.rail-mobile{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;z-index:5;background:#FAF9F6;padding:10px 0 4px;border-bottom:1px solid #BEC3C5;margin:0 -24px;padding-left:24px;padding-right:24px}
+.rail-mobile-line{position:relative;display:flex;justify-content:space-between}
+.rail-mobile-line::before{content:"";position:absolute;left:22px;right:22px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:#BEC3C5}
+.rail-mobile-btn{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;cursor:pointer}
+}
+.term{position:relative;display:inline;font:inherit;font-weight:700;color:#A8513A;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;background:transparent;border:0;padding:0;cursor:help}
+.tip{display:none;position:absolute;left:0;bottom:calc(100% + 10px);width:280px;background:#243746;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:15px;line-height:1.5;padding:12px 14px;border-radius:10px;z-index:20;text-align:left;box-shadow:0 6px 20px rgba(20,30,60,0.18)}
+.term:hover .tip,.term:focus .tip{display:block}
+@media (max-width: 640px){
+.tbl{min-width:0 !important}
+.tbl-tiers th,.tbl-tiers td{padding:10px 8px !important;font-size:15px !important}
+.tbl-stack th,.tbl-stack td{padding:12px 10px !important;font-size:15px !important;line-height:1.5 !important;overflow-wrap:break-word}
+.tbl-stack th:first-child{width:36% !important}
+.tbl-stack tbody th{font-size:16px !important}
+.tbl-wide1 th:first-child{width:62% !important}
+}
+.stations{position:relative;list-style:none;margin:0;padding:0;display:flex}
+.st-line{position:absolute;top:21px;height:5px;border-radius:3px}
+.station{flex:1 1 0;min-width:0;display:flex}
+.st-btn{font:inherit;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;padding:10px 4px 6px;cursor:pointer;border-radius:8px}
+.st-btn{-webkit-tap-highlight-color:transparent}.st-btn:focus:not(:focus-visible){outline:none}
+.st-dot{width:22px;height:22px;border-radius:50%;box-sizing:border-box;position:relative;z-index:1}
+.st-lab{font-size:14px;line-height:1.25;text-align:center}
+.lab-short{display:none}
+.st-now{display:none}
+@media (max-width: 640px){.st-dot{width:18px;height:18px}.st-line{top:19px;height:4px}.st-btn{padding:10px 2px 4px;gap:4px}.st-lab{display:block;position:relative;width:100%;height:56px;font-size:12px}.lab-full{display:none}.lab-short{display:block;position:absolute;right:50%;top:2px;transform:rotate(-45deg);transform-origin:right top;white-space:nowrap}}
+.step-tabs{position:sticky;top:0;z-index:5;background:#FAF9F6;padding:12px 0;border-bottom:1px solid #BEC3C5}
+.step-tab{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:10px 16px;border-radius:6px;cursor:pointer;white-space:nowrap}
+@media (max-width: 640px){.step-tab{font-size:14px;padding:8px 12px;min-height:40px}}
+.dl-btn{font:inherit;font-size:16px;font-weight:600;color:#164E63;background:#FFFFFF;border:2px solid #164E63;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.dl-btn:hover{background:#EDEDEB}
+.print-only{display:none}
+@media print{
+.print-only{display:block}
+header,.step-tabs,.no-print{display:none !important}
+section{display:flex !important;flex-direction:column;gap:12px;break-inside:auto}
+section h2{break-after:avoid}
+table,tr{break-inside:avoid}
+.tip{display:none !important}
+.term{color:#243746 !important}
+article{padding:0 !important}
+}
+.utillinks a{color:#243746;text-decoration:none;padding:4px 0}.utillinks a:hover{text-decoration:underline}
+.mutil a{color:#164E63}
+.navbtn{font:inherit;font-size:15px;font-weight:600;color:#243746;background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 10px 9px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;white-space:nowrap}
+.navbtn:hover{color:#164E63;background:#F3F5F4}
+.navbtn:focus-visible,.mmenu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.panlink:hover{background:#F3F5F4}.panfeat:hover{filter:brightness(1.08)}
+.mmenu-btn{display:none;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer}
+@media (max-width: 1100px){.navlist,.utilbar,.navpanel{display:none !important}.mmenu-btn{display:inline-flex}}
+@media (min-width: 1101px){.msheet{display:none !important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="h2t-root"></div>
+<template id="h2t-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; background: #FAF9F6; min-height: 100vh">
+
+<dc-import name="SiteHeader" hint-size="100%,110px"></dc-import>
+
+<article style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #5A6973"><a href="index.html" style="color: #5A6973">Home</a> / <a href="UseCoverage.html" style="color: #5A6973">Use Your Coverage</a></p>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; max-width: 900px">When Your Plan Says No</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4F5E69; max-width: 760px">If your insurance turned down something your doctor ordered, or won’t pay for care you already got, this guide is for you.</p>
+</div>
+
+<section id="start" style="display: flex; flex-direction: column; gap: 20px; max-width: 900px">
+<div style="background: #EDEDEB; border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.35">Most people never push back when their insurance says no, even though they have the right to.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">You can ask your plan to look again, and if it still says no, you can usually ask someone outside the company to decide. It takes some paperwork and patience, but you don’t need a lawyer to do it.</p>
+</div>
+</section>
+
+<div class="no-print" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<span style="font-size: 16px; color: #4F5E69">Prefer to read it all at once?</span>
+<button type="button" onClick="{{download}}" class="dl-btn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download the full guide (PDF)</button>
+</div>
+
+<div id="steps" style="scroll-margin-top: 0; display: flex; flex-direction: column; gap: 32px">
+<nav class="step-tabs" aria-label="Sections of this guide">
+<ol class="stations">
+<li aria-hidden="true" class="st-line" style="{{lineBase}}"></li>
+<li aria-hidden="true" class="st-line" style="{{lineFill}}"></li>
+<template data-sc="for" data-list="{{rail}}" data-as="r">
+<li class="station"><button type="button" onClick="{{r.pick}}" aria-current="{{r.current}}" aria-label="{{r.title}}" class="st-btn"><span class="st-dot" style="{{r.dotStyle}}"></span><span class="st-lab" style="{{r.labStyle}}"><span class="lab-full">{{r.title}}</span><span class="lab-short">{{r.short}}</span></span></button></li>
+</template>
+</ol>
+<p class="st-now" aria-hidden="true"><span>{{stepNum}} · </span>{{stepName}}</p>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 40px; min-width: 0; max-width: 820px">
+
+<section id="basics" style="{{sec.basics}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">What a denial means</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">A denial is your plan saying it won’t pay for something. There are two kinds, and it helps to know which one you have:</p>
+<div style="overflow-x: auto; border: 1px solid #BEC3C5; border-radius: 14px">
+<table class="tbl tbl-stack" style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 17px; line-height: 1.55; color: #243746">
+<thead><tr><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB; width: 30%">When it happened</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">What it means</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">What you’re asking for</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Before you got the care</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Your plan turned down your doctor’s request for approval.</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Approval, so you can get the care</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">After you got the care</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Your plan won’t pay the bill, or won’t pay all of it.</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Payment, so you don’t owe the whole thing</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Either way, you can ask the plan to change its mind. That’s called an <button type="button" class="term">appeal<span class="tip" role="tooltip">Asking your insurance company to change its mind after it says no to paying for something.</span></button>, and your plan can’t charge you for it.</p>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">How often appeals work</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">KFF, a health policy research group, looked at large insurers in 2025. When someone appealed a prior authorization denial, Medicare Advantage plans changed their answer 67% of the time. For Medicaid plans it was 47%, and for Marketplace plans* it was 43%.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Bills are harder. When people with Marketplace plans* appealed a denied claim in 2024, they won about a third of the time. Very few people appeal, so these numbers can’t tell you how yours will go.</p>
+<p style="font-size:15px !important;margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">*Only includes states that use HealthCare.gov.</p>
+</section>
+
+<section id="reasons" style="{{sec.reasons}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Start with the reason</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Your denial letter has to say why. If you got a bill you didn’t expect and there’s no letter, look for a note or code on your <button type="button" class="term">EOB<span class="tip" role="tooltip">Explanation of benefits. A summary from your insurance company showing what was billed, what your plan paid, and what you might owe. It isn’t a bill.</span></button>. Some problems can be fixed with a phone call, so try that first.</p>
+<div style="overflow-x: auto; border: 1px solid #BEC3C5; border-radius: 14px">
+<table class="tbl tbl-stack" style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 17px; line-height: 1.55; color: #243746">
+<thead><tr><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB; width: 34%">The reason they gave</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">What to try first</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Missing information, or a wrong code</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Ask your doctor’s office to fix it and send it again. This is often the easiest one to solve.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">No prior authorization</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Ask your doctor’s office if they got approval. If they did, ask them to send the plan the approval number. If they didn’t, ask if they can still request it.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Not medically necessary</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Ask your doctor to request a <button type="button" class="term">peer-to-peer review<span class="tip" role="tooltip">A phone call where your doctor explains to a doctor at the plan why you need the care.</span></button>, or to write a letter explaining why you need this care.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Out of network</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">If it was an emergency, say so, because emergency care usually has to be covered like it’s in network. If no one in your network could treat you, ask the plan to cover it at the in-network price.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Experimental</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Ask your doctor for research or guidelines that show the treatment works for your condition.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Not covered by your plan</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Ask the plan to show you where your plan documents say that. If it really is excluded, an appeal is harder to win. Ask your doctor what else might work.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0"><a href="DenialLetter.html" style="font-size: 17px; font-weight: 600; color: #164E63">See what each part of a denial letter means →</a></p>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">What to say when you call</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69"><strong style="color: #243746">To your doctor’s office:</strong> “My insurance denied this. Can you see if something was missing or coded wrong? If not, will you help me appeal?”</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69"><strong style="color: #243746">To your health plan:</strong> “I’m calling about a denial. What exactly would you need to approve this, and when is my deadline to appeal?”</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69"><strong style="color: #243746">To whoever sent the bill:</strong> “I’m appealing this with my insurance. Can you put my account on hold until I hear back?” They don’t have to say yes, but many will.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #243746; font-weight: 600">Your deadline to appeal keeps running while you make these calls, so don’t wait too long to file.</p>
+</section>
+
+<section id="appeal" style="{{sec.appeal}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">How to file your appeal</h2>
+<ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; color: #4F5E69">
+<li><strong style="color: #243746">Find your deadline and where to send it.</strong> Both are on your denial letter.</li>
+<li><strong style="color: #243746">Ask for your file.</strong> You can get the rules, records, and medical guidelines the plan used, for free. They show you exactly what you need to prove.</li>
+<li><strong style="color: #243746">Get a letter from your doctor.</strong> It should answer the reason the plan gave, and say what you’ve already tried and what could happen without this care.</li>
+<li><strong style="color: #243746">Write your own letter.</strong> It can be short. Say what was denied, why you disagree, and what you want the plan to do. <a href="AppealLetter.html" style="color: #164E63; font-weight: 600">Our letter tool</a> puts it together for you.</li>
+<li><strong style="color: #243746">Send it all together.</strong> Include your letter, your doctor’s letter, your records, and a copy of the denial. Keep a copy of everything.</li>
+<li><strong style="color: #243746">Call a week later.</strong> Make sure they got it, and write down who you talked to.</li>
+</ol>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">If you can’t wait</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">If waiting could seriously hurt your health, ask for an expedited appeal, which is a faster one. You can usually do it over the phone, and your doctor can ask for you. The plan generally has to answer within 72 hours.</p>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">If you want someone to do it for you</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Your doctor, a family member, or a friend can handle the appeal. The plan may ask you to sign a form that says it’s OK. Call the number on your card and ask for the “authorized representative” form.</p>
+</section>
+
+<section id="deadlines" style="{{sec.deadlines}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">How long you have</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Your deadline depends on your coverage. If your letter gives you a different date, go with the letter.</p>
+<div class="no-print" style="display: flex; flex-direction: column; gap: 16px">
+<label for="cov" style="font-size: 18px; font-weight: 600; color: #243746">What kind of coverage do you have?</label>
+<select id="cov" value="{{cov}}" onChange="{{setCov}}" style="font: inherit; font-size: 17px; padding: 12px 14px; border: 2px solid #164E63; border-radius: 6px; background: #FFFFFF; color: #243746; width: 100%; max-width: 400px; min-height: 48px; cursor: pointer"><option value="">Pick your coverage</option><option value="Job">A plan from a job</option><option value="Mkt">A Marketplace plan</option><option value="Ma">Medicare Advantage</option><option value="Rx">A Medicare drug plan</option><option value="Om">Original Medicare</option><option value="Mp">A Medicaid plan</option><option value="Ms">Medicaid straight from the state</option></select>
+<div aria-live="polite">
+<template data-sc="if" data-value="{{isJob}}"><div style="border: 2px solid #164E63; border-radius: 14px; background: #FFFFFF; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px"><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">You have</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 700; color: #243746">180 days</span></div><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">They answer in</span><span style="font-size: 18px; line-height: 1.5; color: #243746">30 days for care you haven’t gotten yet, or 60 days for care you have</span></div></div>
+</div></template>
+<template data-sc="if" data-value="{{isMkt}}"><div style="border: 2px solid #164E63; border-radius: 14px; background: #FFFFFF; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px"><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">You have</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 700; color: #243746">180 days</span></div><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">They answer in</span><span style="font-size: 18px; line-height: 1.5; color: #243746">30 days for care you haven’t gotten yet, or 60 days for care you have</span></div></div>
+</div></template>
+<template data-sc="if" data-value="{{isMa}}"><div style="border: 2px solid #164E63; border-radius: 14px; background: #FFFFFF; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px"><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">You have</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 700; color: #243746">65 days</span></div><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">They answer in</span><span style="font-size: 18px; line-height: 1.5; color: #243746">30 days for care, or 60 days for a payment</span></div></div>
+</div></template>
+<template data-sc="if" data-value="{{isRx}}"><div style="border: 2px solid #164E63; border-radius: 14px; background: #FFFFFF; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px"><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">You have</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 700; color: #243746">65 days</span></div><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">They answer in</span><span style="font-size: 18px; line-height: 1.5; color: #243746">7 days for a drug, or 14 days for a payment</span></div></div>
+</div></template>
+<template data-sc="if" data-value="{{isOm}}"><div style="border: 2px solid #164E63; border-radius: 14px; background: #FFFFFF; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px"><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">You have</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 700; color: #243746">120 days</span></div><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">They answer in</span><span style="font-size: 18px; line-height: 1.5; color: #243746">About 60 days</span></div></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4F5E69">The 120 days start when you get your <button type="button" class="term">Medicare Summary Notice<span class="tip" role="tooltip">A summary of what was billed to Original Medicare, what Medicare paid, and what you may owe. It isn’t a bill.</span></button>, which comes in the mail or online. The last page tells you how to appeal.</p>
+</div></template>
+<template data-sc="if" data-value="{{isMp}}"><div style="border: 2px solid #164E63; border-radius: 14px; background: #FFFFFF; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px"><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">You have</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 700; color: #243746">60 days</span></div><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">They answer in</span><span style="font-size: 18px; line-height: 1.5; color: #243746">30 days</span></div></div>
+</div></template>
+<template data-sc="if" data-value="{{isMs}}"><div style="border: 2px solid #164E63; border-radius: 14px; background: #FFFFFF; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px"><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">You have</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 700; color: #243746">30 to 90 days</span></div><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #5A6973">They answer in</span><span style="font-size: 18px; line-height: 1.5; color: #243746">Usually within 90 days</span></div></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4F5E69">You’d ask the state for a hearing instead of appealing to a plan. How long you have depends on your state, so check your letter for the exact deadline.</p>
+</div></template>
+</div>
+</div>
+<div class="print-only"><div style="overflow-x: auto; border: 1px solid #BEC3C5; border-radius: 14px">
+<table class="tbl tbl-stack" style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 17px; line-height: 1.55; color: #243746">
+<thead><tr><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB; width: 30%">Your coverage</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">You have</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">They answer in</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">A plan from a job</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">180 days</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">30 days for care you haven’t gotten yet, or 60 days for care you have</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">A Marketplace plan</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">180 days</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">30 days for care you haven’t gotten yet, or 60 days for care you have</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Medicare Advantage</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">65 days</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">30 days for care, or 60 days for a payment</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">A Medicare drug plan</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">65 days</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">7 days for a drug, or 14 days for a payment</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Original Medicare</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">120 days</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">About 60 days. The 120 days start when you get your Medicare Summary Notice, which comes in the mail or online. The last page tells you how to appeal.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">A Medicaid plan</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">60 days</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">30 days</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Medicaid straight from the state</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">30 to 90 days</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Usually within 90 days. You’d ask the state for a hearing instead of appealing to a plan. How long you have depends on your state, so check your letter for the exact deadline.</td></tr>
+</tbody>
+</table>
+</div></div>
+<template data-sc="if" data-value="{{isMedicaid}}"><div class="no-print" style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">If Medicaid is cutting care you already get</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Act fast. If you appeal and ask to keep your care within 10 days of the date on the letter, you can often keep getting it until there’s a decision. The trade-off is that if you lose, you might have to pay that care back.</p>
+</div></template>
+<div class="print-only">
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">If Medicaid is cutting care you already get</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Act fast. If you appeal and ask to keep your care within 10 days of the date on the letter, you can often keep getting it until there’s a decision. The trade-off is that if you lose, you might have to pay that care back.</p>
+</div>
+</section>
+
+<section id="next" style="{{sec.next}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">If the plan still says no</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">You’re not out of options. The next step is having someone outside your plan look at it.</p>
+<div style="overflow-x: auto; border: 1px solid #BEC3C5; border-radius: 14px">
+<table class="tbl tbl-stack" style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 17px; line-height: 1.55; color: #243746">
+<thead><tr><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB; width: 34%">Your coverage</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">What happens next</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">A job or Marketplace plan</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">You can ask for an <button type="button" class="term">external review<span class="tip" role="tooltip">A second look at a denial by someone who doesn’t work for your insurance company.</span></button>. Some job plans make you appeal twice before you can.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Medicare Advantage</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Your plan has to send your case to an independent reviewer. You don’t have to do anything.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">A Medicare drug plan</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">You can ask an independent reviewer to look at it. Your letter will say how.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Original Medicare</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">You can ask for a second review by a different company, within 180 days.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">A Medicaid plan</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">You can ask for a <button type="button" class="term">state fair hearing<span class="tip" role="tooltip">A meeting, often by phone, where you explain your side to someone from the state who isn’t part of your Medicaid plan.</span></button>. You’ll have at least 90 days, and no more than 120.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">How an external review works</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">You have 4 months from the plan’s final no to ask for one. An independent reviewer decides within 45 days, or within 72 hours if it’s urgent. If your situation is urgent, you can ask for it at the same time as your appeal. It’s usually free, and it can’t cost more than $25.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">If the reviewer sides with you, your plan has to pay for it. The catch is that not every denial counts. It’s mostly for medical decisions, like whether care is necessary or experimental. If your plan simply doesn’t cover something, an external review probably won’t help.</p>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">Free help</h3>
+<div style="overflow-x: auto; border: 1px solid #BEC3C5; border-radius: 14px">
+<table class="tbl tbl-stack" style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 17px; line-height: 1.55; color: #243746">
+<thead><tr><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB; width: 34%">Who can help</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">Best for</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Your state’s consumer assistance program or insurance department</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Job and Marketplace plans. They can explain your rights, and some will help you file.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">SHIP, a free Medicare counseling program</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Any kind of Medicare. Every state has one.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Your local legal aid office</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Medicaid hearings, and people with low incomes.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Your job’s benefits or HR team</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Job plans. They can sometimes push the insurance company for an answer.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0"><a href="GetHelp.html" style="font-size: 17px; font-weight: 600; color: #164E63">Find help in your state →</a></p>
+</section>
+
+<section id="checklist" style="{{sec.checklist}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Before you send your appeal</h2>
+<ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; color: #4F5E69">
+<li>Your name, member ID, and the reference number from the denial are on every page.</li>
+<li>Your letter answers the exact reason the plan gave.</li>
+<li>Your doctor’s letter is in there.</li>
+<li>You’ve included the records that back you up, and a copy of the denial.</li>
+<li>You’re sending it the way your denial letter says to, before the deadline.</li>
+<li>You have proof you sent it, like a certified mail receipt or a fax confirmation.</li>
+</ol>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Missing something? If your deadline is close, send what you have and say more is coming.</p>
+</section>
+
+<section id="words" style="{{sec.words}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Words from this guide</h2>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #BEC3C5">
+<template data-sc="for" data-list="{{words}}" data-as="w">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #BEC3C5">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">{{w.term}}</span>
+<span style="flex: 1 1 300px; font-size: 16px; line-height: 1.55; color: #4F5E69">{{w.def}}</span>
+</div>
+</template>
+</div>
+</section>
+
+<nav aria-label="Guide steps" class="no-print" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #BEC3C5; padding-top: 24px">
+<template data-sc="if" data-value="{{hasPrev}}"><button type="button" onClick="{{prev}}" style="font: inherit; font-size: 16px; font-weight: 600; color: #164E63; background: transparent; border: 0; padding: 12px 0; cursor: pointer">← {{prevTitle}}</button></template>
+<template data-sc="if" data-value="{{noPrev}}"><span></span></template>
+<template data-sc="if" data-value="{{hasNext}}"><button type="button" onClick="{{next}}" style="font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; background: #164E63; border: 0; border-radius: 999px; padding: 14px 24px; cursor: pointer">Next: {{nextTitle}} →</button></template>
+</nav>
+
+</div>
+</div>
+
+
+</article>
+<dc-import name="SiteFooter" note="guide" updated="December 2026" hint-size="100%,140px"></dc-import>
+</div>
+</template>
+<template id="h2t-tpl-SiteFooter">
+<footer style="font-family: Inter, system-ui, sans-serif; border-top: 1px solid #BEC3C5; background: #FFFFFF; color: #5A6973">
+<template data-sc="if" data-value="{{showGuideNote}}"><div style="background: #EDEDEB; border-bottom: 1px solid #BEC3C5"><p style="max-width: 1120px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 24px); box-sizing: border-box; font-size: 15px; line-height: 1.6; color: #38424D">This guide is general education. It isn’t medical, legal, financial, or insurance advice. Rules and costs vary, so check the details with your plan or the official site before you decide. <a href="Disclaimer.html" style="color: #164E63">Read the full disclaimer</a></p></div></template>
+<div style="max-width: 1120px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 24px) 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: flex-start; font-size: 14px; line-height: 1.6">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 700; color: #243746">Here to There Healthcare</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 18px"><a href="About.html" style="color: #164E63; padding: 4px 0">About</a><a href="Glossary.html" style="color: #164E63; padding: 4px 0">Glossary</a><a href="Tools.html" style="color: #164E63; padding: 4px 0">Tools</a><a href="GetHelp.html" style="color: #164E63; padding: 4px 0">Get Help</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 18px"><a href="Disclaimer.html" style="color: #164E63; padding: 4px 0">Disclaimer</a><a href="Terms.html" style="color: #164E63; padding: 4px 0">Terms of use</a><a href="Privacy.html" style="color: #164E63; padding: 4px 0">Privacy policy</a></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 520px">
+<span>Educational content, not legal, medical, or financial advice.</span>
+<span>© 2026 Alexandria Pinckney, Here to There</span>
+<template data-sc="if" data-value="{{hasUpdated}}"><span style="font-weight: 600; color: #38424D">Last updated {{updated}}</span></template>
+</div>
+</div>
+</footer>
+</template>
+<template id="h2t-tpl-SiteHeader">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; position: relative; z-index: 40">
+<header class="sitehdr" style="position: relative; z-index: 40; background: #FFFFFF; border-bottom: 1px solid #BEC3C5">
+<div class="utilbar" style="background: #EEF1F0; border-bottom: 1px solid #DCE3E1"><div class="utillinks" style="max-width: 1120px; margin: 0 auto; padding: 6px 24px; box-sizing: border-box; display: flex; justify-content: flex-end; gap: 22px; font-size: 13px; font-weight: 600"><a href="Tools.html">Tools</a><a href="GetHelp.html">Get Help</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></div>
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 24px); display: flex; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #164E63">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 64 64"><path d="M32 60 C32 60 12 40 12 25 A20 20 0 0 1 52 25 C52 40 32 60 32 60 Z" fill="#164E63"></path><path d="M32 15 V35 M22 25 H42" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; line-height: 1">Here to There</span><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.32em; color: #5A6973">HEALTHCARE</span></span>
+</a>
+<ul class="navlist" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 2px"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0"><button type="button" class="navbtn" aria-expanded="{{n.open}}" onClick="{{n.toggle}}" style="{{n.style}}">{{n.label}}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{n.chev}}"><path d="M6 9l6 6 6-6"></path></svg></button></li></template></ul>
+<button type="button" class="mmenu-btn" aria-expanded="{{mnav}}" onClick="{{toggleM}}"><template data-sc="if" data-value="{{mnav}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></template><template data-sc="if" data-value="{{mClosed}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></template>{{mLabel}}</button>
+</nav>
+<template data-sc="if" data-value="{{panelOpen}}"><div class="navpanel" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-top: 4px solid {{pn.color}}; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.16)">
+<div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 36px; box-sizing: border-box; display: grid; grid-template-columns: 280px minmax(0, 1fr) 260px; gap: 36px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 16px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul>
+<div><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template></div>
+</div></div></template>
+<template data-sc="if" data-value="{{mnav}}"><div class="msheet" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.18); max-height: calc(100vh - 70px); overflow-y: auto">
+<template data-sc="if" data-value="{{mList}}"><ul style="list-style: none; margin: 0; padding: 8px 0"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0; border-bottom: 1px solid #E4E1DC"><button type="button" onClick="{{n.drill}}" style="font: inherit; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; background: transparent; border: 0; padding: 18px 20px; cursor: pointer; color: #243746"><span aria-hidden="true" style="flex: 0 0 auto; width: 12px; height: 12px; border-radius: 999px; background: {{n.color}}"></span><span style="flex: 1 1 auto; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700">{{n.label}}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></li></template></ul>
+<div class="mutil" style="display: flex; gap: 22px; padding: 14px 20px 20px; font-size: 15px; font-weight: 600"><a href="Tools.html">Tools</a><a href="GetHelp.html">Get Help</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></template>
+<template data-sc="if" data-value="{{mDetail}}"><div style="padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 12px; border-top: 4px solid {{pn.color}}"><button type="button" onClick="{{mBack}}" style="font: inherit; align-self: flex-start; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: #243746; background: transparent; border: 0; padding: 12px 0; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>Back</button><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 15px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><ul style="list-style: none; margin: 0 -14px; padding: 0; display: flex; flex-direction: column"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">Explore all of {{pn.label}} →</a></div></template>
+</div></template>
+</header>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() {
+    const updated = this.props.updated ?? '';
+    return { updated: updated, hasUpdated: !!updated, showGuideNote: this.props.note === 'guide' };
+  }
+}
+H2T.define("SiteFooter", Component);
+})();
+</script>
+<script>
+(function () {
+const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Prior Authorization", "Getting your plan’s approval before you get care.", "PriorAuthorization.html"], ["When Your Plan Says No", "Why it happened, and how to appeal.", "DenialGuide.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "What “Obamacare” actually changed, and why it’s still in the news.", "AffordableCareAct.html"], ["What Is Medicare for All?", "What the bills would do, and why people disagree.", "MedicareForAll.html"]]}];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { nav: '', mnav: false, msec: '' }; }
+  componentDidMount() {
+    this._outside = (e) => {
+      try {
+        const t = e.target;
+        const inside = (e.composedPath ? e.composedPath() : []).some((n) => n && n.classList && n.classList.contains('sitehdr')) || !!(t && t.closest && t.closest('.sitehdr'));
+        if (!inside && (this.state.nav || this.state.mnav)) this.setState({ nav: '', mnav: false, msec: '' });
+      } catch (err) {}
+    };
+    document.addEventListener('click', this._outside);
+  }
+  componentWillUnmount() { try { document.removeEventListener('click', this._outside); } catch (e) {} }
+  renderVals() {
+    const st = this.state;
+    return {
+      navItems: NAV.map((x) => ({
+        label: x.label, color: x.color, open: st.nav === x.key,
+        style: st.nav === x.key ? 'color: ' + x.color + '; border-bottom-color: ' + x.color : '',
+        chev: 'transition: transform .15s ease; transform: rotate(' + (st.nav === x.key ? '180' : '0') + 'deg)',
+        toggle: () => this.setState({ nav: st.nav === x.key ? '' : x.key }),
+        drill: () => this.setState({ msec: x.key })
+      })),
+      panelOpen: !!st.nav, mnav: st.mnav, mList: st.mnav && !st.msec, mDetail: st.mnav && !!st.msec,
+      mLabel: st.mnav ? 'Close' : 'Menu', mClosed: !st.mnav,
+      toggleM: () => this.setState({ mnav: !st.mnav, msec: '' }),
+      mBack: () => this.setState({ msec: '' }),
+      pn: (() => {
+        const x = NAV.find((n) => n.key === (st.nav || st.msec)) || NAV[0];
+        const f = x.feature || [];
+        return { label: x.label, color: x.color, href: x.href, desc: x.desc,
+          links: x.links.map((l) => ({ title: l[0], desc: l[1], href: l[2], live: !!l[2], soon: !l[2], hasDesc: !!l[1] })),
+          hasFeature: !!x.feature, fKicker: f[0], fTitle: f[1], fDesc: f[2], fHref: f[3] };
+      })(),
+    };
+  }
+}
+H2T.define("SiteHeader", Component);
+})();
+</script>
+<script>
+(function () {
+const SECTIONS = [["basics", "The Basics"], ["reasons", "Why Plans Say No"], ["appeal", "How to Appeal"], ["deadlines", "Deadlines"], ["next", "If They Say No Again"], ["checklist", "Appeal Checklist"], ["words", "Glossary of Terms"]];
+const SHORT = {"basics": "Basics", "reasons": "Reasons", "appeal": "Appeal", "deadlines": "Deadlines", "next": "Next step", "checklist": "Checklist", "words": "Glossary"};
+const WORDS = [["Appeal", "Asking your insurance company to change its mind after it says no to paying for something. How long you have depends on your coverage."], ["Authorized representative", "Someone you pick to handle your appeal for you, like your doctor or a family member. You’ll usually need to sign a form."], ["Claim", "The bill your doctor or hospital sends to your insurance. A denied claim means your plan won’t pay it, at least not yet."], ["EOB (explanation of benefits)", "A summary your insurance company sends after you get care, showing what was billed, what your plan paid, and what you might owe. It isn’t a bill."], ["Expedited appeal", "A faster appeal for when waiting could seriously hurt your health. The plan generally has to answer within 72 hours."], ["External review", "A second look at a denial by someone who doesn’t work for your insurance company. You can usually ask for one if your plan turns down your appeal."], ["Medically necessary", "Care your plan agrees you need for your condition. A letter from your doctor is the best way to show it."], ["Medicare Summary Notice", "A summary of what was billed to Original Medicare, what Medicare paid, and what you may owe. It isn’t a bill, and it tells you how to appeal."], ["Prior authorization", "When your plan has to approve a test, drug, or procedure before it’ll pay for it. Not having it is a common reason for a denial."], ["Peer-to-peer review", "A phone call where your doctor explains to a doctor at the plan why you need the care. It can sometimes fix a denial without an appeal."], ["State fair hearing", "A meeting, often by phone, where you explain your side to someone from the state who isn’t part of your Medicaid plan. You can ask for one if your plan turns down your appeal."]];
+const KEYS = {"basics": "basics", "reasons": "reasons", "appeal": "appeal", "deadlines": "deadlines", "next": "next", "checklist": "checklist", "words": "words"};
+try {
+  if (!document.documentElement.hasAttribute('data-h2t-jump')) {
+    document.documentElement.setAttribute('data-h2t-jump', '1');
+    document.addEventListener('click', function (e) {
+      try {
+        const a = e.target && e.target.closest ? e.target.closest('a[href^="index.html#"]') : null;
+        if (a) sessionStorage.setItem('h2t-jump', (a.getAttribute('href') || '').split('#')[1] || '');
+      } catch (err) {}
+    }, true);
+  }
+} catch (err) {}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { active: 0, all: false, cov: '' }; }
+  go(i, jump) {
+    if (i < 0 || i >= SECTIONS.length) return;
+    this.setState({ active: i }, () => {
+      try { const el = document.getElementById('steps'); if (el && (jump || el.getBoundingClientRect().top < 0)) el.scrollIntoView({ behavior: 'auto', block: 'start' }); } catch (e) {}
+    });
+  }
+  componentDidMount() {
+    try {
+      const id = (window.location.hash || '').slice(1);
+      const k = SECTIONS.findIndex(([sid]) => sid === id);
+      if (k > 0) this.setState({ active: k });
+    } catch (e) {}
+  }
+  download() {
+    this.setState({ all: true });
+    setTimeout(() => {
+      try {
+        const done = () => { this.setState({ all: false }); window.removeEventListener('afterprint', done); };
+        window.addEventListener('afterprint', done);
+        window.print();
+      } catch (e) {}
+    }, 150);
+  }
+  renderVals() {
+    const act = this.state.active || 0;
+    const half = 50 / SECTIONS.length;
+    const lineBase = 'left: ' + half + '%; right: ' + half + '%; background: #A4ABB0';
+    const lineFill = 'left: ' + half + '%; width: ' + (act * 100 / SECTIONS.length) + '%; background: #243746; transition: width 0.3s ease';
+    const rail = SECTIONS.map(([sid, title], i) => ({
+      title, current: i === act ? 'step' : 'false', pick: () => this.go(i),
+      dotStyle: i === act ? 'background: #FFFFFF; border: 5px solid #243746' : i < act ? 'background: #243746; border: 0' : 'background: #FFFFFF; border: 3px solid #A4ABB0',
+      labStyle: i === act ? 'color: #243746; font-weight: 700' : 'color: #5A6973; font-weight: 500',
+      short: SHORT[sid] || title
+    }));
+    const words = WORDS.map(([term, def]) => ({ term, def })).sort((a, b) => a.term.localeCompare(b.term));
+    const sec = {};
+    SECTIONS.forEach(([sid], i) => { sec[KEYS[sid]] = (i === act || this.state.all) ? 'display: flex; flex-direction: column; gap: 16px' : 'display: none'; });
+    const n = SECTIONS.length;
+    return { rail, stepNum: (act + 1) + ' of ' + SECTIONS.length, stepName: SECTIONS[act][1], lineBase, lineFill, words, sec, download: () => this.download(),
+      hasPrev: act > 0, noPrev: act === 0, hasNext: act < n - 1,
+      prevTitle: act > 0 ? SECTIONS[act - 1][1] : '', nextTitle: act < n - 1 ? SECTIONS[act + 1][1] : '',
+      prev: () => this.go(act - 1, true), next: () => this.go(act + 1, true),
+      cov: this.state.cov, setCov: (e) => this.setState({ cov: e.target.value }),
+      isJob: this.state.cov === 'Job', isMkt: this.state.cov === 'Mkt', isMa: this.state.cov === 'Ma', isRx: this.state.cov === 'Rx', isOm: this.state.cov === 'Om', isMp: this.state.cov === 'Mp', isMs: this.state.cov === 'Ms',
+      isMedicaid: this.state.cov === 'Mp' || this.state.cov === 'Ms',
+      railNow: (act + 1) + ' of ' + SECTIONS.length + ' \u00b7 ' + SECTIONS[act][1] };
+  }
+}
+H2T.mount(Component);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "53e1a17e095e4910982421da330f50dd"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
