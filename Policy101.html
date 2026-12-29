@@ -54,18 +54,7 @@ a{color:#164E63}a:hover{color:#1C4557}
 @media (max-width:760px){.wrap{padding:0 16px}}
 .mast h1{font-size:clamp(46px,8.2vw,96px);line-height:0.98;letter-spacing:-0.025em;padding:56px 0 22px}
 .deck{font-family:Newsreader,Georgia,serif;font-size:clamp(21px,2.6vw,28px);line-height:1.42;color:#DCE4E8;max-width:760px;padding-bottom:52px}
-.feat{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;padding:56px 0;border-bottom:1px solid #C4CCD0;align-items:center;text-decoration:none;color:#243746}
-.feat h2{font-size:clamp(38px,5vw,60px);line-height:1.03;letter-spacing:-0.02em}
-.feat:hover h2,.idx a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.feat p{font-size:19px;line-height:1.6;color:#4F5E69}
 .lbl{font-size:15px;font-weight:600;color:#1D6A73}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#1C2B37;color:#FFFFFF}
-.pair>span{padding:26px 24px 30px;display:flex;flex-direction:column;gap:10px}
-.pair>span+span{border-left:1px solid rgba(255,255,255,0.3)}
-.pair i{font-family:Newsreader,Georgia,serif;font-style:normal;font-size:22px;line-height:1.38}
-.pair b{font-size:15px;font-weight:600}
-.pair .q{grid-column:1/-1;border-bottom:1px solid rgba(255,255,255,0.3);border-left:0;padding:20px 24px;font-size:15px;color:#DCE4E8}
-.pair .q+span{border-left:0}
 .idx{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px 56px;padding:52px 0;border-bottom:1px solid #C4CCD0}
 .idx h2{font-size:30px;line-height:1.12}
 .idx .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;padding:20px 0;border-top:1px solid #C4CCD0;text-decoration:none;color:#243746;align-items:baseline}
@@ -75,22 +64,45 @@ a{color:#164E63}a:hover{color:#1C4557}
 .idx .soon h3{color:#55646F}.idx .soon span{color:#55646F;font-weight:500}
 @media (max-width:900px){.feat,.idx{grid-template-columns:minmax(0,1fr);padding:40px 0;gap:28px}.idx{gap:14px}}
 @media (max-width:640px){.mast h1{padding:36px 0 16px}.deck{padding-bottom:36px}.pair i{font-size:18px}.pair>span{padding:18px 14px 22px}.pair .q{padding:14px}.idx .it h3{font-size:23px}}
-.dh{display:flex;flex-direction:column;gap:10px}
-.idx .dh p{font-size:16px;line-height:1.5;color:#55646F;max-width:240px}
-.pol .deb{background:#1C2B37;color:#fff;padding:52px 0 60px}
-.pol .deb h2,.pol .deb h3{color:#fff}
-.deb h2{font-size:32px;line-height:1.1}
-.deb .dh p{font-size:16px;line-height:1.5;color:#C9D3D8}
-.dg2{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;border-top:1px solid rgba(255,255,255,.3)}
-.dg2 a{display:flex;flex-direction:column;gap:10px;padding:28px 40px 6px 0;color:#fff;text-decoration:none}
-.dg2 a+a{padding:28px 0 6px 40px;border-left:1px solid rgba(255,255,255,.3)}
-.dg2 h3{font-size:27px;line-height:1.18}
-.dg2 p{font-size:17px;line-height:1.55;color:#C9D3D8}
-.dg2 span{margin-top:auto;padding-top:8px;font-size:15px;font-weight:600;color:#9FD3D8}
-.dg2 a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.dg2 a:focus-visible{outline:3px solid #9FD3D8;outline-offset:4px}
-@media (max-width:900px){.idx .dh p{max-width:none}}
-@media (max-width:640px){.pol .deb{padding:40px 0 34px}.dg2{grid-template-columns:minmax(0,1fr);margin-top:24px}.dg2 a{padding:24px 0}.dg2 a+a{padding:24px 0;border-left:0;border-top:1px solid rgba(255,255,255,.3)}.dg2 h3{font-size:23px}}
+.paper{--ink:#1B2730;--hair:#A9B2B7;--rust:#A3402A;color:var(--ink);padding-bottom:64px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.strip{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;padding:16px 0 12px;font-size:14px;color:#45545F}
+.strip a{color:var(--ink)}
+.plate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 48px;align-items:end;border-top:1px solid var(--ink);padding:24px 0 22px}
+.plate h1{font-size:clamp(38px,6.4vw,78px);font-weight:600;line-height:.95;letter-spacing:-.03em;white-space:nowrap}
+.pol .line{font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.4}
+.deb{--sec:var(--rust)}.how{--sec:#1D6A73}
+.deb,.how{border-top:4px solid var(--sec)}
+.deb h2,.how h2{font-size:22px;font-weight:600;line-height:1.2;padding:12px 0 0;color:var(--sec)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 20px}
+.sh a{font-size:15px;color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+.sh a:focus-visible{outline:3px solid #1D6A73;outline-offset:4px}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pr{padding:20px 0 48px}
+.st{padding-right:36px;display:flex;flex-direction:column}
+.st+.st{padding:0 0 0 36px;border-left:1px solid var(--hair)}
+.st a{color:var(--ink);text-decoration:none}
+.st h3{font-size:36px;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.st a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.st>p{font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.45;padding-top:12px;text-wrap:wrap}
+.pol .st .go{margin-top:auto;padding-top:18px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;align-self:flex-start}
+.st a:focus-visible{outline:3px solid #1D6A73;outline-offset:4px}
+.ch{margin-top:24px}
+.ch h4{font-size:16px;font-weight:700;margin:0 0 4px;line-height:1.35}
+.b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 16px;align-items:end;padding:9px 0 4px;font-size:15px;line-height:1.35}
+.b b{color:var(--ink);font-family:Newsreader,Georgia,serif;font-weight:600;font-size:26px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.b i{grid-column:1/-1;display:block;height:12px;background:#E3E7E8}
+.b u{display:block;height:12px;background:var(--rust)}
+.b.q u{background:#6D7A83}
+.tm{display:grid;grid-template-columns:2796fr 2402fr 2198fr;gap:3px;height:158px;margin-top:8px}@media (max-width:980px){.tm{height:200px}}
+.tm>div{display:grid;gap:3px;min-height:0}
+.k{background:#E3E7E8;padding:7px 9px;display:flex;flex-direction:column;gap:2px;min-height:0;overflow:hidden;font-size:14px;line-height:1.2}
+.k b{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:22px;line-height:1;font-variant-numeric:lining-nums}
+.k.sm{flex-direction:row;align-items:center;gap:6px;padding:0 9px}.k.sm b{font-size:18px}
+.k.me{background:var(--rust);color:#fff}
+.ch small{display:block;font-size:14px;color:#55646F;padding-top:8px}
+@media (max-width:980px){.plate{grid-template-columns:minmax(0,1fr)}.pol .line{}.st h3{font-size:30px}}
+@media (max-width:640px){.plate{padding:18px 0;gap:10px}.plate h1{font-size:clamp(34px,11.4vw,60px)}.pr{grid-template-columns:minmax(0,1fr)}.st{padding:0 0 26px}.st+.st{padding:22px 0 0;border-left:0;border-top:1px solid var(--hair)}.st h3{font-size:28px}.st>p{font-size:18px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -107,24 +119,18 @@ body{margin:0}
 <div class="pol">
 <dc-import name="SiteHeader" hint-size="100%,110px"></dc-import>
 <main style="flex: 1 0 auto">
-<div class="mast"><div class="wrap">
-<div class="kick"><span><a href="index.html">Home</a> / Health Policy 101</span></div>
-<h1>Health Policy 101</h1>
-<p class="deck">The programs, laws, and arguments behind the headlines. Read these when you want to understand how the system works, or why everyone’s fighting about it.</p>
-</div></div>
-<div class="wrap">
-<section class="idx" style="border-bottom: 0"><div class="dh"><h2>How it works</h2><p>What a program or law does, in plain English.</p></div><div>
-<a class="it" href="MedicareVsMedicaid.html"><h3 class="serif">Medicare vs. Medicaid</h3><span>Read</span><p>Two government programs, almost the same name, very different jobs.</p></a>
-<a class="it" href="AffordableCareAct.html"><h3 class="serif">The Affordable Care Act 101</h3><span>Read</span><p>What “Obamacare” actually changed, and why it’s still in the news.</p></a>
+<div class="wrap paper">
+<div class="strip"><span><a href="index.html">Home</a> / Health Policy 101</span><span>Updated December 2026</span></div>
+<header class="plate"><h1>Health Policy 101</h1>
+<p class="line">The programs, laws, and arguments behind the headlines. Read these when you want to understand how the system works, or why everyone’s fighting about it. You’ll see both sides, and every page lists its sources.</p></header>
+<section class="deb"><div class="sh"><h2>The debates</h2></div><div class="pr">
+<article class="st"><a href="MedicaidWorkRequirements.html"><h3>Medicaid Work Requirements</h3></a><p>Should you have to work to get Medicaid? Republicans and Democrats have been arguing about that for years, and it comes down to two things: what they think Medicaid is for, and how much the government should spend on it.</p><div class="ch"><h4>Medicaid’s share of federal spending</h4><div class="tm" role="img" aria-label="Federal spending in 2026: Social Security 22%, interest on the debt 15%, Medicare 14%, defense 12%, veterans 6%, everything else 20%, Medicaid 10%"><div style="grid-template-rows:1654fr 1142fr"><div class="k"></div><div class="k"></div></div><div style="grid-template-rows:1069fr 917fr 416fr"><div class="k"></div><div class="k"></div><div class="k"></div></div><div style="grid-template-rows:1475fr 723fr"><div class="k"></div><div class="k me"><b>10%</b><span>Medicaid</span></div></div></div><small>Congressional Budget Office, 2026</small></div><a class="go" href="MedicaidWorkRequirements.html">Continue reading<span class="vh"> Medicaid Work Requirements</span></a></article>
+<article class="st"><a href="MedicareForAll.html"><h3>What Is Medicare for All?</h3></a><p>Medicare for All has been debated on and off for the last decade, and it doesn’t always mean the same thing. Here’s what the current bills would do, what they’d change for you, and why people disagree.</p><div class="ch"><h4>Adults who favor Medicare for All</h4><div class="b q"><span>When first asked</span><b>66%</b><i><u style="width:66%"></u></i></div><div class="b "><span>If people hear it would make health insurance a right</span><b>76%</b><i><u style="width:76%"></u></i></div><div class="b "><span>If people hear it could delay tests and treatment</span><b>24%</b><i><u style="width:24%"></u></i></div><small>KFF poll, September 2026</small></div><a class="go" href="MedicareForAll.html">Continue reading<span class="vh"> What Is Medicare for All?</span></a></article>
 </div></section>
-</div>
-<section class="deb"><div class="wrap"><div class="dh"><h2>The debates</h2><p>Ideas people disagree on, with the case each side makes.</p></div>
-<div class="dg2">
-<a href="MedicaidWorkRequirements.html"><h3 class="serif">Medicaid Work Requirements</h3><p>Why Washington keeps debating them, and what the new rules ask people to do.</p><span>Read both sides</span></a>
-<a href="MedicareForAll.html"><h3 class="serif">What Is Medicare for All?</h3><p>What the bills would do, what they’d change for you, and why people disagree.</p><span>Read both sides</span></a>
-</div></div></section>
-<div class="wrap">
-<section class="idx" style="border-bottom: 0"><h2>How these are written</h2><div style="display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.65; color: #33434F; max-width: 680px"><p>When people disagree, you’ll see both sides in words their own supporters would recognize, along with what the research can and can’t tell us. Every page lists its sources, so you can check them yourself.</p></div></section>
+<section class="how"><div class="sh"><h2>How it works</h2></div><div class="pr">
+<article class="st"><a href="MedicareVsMedicaid.html"><h3>Medicare vs. Medicaid</h3></a><p>Medicare and Medicaid sound almost the same, and folks mix them up all the time. They’re both government programs, but they’re for different people and work in different ways.</p><a class="go" href="MedicareVsMedicaid.html">Continue reading<span class="vh"> Medicare vs. Medicaid</span></a></article>
+<article class="st"><a href="AffordableCareAct.html"><h3>The Affordable Care Act 101</h3></a><p>What “Obamacare” actually changed, and why it’s still in the news.</p><a class="go" href="AffordableCareAct.html">Continue reading<span class="vh"> The Affordable Care Act 101</span></a></article>
+</div></section>
 </div>
 </main>
 <dc-import name="SiteFooter" updated="December 2026" hint-size="100%,170px"></dc-import>
