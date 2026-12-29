@@ -54,7 +54,7 @@ a{color:#164E63}a:hover{color:#1C4557}
 @media (max-width:760px){.wrap{padding:0 16px}}
 .mast h1{font-size:clamp(46px,8.2vw,96px);line-height:0.98;letter-spacing:-0.025em;padding:56px 0 22px}
 .deck{font-family:Newsreader,Georgia,serif;font-size:clamp(21px,2.6vw,28px);line-height:1.42;color:#DCE4E8;max-width:760px;padding-bottom:52px}
-.feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;padding:56px 0;border-bottom:1px solid #C4CCD0;align-items:center;text-decoration:none;color:#243746}
+.feat{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;padding:56px 0;border-bottom:1px solid #C4CCD0;align-items:center;text-decoration:none;color:#243746}
 .feat h2{font-size:clamp(38px,5vw,60px);line-height:1.03;letter-spacing:-0.02em}
 .feat:hover h2,.idx a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .feat p{font-size:19px;line-height:1.6;color:#4F5E69}
@@ -75,6 +75,22 @@ a{color:#164E63}a:hover{color:#1C4557}
 .idx .soon h3{color:#55646F}.idx .soon span{color:#55646F;font-weight:500}
 @media (max-width:900px){.feat,.idx{grid-template-columns:minmax(0,1fr);padding:40px 0;gap:28px}.idx{gap:14px}}
 @media (max-width:640px){.mast h1{padding:36px 0 16px}.deck{padding-bottom:36px}.pair i{font-size:18px}.pair>span{padding:18px 14px 22px}.pair .q{padding:14px}.idx .it h3{font-size:23px}}
+.dh{display:flex;flex-direction:column;gap:10px}
+.idx .dh p{font-size:16px;line-height:1.5;color:#55646F;max-width:240px}
+.pol .deb{background:#1C2B37;color:#fff;padding:52px 0 60px}
+.pol .deb h2,.pol .deb h3{color:#fff}
+.deb h2{font-size:32px;line-height:1.1}
+.deb .dh p{font-size:16px;line-height:1.5;color:#C9D3D8}
+.dg2{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;border-top:1px solid rgba(255,255,255,.3)}
+.dg2 a{display:flex;flex-direction:column;gap:10px;padding:28px 40px 6px 0;color:#fff;text-decoration:none}
+.dg2 a+a{padding:28px 0 6px 40px;border-left:1px solid rgba(255,255,255,.3)}
+.dg2 h3{font-size:27px;line-height:1.18}
+.dg2 p{font-size:17px;line-height:1.55;color:#C9D3D8}
+.dg2 span{margin-top:auto;padding-top:8px;font-size:15px;font-weight:600;color:#9FD3D8}
+.dg2 a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.dg2 a:focus-visible{outline:3px solid #9FD3D8;outline-offset:4px}
+@media (max-width:900px){.idx .dh p{max-width:none}}
+@media (max-width:640px){.pol .deb{padding:40px 0 34px}.dg2{grid-template-columns:minmax(0,1fr);margin-top:24px}.dg2 a{padding:24px 0}.dg2 a+a{padding:24px 0;border-left:0;border-top:1px solid rgba(255,255,255,.3)}.dg2 h3{font-size:23px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -97,15 +113,18 @@ body{margin:0}
 <p class="deck">The programs, laws, and arguments behind the headlines. Read these when you want to understand how the system works, or why everyone’s fighting about it.</p>
 </div></div>
 <div class="wrap">
-<a class="feat" href="MedicareForAll.html">
-<div style="display: flex; flex-direction: column; gap: 16px"><span class="lbl">The debates</span><h2>What Is Medicare for All?</h2><p>What the bills would do, what they’d change for you, and why people disagree.</p><span style="font-size: 16px; font-weight: 600; color: #1D6A73; text-decoration: underline; text-underline-offset: 4px">Read the explainer</span></div>
-<div class="pair" aria-hidden="true"><span class="q">Would families pay less?</span><span><b style="color: #9FD3D8">Supporters say</b><i>You’d stop paying premiums, deductibles, and copays.</i></span><span style="border-left: 1px solid rgba(255,255,255,0.3)"><b style="color: #F2A28C">Critics say</b><i>Those costs don’t disappear, they move to your taxes.</i></span></div>
-</a>
-<section class="idx"><h2>How it works</h2><div>
+<section class="idx" style="border-bottom: 0"><div class="dh"><h2>How it works</h2><p>What a program or law does, in plain English.</p></div><div>
 <a class="it" href="MedicareVsMedicaid.html"><h3 class="serif">Medicare vs. Medicaid</h3><span>Read</span><p>Two government programs, almost the same name, very different jobs.</p></a>
 <a class="it" href="AffordableCareAct.html"><h3 class="serif">The Affordable Care Act 101</h3><span>Read</span><p>What “Obamacare” actually changed, and why it’s still in the news.</p></a>
 </div></section>
-<section class="idx" style="border-bottom: 0"><h2>How these are written</h2><div style="display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.65; color: #33434F; max-width: 680px"><p>When people disagree, you’ll see both sides in words their own supporters would recognize, along with what the research can and can’t tell us. Every page lists its sources, so you can check them yourself.</p><p>Need to pick a plan or read a bill? <a href="GetCovered.html">Get Covered</a> and <a href="DecodeDocuments.html">Decode Your Documents</a> are the places for that.</p></div></section>
+</div>
+<section class="deb"><div class="wrap"><div class="dh"><h2>The debates</h2><p>Ideas people disagree on, with the case each side makes.</p></div>
+<div class="dg2">
+<a href="MedicaidWorkRequirements.html"><h3 class="serif">Medicaid Work Requirements</h3><p>Why Washington keeps debating them, and what the new rules ask people to do.</p><span>Read both sides</span></a>
+<a href="MedicareForAll.html"><h3 class="serif">What Is Medicare for All?</h3><p>What the bills would do, what they’d change for you, and why people disagree.</p><span>Read both sides</span></a>
+</div></div></section>
+<div class="wrap">
+<section class="idx" style="border-bottom: 0"><h2>How these are written</h2><div style="display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.65; color: #33434F; max-width: 680px"><p>When people disagree, you’ll see both sides in words their own supporters would recognize, along with what the research can and can’t tell us. Every page lists its sources, so you can check them yourself.</p></div></section>
 </div>
 </main>
 <dc-import name="SiteFooter" updated="December 2026" hint-size="100%,170px"></dc-import>
@@ -168,7 +187,7 @@ H2T.define("SiteFooter", Component);
 </script>
 <script>
 (function () {
-const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Prior Authorization", "Getting your plan’s approval before you get care.", "PriorAuthorization.html"], ["When Your Plan Says No", "Why it happened, and how to appeal.", "DenialGuide.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "What “Obamacare” actually changed, and why it’s still in the news.", "AffordableCareAct.html"], ["What Is Medicare for All?", "What the bills would do, and why people disagree.", "MedicareForAll.html"]]}];
+const NAV = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Prior Authorization", "Getting your plan’s approval before you get care.", "PriorAuthorization.html"], ["When Your Plan Says No", "Why it happened, and how to appeal.", "DenialGuide.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "How the system works: the programs, laws and debates behind the headlines.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "What “Obamacare” actually changed, and why it’s still in the news.", "AffordableCareAct.html"], ["Medicaid Work Requirements", "Why Washington keeps debating them, and what the new rules ask.", "MedicaidWorkRequirements.html"], ["What Is Medicare for All?", "What the bills would do, and why people disagree.", "MedicareForAll.html"]]}];
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { nav: '', mnav: false, msec: '' }; }
   componentDidMount() {
