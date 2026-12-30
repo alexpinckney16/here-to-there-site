@@ -69,7 +69,7 @@ def seo_head(stem, p):
     if stem != 'Main' and SITE_NAME not in title:
         title = title + ' \u00b7 ' + SITE_NAME
     if stem == 'Main':
-        title = 'Here to There: ' + p['h1']
+        title = 'Here to There: Plain-English Guides to Healthcare'
     desc = describe(p['lead'])
     url = SITE + ('' if stem == 'Main' else out_name(stem))
     share_title = p['h1'] or p['title']
