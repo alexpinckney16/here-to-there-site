@@ -71,6 +71,8 @@ def seo_head(stem, p):
     if stem == 'Main':
         title = 'Here to There: Plain-English Guides to Healthcare'
     desc = describe(p['lead'])
+    if stem == 'Main':
+        desc = 'Get help choosing a health insurance plan, reading a medical bill, appealing a denial, and making sense of Medicare, Medicaid, and health policy.'
     url = SITE + ('' if stem == 'Main' else out_name(stem))
     share_title = p['h1'] or p['title']
     e = lambda v: html.escape(v, quote=True)
