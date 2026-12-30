@@ -257,7 +257,7 @@ body{margin:0}
 <div id="life-counts" style="display: flex; flex-direction: column; gap: 10px; background: #EDEDEB; border-radius: 14px; padding: 24px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #A8513A">STEP 1</span>
 <h3 style="margin: 0; font-size: 20px; font-weight: 700">Check that it counts</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F5E69">Sometimes you have big life changes that qualify you to enroll in a new plan outside of open enrollment, like having a baby, getting married, or losing coverage through a spouse. These are called qualifying life events. You usually get at least 30 days after one happens to apply for coverage and make the change.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F5E69">Sometimes you have big life changes that qualify you to enroll in a new plan outside of open enrollment, like having a baby, getting married, or losing other coverage. These are called qualifying life events. You usually get at least 30 days after one happens to apply for coverage and make the change.</p>
 </div>
 <div id="life-proof" style="display: flex; flex-direction: column; gap: 10px; background: #EDEDEB; border-radius: 14px; padding: 24px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #A8513A">STEP 2</span>
@@ -539,7 +539,7 @@ class Component extends DCLogic {
         { word: 'In-network', def: 'A doctor, hospital, lab, or pharmacy that has a contract with your health insurance plan to provide care at pre-negotiated, discounted rates. Insurance companies want you to stay in network to keep costs low.' },
         { word: 'HSA', def: 'A savings account used to pay for medical expenses when you are enrolled in an HSA-eligible high-deductible health plan (HDHP). You can spend it on copays and qualified items at the pharmacy (look for the label).' },
         { word: 'Open enrollment', def: 'The period of time when you can decide which health plan you’d like to enroll in. For job-based plans, it’s usually a few weeks in the fall (your employer sets the dates). The decision you make stays in place until the next open enrollment.' },
-        { word: 'Qualifying life event', def: 'A big life change that qualifies you to enroll in a new plan outside of open enrollment, like having a baby, getting married, or losing coverage through a spouse.' }
+        { word: 'Qualifying life event', def: 'A big life change that qualifies you to enroll in a new plan outside of open enrollment, like having a baby, getting married, or losing other coverage.' }
       ].sort((a, b) => a.word.localeCompare(b.word))
     };
   }
