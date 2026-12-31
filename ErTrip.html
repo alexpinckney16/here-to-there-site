@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Trip to the ER · Here to There</title>
+<meta name="description" content="If you think your or someone else’s life or health is in danger, call 911 or go to the nearest ER now.">
+<link rel="canonical" href="https://www.heretotherehealthcare.com/ErTrip.html">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="Here to There">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Trip to the ER">
+<meta property="og:description" content="If you think your or someone else’s life or health is in danger, call 911 or go to the nearest ER now.">
+<meta property="og:url" content="https://www.heretotherehealthcare.com/ErTrip.html">
+<meta property="og:image" content="https://www.heretotherehealthcare.com/share-square.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Here to There logo">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#164E63}a:hover{color:#1C4557}
+.menu{position:relative}
+.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer;user-select:none}
+.menu-btn:hover{background:#EDEDEB}
+.menu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.menu[open] .menu-btn{background:#243746;color:#FFFFFF}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:240px;max-width:calc(100vw - 48px);background:#FFFFFF;border:1px solid #BEC3C5;border-radius:16px;box-shadow:0 14px 34px rgba(42,36,32,0.16);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:30}
+.menu-link{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;color:#243746;text-decoration:none}
+.menu-link:hover{background:#EDEDEB;color:#243746}
+.navpill{transition:filter .15s ease, box-shadow .15s ease}.navpill:hover{filter:brightness(0.95);box-shadow:0 2px 6px rgba(42,36,32,0.12)}.navpill:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+section{scroll-margin-top:24px}
+.guide-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;align-items:start}
+.guide-rail{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px}
+.rail-list{position:relative;display:flex;flex-direction:column;gap:2px}
+.rail-list::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:4px;border-radius:4px;background:#BEC3C5}
+.rail-btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;font-size:15px;padding:10px 8px 10px 4px;border:0;background:transparent;cursor:pointer;border-radius:10px}
+.rail-btn:hover{background:#EDEDEB}
+.rail-dot{flex:0 0 auto;box-sizing:border-box;border-radius:999px}
+.rail-mobile{display:none}
+@media (max-width: 860px){
+.guide-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+.guide-rail{display:none}
+.rail-mobile{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;z-index:5;background:#FAF9F6;padding:10px 0 4px;border-bottom:1px solid #BEC3C5;margin:0 -24px;padding-left:24px;padding-right:24px}
+.rail-mobile-line{position:relative;display:flex;justify-content:space-between}
+.rail-mobile-line::before{content:"";position:absolute;left:22px;right:22px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:#BEC3C5}
+.rail-mobile-btn{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;cursor:pointer}
+}
+.term{position:relative;display:inline;font:inherit;font-weight:700;color:#A8513A;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;background:transparent;border:0;padding:0;cursor:help}
+.tip{display:none;position:absolute;left:0;bottom:calc(100% + 10px);width:280px;background:#243746;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:15px;line-height:1.5;padding:12px 14px;border-radius:10px;z-index:20;text-align:left;box-shadow:0 6px 20px rgba(20,30,60,0.18)}
+.term:hover .tip,.term:focus .tip{display:block}
+@media (max-width: 640px){
+.tbl{min-width:0 !important}
+.tbl-tiers th,.tbl-tiers td{padding:10px 8px !important;font-size:15px !important}
+.tbl-stack th,.tbl-stack td{padding:12px 10px !important;font-size:15px !important;line-height:1.5 !important;overflow-wrap:break-word}
+.tbl-stack th:first-child{width:36% !important}
+.tbl-stack tbody th{font-size:16px !important}
+.tbl-wide1 th:first-child{width:62% !important}
+}
+.stations{position:relative;list-style:none;margin:0;padding:0;display:flex}
+.st-line{position:absolute;top:21px;height:5px;border-radius:3px}
+.station{flex:1 1 0;min-width:0;display:flex}
+.st-btn{font:inherit;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;padding:10px 4px 6px;cursor:pointer;border-radius:8px}
+.st-btn{-webkit-tap-highlight-color:transparent}.st-btn:focus:not(:focus-visible){outline:none}
+.st-dot{width:22px;height:22px;border-radius:50%;box-sizing:border-box;position:relative;z-index:1}
+.st-lab{font-size:14px;line-height:1.25;text-align:center}
+.lab-short{display:none}
+.st-now{display:none}
+@media (max-width: 640px){.st-dot{width:18px;height:18px}.st-line{top:19px;height:4px}.st-btn{padding:10px 2px 4px;gap:4px}.st-lab{display:block;position:relative;width:100%;height:56px;font-size:12px}.lab-full{display:none}.lab-short{display:block;position:absolute;right:50%;top:2px;transform:rotate(-45deg);transform-origin:right top;white-space:nowrap}}
+.step-tabs{position:sticky;top:0;z-index:5;background:#FAF9F6;padding:12px 0;border-bottom:1px solid #BEC3C5}
+.step-tab{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:10px 16px;border-radius:6px;cursor:pointer;white-space:nowrap}
+@media (max-width: 640px){.step-tab{font-size:14px;padding:8px 12px;min-height:40px}}
+.er-sel{font:inherit;font-size:18px;font-weight:600;color:#243746;background:#FFFFFF;border:0;border-radius:10px;min-height:52px;padding:0 12px;width:100%;max-width:420px;box-sizing:border-box;cursor:pointer}
+.er-sel:focus-visible{outline:3px solid #9FD3BD;outline-offset:3px}
+.dl-btn{font:inherit;font-size:16px;font-weight:600;color:#164E63;background:#FFFFFF;border:2px solid #164E63;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.dl-btn:hover{background:#EDEDEB}
+@media print{
+header,.step-tabs,.no-print{display:none !important}
+section{display:flex !important;flex-direction:column;gap:12px;break-inside:auto}
+section h2{break-after:avoid}
+table,tr{break-inside:avoid}
+.tip{display:none !important}
+.term{color:#243746 !important}
+article{padding:0 !important}
+}
+.utillinks a{color:#243746;text-decoration:none;padding:4px 0}.utillinks a:hover{text-decoration:underline}
+.mutil a{color:#164E63}
+.navbtn{font:inherit;font-size:15px;font-weight:600;color:#243746;background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 10px 9px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;white-space:nowrap}
+.navbtn:hover{color:#164E63;background:#F3F5F4}
+.navbtn:focus-visible,.mmenu-btn:focus-visible{outline:3px solid #164E63;outline-offset:2px}
+.panlink:hover{background:#F3F5F4}.panfeat:hover{filter:brightness(1.08)}
+.mmenu-btn{display:none;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1.5px solid #243746;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:#243746;background:#FFFFFF;cursor:pointer}
+@media (max-width: 1100px){.navlist,.utilbar,.navpanel{display:none !important}.mmenu-btn{display:inline-flex}}
+@media (min-width: 1101px){.msheet{display:none !important}}
+.story{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.story .step{display:flex;flex-direction:column;gap:14px;min-width:0}
+.story .sc{display:block;width:100%;aspect-ratio:200/180;background:#E6F0EE}
+.story .step:nth-child(3) .sc{background:#F1F6F4}
+.story .step:first-child .sc{border-radius:16px 0 0 16px}.story .step:last-child .sc{border-radius:0 16px 16px 0}
+.story .cap{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding-right:16px}
+.story .cap b{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;line-height:1.25}.story .tx{font-size:16px;line-height:1.5;color:#4F5E69}
+.story .st{display:inline-flex;align-items:center;gap:7px;border-radius:12px;padding:6px 11px 6px 9px;font-size:14px;line-height:1.2;font-weight:700;min-height:34px;box-sizing:border-box}.story .st svg{flex:0 0 auto}
+.story .no{background:#F0B5A3;color:#4A2115}.story .yes{background:#1B5F66;color:#fff}.story .mid{background:#F8DF80;color:#443505}
+.story .drive{animation:er-drive 2.4s cubic-bezier(.2,.7,.3,1) both}
+@keyframes er-drive{from{transform:translateX(-190px)}to{transform:none}}
+.story .blink{animation:er-blink .7s steps(2,jump-none) 5}
+@keyframes er-blink{from{fill:#D9573F}to{fill:#F7C9BD}}
+@media (max-width:700px){.story{grid-template-columns:minmax(0,1fr);gap:0}
+.story .step{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:stretch}
+.story .sc{height:100%;min-height:150px;aspect-ratio:auto}.story .step + .step .sc{border-top:3px solid #FAF9F6}
+.story .step:first-child .sc{border-radius:16px 16px 0 0}.story .step:last-child .sc{border-radius:0 0 16px 16px}.story .cap{padding:14px 0}}
+@media (prefers-reduced-motion: reduce){.story .drive,.story .blink{animation:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sides{background:#EEF1F0;border-bottom:1px solid #DCE3E1}
+.sides .sd-in{max-width:1120px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.sides .sd-tb{display:flex;align-items:center}
+.sides .sd-tb a{font-size:14px;font-weight:500;line-height:1;color:#55646F;text-decoration:none;padding:12px 0}
+.sides .sd-tb a+a{margin-left:16px;padding-left:16px;background:linear-gradient(#A9B4B8,#A9B4B8) left center/1px 14px no-repeat}
+.sides .sd-tb a span{display:inline-block;padding:2px 0 4px;border-bottom:2px solid transparent}
+.sides .sd-tb a:hover span{color:#1B2730;border-bottom-color:#A9B4B8}
+.sides .sd-tb a.sd-on{font-weight:700;color:#1B2730}
+.sides .sd-tb a.sd-on span{border-bottom-color:var(--sc)}
+.sides .sd-tb a:focus-visible{outline:3px solid #164E63;outline-offset:-2px}
+.sides .sd-ut{display:flex;gap:22px;font-size:13px;font-weight:600}
+.sides .sd-ut a{color:#243746;text-decoration:none}.sides .sd-ut a:hover{text-decoration:underline}
+@media (max-width:1100px){.sides .sd-ut{display:none}}
+@media (max-width:760px){.sides .sd-in{padding:0 16px}.sides .sd-tb a{padding-top:13px;padding-bottom:13px}}
+.sitehdr .navbtn{font-size:16.5px !important;padding-left:9px !important;padding-right:9px !important}
+@media (max-width:1210px){.sitehdr .navbtn{font-size:15.5px !important;padding-left:7px !important;padding-right:7px !important}}
+.msides{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 16px 14px;border-bottom:1px solid #E4E1DC}
+.msides a{font-size:16px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;color:#243746;background:#EEF1F0;border:1.5px solid transparent;border-radius:12px;padding:14px 8px}
+.msides a.sd-on{background:#fff;border-color:#243746}
+.sides.sd-two{background:#fff}
+.sides.sd-two .sd-in{display:grid;grid-template-columns:1fr auto 1fr;padding-top:4px;padding-bottom:4px}
+.sides.sd-two .sd-tb{grid-column:2}.sides.sd-two .sd-ut{grid-column:3;justify-self:end}
+.sides.sd-two .sd-tb a{color:#66747D;padding:11px 0}
+.sides.sd-two .sd-tb a+a{margin-left:26px;padding-left:26px;background-size:1px 20px}
+.sides.sd-two .sd-tb a span{border:0;padding:0}
+.sides.sd-two .sd-tb a.sd-h{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.sides.sd-two .sd-tb a.sd-p{font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600;letter-spacing:-.01em}
+.sides.sd-two .sd-tb a.sd-on.sd-h{color:#164E63}.sides.sd-two .sd-tb a.sd-on.sd-p{color:#1B2730}
+@media (max-width:1100px){.sides.sd-two .sd-in{display:flex;justify-content:center}}
+@media (max-width:360px){.sides.sd-two .sd-tb a.sd-h{font-size:16px}.sides.sd-two .sd-tb a.sd-p{font-size:19px}.sides.sd-two .sd-tb a+a{margin-left:16px;padding-left:16px}}
+</style>
+</head>
+<body>
+<div id="h2t-root"></div>
+<template id="h2t-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; background: #FAF9F6; min-height: 100vh">
+
+<dc-import name="SiteHeader" hint-size="100%,110px"></dc-import>
+
+<article style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #5A6973"><a href="index.html" style="color: #5A6973">Home</a> / <a href="UseCoverage.html" style="color: #5A6973">Use Your Coverage</a> / <a href="MomentDoctor.html" style="color: #5A6973">At the Doctor</a></p>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; max-width: 900px">A Trip to the ER</h1>
+</div>
+
+<div role="note" aria-label="Emergency" style="background: #B3261E; color: #FFFFFF; border-radius: 16px; padding: 22px 26px; display: flex; align-items: center; gap: 18px; max-width: 900px; box-sizing: border-box">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M12 3.5 22 20.5H2z"></path><path d="M12 10v4.5"></path><path d="M12 17.5v.01"></path></svg>
+<strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; line-height: 1.4; font-weight: 700">If you think your or someone else’s life or health is in danger, call 911 or go to the nearest ER now.</strong>
+</div>
+
+<section id="start" style="display: flex; flex-direction: column; gap: 24px; max-width: 900px">
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4F5E69; max-width: 760px">Nobody plans a trip to the ER, and you probably won’t be thinking about your deductible on the way there. You shouldn’t have to. You don’t need permission from your plan to go to an emergency department, and the hospital has to check on you regardless of whether or not you can pay. This guide covers how your coverage works, what your rights are, and what to do when the bills start showing up.</p>
+<div style="background: #EDEDEB; border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #38424D"><strong style="color: #243746">The short answer:</strong> <strong style="color: #243746"><em>In an emergency, go to the closest ER.</em></strong> If you have a job or Marketplace plan, you generally can’t be charged extra because the ER is out of network, but you’ll still owe your usual share.</p>
+</div>
+</section>
+
+<div class="no-print" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<span style="font-size: 16px; color: #4F5E69">Prefer to read it all at once?</span>
+<button type="button" onClick="{{download}}" class="dl-btn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download the full guide (PDF)</button>
+</div>
+
+<div id="steps" style="scroll-margin-top: 0; display: flex; flex-direction: column; gap: 32px">
+<nav class="step-tabs" aria-label="Sections of this guide">
+<ol class="stations">
+<li aria-hidden="true" class="st-line" style="{{lineBase}}"></li>
+<li aria-hidden="true" class="st-line" style="{{lineFill}}"></li>
+<template data-sc="for" data-list="{{rail}}" data-as="r">
+<li class="station"><button type="button" onClick="{{r.pick}}" aria-current="{{r.current}}" aria-label="{{r.title}}" class="st-btn"><span class="st-dot" style="{{r.dotStyle}}"></span><span class="st-lab" style="{{r.labStyle}}"><span class="lab-full">{{r.title}}</span><span class="lab-short">{{r.short}}</span></span></button></li>
+</template>
+</ol>
+<p class="st-now" aria-hidden="true"><span>{{stepNum}} · </span>{{stepName}}</p>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 40px; min-width: 0; max-width: 820px">
+
+<section id="urgent" style="{{sec.urgent}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">ER vs. Urgent Care</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">This guide will not tell you which one you need, just how your insurance treats each one, because the rules and the prices are different.</p>
+<div style="overflow-x: auto; border: 1px solid #BEC3C5; border-radius: 14px">
+<table class="tbl tbl-stack" style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 17px; line-height: 1.55; color: #243746">
+<thead><tr><td style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB; width: 34%"></td><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">The ER</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">Urgent care</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Does it need to be in network?</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Not for an emergency, if you have a job or Marketplace plan</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Usually, yes</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Do you need approval first?</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">No</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Usually not, but check your plan</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">What does it cost?</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Usually the most expensive place to get care</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Usually a lot less</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">How many bills?</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Often more than one</td><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Often just one, plus any lab work</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69"><strong style="color: #243746">Want to talk to someone about it?</strong> Call your doctor’s office. Many have someone on call after hours. Your plan may also have a free nurse line, so look on the back of your insurance card. For a mental health crisis, call or text 988 any time.</p>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">Before you pick urgent care</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Urgent care usually costs a lot less than the ER. The trade off is that if they send you to the ER, you could end up paying for both.</p>
+<ul style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; color: #4F5E69">
+<li><strong style="color: #243746">Check that it’s in network.</strong> The protections you get at an ER generally don’t apply at urgent care. Search your plan’s website, or call the number on your card.</li>
+<li><strong style="color: #243746">Check that it’s really urgent care.</strong> Some ERs stand on their own, away from a hospital, and can look a lot like urgent care. Ask at the front desk, “Will this be billed as an ER visit or an urgent care visit?”</li>
+</ul>
+</section>
+
+<section id="rights" style="{{sec.rights}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Your Rights at the ER</h2>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">What the hospital has to do</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Almost every hospital ER in the country has to follow these rules, whether or not you have insurance:</p>
+<ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; color: #4F5E69">
+<li><strong style="color: #243746">Check on you.</strong> You get an exam to find out if you’re having an emergency.</li>
+<li><strong style="color: #243746">Treat you until you’re stable.</strong> That means your condition isn’t likely to get worse if you leave or get moved.</li>
+<li><strong style="color: #243746">Transfer you safely</strong> if you need care that hospital can’t give.</li>
+</ol>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">The front desk can ask about your insurance, but it can’t hold up your exam or treatment to do it. If you don’t have your card with you, that’s OK. You can give them your insurance information later.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Being treated doesn’t mean it’s free, though. You’ll still get a bill.</p>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">Two things that can change your bill</h3>
+<ul style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; color: #4F5E69">
+<li><strong style="color: #243746">Whether you were admitted.</strong> You can spend the night in a hospital bed and still count as an outpatient. That’s called <button type="button" class="term">observation<span class="tip" role="tooltip">When the hospital keeps an eye on you while your doctor decides whether to admit you. You’re still an outpatient, even if you stay overnight.</span></button>, and your plan may charge you differently for it. If you have Medicare, it can also affect whether it covers a nursing facility afterward. The hospital can tell you which one you are.</li>
+<li><strong style="color: #243746">Whether you signed a consent form.</strong> Once you’re stable, an <button type="button" class="term">out-of-network<span class="tip" role="tooltip">A doctor, hospital, lab, or pharmacy that doesn’t have a contract with your plan. In an emergency, go to the closest ER anyway.</span></button> doctor or hospital may ask you to sign a form that gives up your protection from out-of-network bills. Signing is your choice. If you sign, you’ll probably pay more. If you don’t, they may not provide the non-emergency care, and you may have to get it from someone in your network.</li>
+</ul>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">They can only ask you to sign if you’re well enough to understand what you’re agreeing to.</p>
+</section>
+
+<section id="cost" style="{{sec.cost}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">What You’ll Pay</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">It depends on your coverage, and on how much of your <button type="button" class="term">deductible<span class="tip" role="tooltip">The amount you pay for covered care each year before your plan starts picking up its share of the bill.</span></button> you’ve already paid this year.</p>
+<template data-sc="if" data-value="{{notAll}}"><div style="background: #164E63; color: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="er-cov" style="font-size: 16px; font-weight: 600">Your coverage</label><select id="er-cov" class="er-sel" value="{{cov}}" onChange="{{setCov}}"><option value="job">A job or Marketplace plan</option><option value="medicare">Original Medicare</option><option value="advantage">Medicare Advantage</option><option value="medicaid">Medicaid</option><option value="none">No insurance</option></select></div>
+<div aria-live="polite" style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 16px; font-weight: 600; color: #CFE6E3">What you’ll usually owe</span><span style="font-size: 20px; line-height: 1.5">{{owe}}</span></div>
+</div></template>
+<template data-sc="if" data-value="{{showAll}}"><div style="overflow-x: auto; border: 1px solid #BEC3C5; border-radius: 14px">
+<table class="tbl tbl-stack" style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 17px; line-height: 1.55; color: #243746">
+<thead><tr><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB; width: 34%">Your coverage</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">What you’ll usually owe</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">A job or Marketplace plan</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Your ER copay, your deductible, your coinsurance, or a mix. For emergency care, it can’t be more than you’d pay in network.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Original Medicare</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">A copay for the visit and for each hospital service, plus 20% of the doctor’s bill after your Part B deductible. If you’re admitted to the same hospital for a related condition within 3 days, you don’t pay the ER copays.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Medicare Advantage</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Your plan sets the ER copay. Look for “emergency care” in your plan’s Evidence of Coverage.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Medicaid</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Nothing for a real emergency. Some states charge a copay if it turns out you didn’t need emergency care, but the hospital has to examine you first.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">No insurance</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">The full bill, unless you qualify for help. The “If Something Looks Wrong” tab shows how to ask.</td></tr>
+</tbody>
+</table>
+</div></template>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69"><strong style="color: #243746">To find your number,</strong> open your plan’s Summary of Benefits and Coverage and look for the row called “Emergency room care.” You can do this today, before you ever need it. Some, but not all, plans drop the ER <button type="button" class="term">copay<span class="tip" role="tooltip">A fixed dollar amount you pay for a covered service. Your ER copay is usually higher than the one for your regular doctor.</span></button> if you end up being admitted, so check for that, too.</p>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">Will your plan pay if it wasn’t an emergency?</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Sometimes you go to the ER and it turns out to be something minor. Your plan can’t say no just because of what the doctor found. It has to look at the symptoms that brought you in. If a reasonable person would’ve thought it was an emergency, your plan should treat it like one.</p>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">What’s protected from out-of-network bills</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">This is how the federal rules work if you have a job or Marketplace plan.</p>
+<ol class="story" role="list">
+<li class="step"><svg class="sc" aria-hidden="true" viewBox="0 0 200 180" preserveAspectRatio="xMidYMax meet"><rect y="146" width="200" height="34" fill="#4B6070"/><path d="M0 163 H200" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="20 20" stroke-dashoffset="-10"/><path d="M0 146 V112 q40 -22 90 -6 q55 -22 110 2 V146z" fill="#CFE2DC"/><g transform="translate(178 146) scale(0.95)"><rect x="-3" y="-22" width="6" height="22" fill="#8A6A55"/><ellipse cx="0" cy="-38" rx="17" ry="21" fill="#7FA99B"/></g><g transform="translate(22 146) scale(0.7)"><rect x="-3" y="-22" width="6" height="22" fill="#8A6A55"/><ellipse cx="0" cy="-38" rx="17" ry="21" fill="#7FA99B"/></g>
+<g class="drive"><path d="M6 112 h18 M0 124 h22 M8 136 h14" stroke="#8FA3AE" stroke-width="3" stroke-linecap="round"/>
+<rect class="blink" x="72" y="76" width="16" height="9" rx="3" fill="#D9573F"/>
+<path d="M32 92 q0 -7 7 -7 h75 v55 h-82z" fill="#FFFFFF"/><path d="M114 98 h17 q4 0 6 3 l11 16 q2 3 2 6 v17 h-36z" fill="#FFFFFF"/>
+<path d="M120 104 h10 q2 0 3 2 l8 12 h-21z" fill="#9CC4C9"/><rect x="32" y="121" width="118" height="7" fill="#D9573F"/>
+<path d="M68 91 h10 v8 h8 v10 h-8 v8 h-10 v-8 h-8 v-10 h8z" fill="#1B5F66"/>
+<circle cx="56" cy="141" r="11" fill="#243746"/><circle cx="56" cy="141" r="4.5" fill="#C8D3D8"/><circle cx="130" cy="141" r="11" fill="#243746"/><circle cx="130" cy="141" r="4.5" fill="#C8D3D8"/></g></svg><div class="cap"><span class="st no"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>Not protected</span><b>The ambulance ride</b><span class="tx">Federal rules don’t cover ambulances that travel by road. Some states have their own.</span></div></li>
+<li class="step"><svg class="sc" aria-hidden="true" viewBox="0 0 200 180" preserveAspectRatio="xMidYMax meet"><rect y="146" width="200" height="34" fill="#4B6070"/><path d="M0 163 H200" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="20 20" stroke-dashoffset="-10"/><rect x="18" y="62" width="164" height="84" fill="#FFFFFF"/><rect x="18" y="56" width="164" height="9" fill="#1B5F66"/>
+<rect x="64" y="20" width="72" height="38" rx="6" fill="#B3261E"/><text x="100" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">ER</text>
+<g fill="#9CC4C9"><rect x="30" y="78" width="26" height="22" rx="2"/><rect x="144" y="78" width="26" height="22" rx="2"/><rect x="30" y="110" width="26" height="22" rx="2"/><rect x="144" y="110" width="26" height="22" rx="2"/></g>
+<path d="M62 92 h76 l6 10 h-88z" fill="#D9573F"/><rect x="70" y="102" width="60" height="44" fill="#CFE6E3"/><path d="M100 102 V146 M70 102 V146 M130 102 V146" stroke="#1B5F66" stroke-width="3"/></svg><div class="cap"><span class="st yes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Protected</span><b>The ER</b><span class="tx">You pay your in-network share, even if the hospital is out of network.</span></div></li>
+<li class="step"><svg class="sc" aria-hidden="true" viewBox="0 0 200 180" preserveAspectRatio="xMidYMax meet"><rect y="146" width="200" height="34" fill="#B9CCC8"/><rect width="200" height="146" fill="#F1F6F4"/><rect x="118" y="24" width="52" height="34" rx="4" fill="#243746"/><path d="M124 42 h10 l5 -10 l7 18 l5 -8 h13" stroke="#8FD0C0" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="62" y="112" width="86" height="8" rx="3" fill="#8FA3AE"/><path d="M70 120 V146 M140 120 V146" stroke="#8FA3AE" stroke-width="4"/><rect x="60" y="84" width="5" height="40" rx="2" fill="#8FA3AE"/>
+<rect x="66" y="98" width="24" height="13" rx="5" fill="#FFFFFF" stroke="#C8D3D8"/><circle cx="80" cy="94" r="10" fill="#B98263"/><path d="M69 92 q1 -10 11 -10 q8 0 10 7 q-10 -3 -21 3z" fill="#2E2320"/><circle cx="82" cy="94" r="1.2" fill="#243746"/><path d="M80 99 q3 2 5 0" stroke="#243746" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M92 112 v-8 q0 -6 7 -6 h42 q8 0 8 8 v6z" fill="#277E86"/>
+<path d="M21 74 q-3 -21 13 -21 q16 0 13 21 l0 9 h-6 v-9 h-14 v9 h-6z" fill="#6B4430"/><path d="M24 118 h20 l-1 28 h-7 l-2 -18 l-2 18 h-7z" fill="#3E5566"/><path d="M20 100 q0 -11 11 -11 h6 q11 0 11 11 v22 h-28z" fill="#FFFFFF"/><rect x="30" y="84" width="8" height="8" fill="#E3B08F"/><circle cx="34" cy="76" r="10.5" fill="#E3B08F"/><circle cx="30.4" cy="75" r="1.3" fill="#243746"/><circle cx="37.6" cy="75" r="1.3" fill="#243746"/><path d="M30 79.5 q4 3.6 8 0" stroke="#243746" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M28 90 q0 12 6 12 q6 0 6 -12" stroke="#1B5F66" stroke-width="2.2" fill="none"/><circle cx="34" cy="104" r="2.8" fill="#1B5F66"/><path d="M162 118 h20 l-1 28 h-7 l-2 -18 l-2 18 h-7z" fill="#3E5566"/><path d="M158 100 q0 -11 11 -11 h6 q11 0 11 11 v22 h-28z" fill="#FFFFFF"/><rect x="168" y="84" width="8" height="8" fill="#7A5038"/><circle cx="172" cy="76" r="10.5" fill="#7A5038"/><path d="M160 73 q-1 -15 12 -15 q13 0 12 15 q-6 -6 -12 -6 q-6 0 -12 6z" fill="#1F1A18"/><circle cx="168.4" cy="75" r="1.3" fill="#243746"/><circle cx="175.6" cy="75" r="1.3" fill="#243746"/><path d="M168 79.5 q4 3.6 8 0" stroke="#243746" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M166 90 q0 12 6 12 q6 0 6 -12" stroke="#1B5F66" stroke-width="2.2" fill="none"/><circle cx="172" cy="104" r="2.8" fill="#1B5F66"/></svg><div class="cap"><span class="st yes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Protected</span><b>The doctors inside</b><span class="tx">The same rule, even when they bill you separately.</span></div></li>
+<li class="step"><svg class="sc" aria-hidden="true" viewBox="0 0 200 180" preserveAspectRatio="xMidYMax meet"><rect y="146" width="200" height="34" fill="#A9C9BD"/><path d="M0 146 V118 q50 -20 100 -6 q50 -14 100 4 V146z" fill="#CFE2DC"/><circle cx="162" cy="40" r="17" fill="#F0B5A3"/><g stroke="#F0B5A3" stroke-width="4" stroke-linecap="round"><path d="M162 14 v-5 M188 40 h5 M136 40 h-5 M180 22 l4 -4 M144 22 l-4 -4 M180 58 l4 4 M144 58 l-4 4"/></g><g transform="translate(30 146) scale(1.15)"><rect x="-3" y="-22" width="6" height="22" fill="#8A6A55"/><ellipse cx="0" cy="-38" rx="17" ry="21" fill="#7FA99B"/></g>
+<g transform="translate(-20 -36.5) scale(1.25)"><path d="M88 118 h20 l-1 28 h-7 l-2 -18 l-2 18 h-7z" fill="#3E5566"/><path d="M84 100 q0 -11 11 -11 h6 q11 0 11 11 v22 h-28z" fill="#277E86"/><rect x="94" y="84" width="8" height="8" fill="#B98263"/><circle cx="98" cy="76" r="10.5" fill="#B98263"/><path d="M86 73 q-1 -15 12 -15 q13 0 12 15 q-6 -6 -12 -6 q-6 0 -12 6z" fill="#2E2320"/><circle cx="94.4" cy="75" r="1.3" fill="#243746"/><circle cx="101.6" cy="75" r="1.3" fill="#243746"/><path d="M94 79.5 q4 3.6 8 0" stroke="#243746" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M86 104 q-9 5 -7 16" stroke="#277E86" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M110 104 q10 2 13 8" stroke="#277E86" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="79" cy="123" r="3.6" fill="#B98263"/>
+<g transform="rotate(8 131 108)"><rect x="121" y="94" width="22" height="28" rx="2" fill="#FFFFFF" stroke="#243746" stroke-width="1.6"/><path d="M125 101 h14 M125 106 h14 M125 111 h9" stroke="#8FA3AE" stroke-width="1.8"/><path d="M125 117.500 q3 -4 5 0 q3 -3 7 -1" stroke="#D9573F" stroke-width="1.8" fill="none"/></g><circle cx="123" cy="113" r="3.600" fill="#B98263"/></g></svg><div class="cap"><span class="st mid"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"></path></svg>It depends</span><b>Once you’re stable</b><span class="tx">Usually protected, unless you sign a form that gives it up.</span></div></li>
+</ol>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">Watch out for the ambulance</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Many people get a separate bill for the ambulance. If you need one, call one anyway. The <button type="button" onClick="{{goWrong}}" style="font: inherit; font-weight: 600; color: #164E63; text-decoration: underline; background: transparent; border: 0; padding: 0; cursor: pointer">“If Something Looks Wrong”</button> tab covers what to do about the bill.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">These protections also don’t apply to some kinds of coverage, like short-term plans and health care sharing ministries. If that’s what you have, call and ask what it pays for in an emergency.</p>
+</section>
+
+<section id="bills" style="{{sec.bills}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">The Bills That Follow</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">One visit can turn into several bills. That’s confusing, but it’s normal, because the people who took care of you don’t always work for the hospital.</p>
+<div style="overflow-x: auto; border: 1px solid #BEC3C5; border-radius: 14px">
+<table class="tbl tbl-stack" style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 17px; line-height: 1.55; color: #243746">
+<thead><tr><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB; width: 34%">Who might bill you</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">What it’s for</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">The hospital</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Using the ER, plus supplies, medication, and tests. The charge for using the ER is called a <button type="button" class="term">facility fee<span class="tip" role="tooltip">What a hospital charges for using its space, staff, and equipment. It’s separate from the doctor’s bill.</span></button>.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">The ER doctor</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">The person who examined and treated you</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Other doctors</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Someone who read your X-ray or scan, or a specialist who came to see you</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">A lab</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Blood work and other tests</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">The ambulance company</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">The ride, and any care on the way</td></tr>
+</tbody>
+</table>
+</div>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">Before you pay anything</h3>
+<ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; color: #4F5E69">
+<li><strong style="color: #243746">Wait for your </strong><button type="button" class="term">EOB<span class="tip" role="tooltip">A summary your plan sends after you get care, showing what was billed, what it paid, and what you might owe. It isn’t a bill.</span></button><strong style="color: #243746">.</strong> Your plan sends one for each claim. It shows what your plan paid and what you might owe. It isn’t a bill.</li>
+<li><strong style="color: #243746">Match each bill to an EOB.</strong> The amount you owe should be the same on both. If you get a bill and there’s no EOB, call the billing office and ask, “Did you send this to my insurance?”</li>
+<li><strong style="color: #243746">Ask for an itemized bill.</strong> It lists every charge, so you can spot something you didn’t get or got charged for twice.</li>
+<li><strong style="color: #243746">Check that it was processed as an emergency.</strong> If your EOB says “out of network,” look at what it says you owe. It should be the same as in network.</li>
+</ol>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69"><a href="BillAndEob.html" style="font-weight: 600; color: #164E63">Reading a Bill and an EOB</a> walks you through a sample of each.</p>
+</section>
+
+<section id="wrong" style="{{sec.wrong}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">If Something Looks Wrong</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">A bill isn’t always the final answer. Find what happened to you, and start there.</p>
+<div style="overflow-x: auto; border: 1px solid #BEC3C5; border-radius: 14px">
+<table class="tbl tbl-stack" style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 17px; line-height: 1.55; color: #243746">
+<thead><tr><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB; width: 34%">What happened</th><th scope="col" style="text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #5A6973; background: #EDEDEB">What to do</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">You were charged out-of-network prices for emergency care</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Call your plan and say, “This was emergency care. Please process it at my in-network rate.” If that doesn’t fix it, call the federal No Surprises Help Desk at 1-800-985-3059.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">Your plan says it wasn’t an emergency</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69"><button type="button" class="term">Appeal<span class="tip" role="tooltip">Asking your insurance company to change its mind after it says no to paying for something.</span></button> it. Write down the symptoms you had when you decided to go, and ask the hospital for your ER records. Say that your plan has to consider your symptoms, not just your diagnosis. See <a href="DenialGuide.html" style="font-weight: 600; color: #164E63">When Your Plan Says No</a>.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">You got a big ambulance bill</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Ask your plan if it paid all it could, and appeal if it didn’t. Then call your state’s insurance department and ask if your state limits these bills. You can also ask the ambulance company for a lower price or a payment plan.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">You can’t afford the bill</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">Ask the hospital for its financial assistance application. The steps are in “How to ask for help paying.”</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; font-weight: 600">An ER turned you away without an exam</th><td style="vertical-align: top; padding: 14px 16px; border-top: 1px solid #BEC3C5; color: #4F5E69">You can file a complaint with Medicare’s agency, CMS, even if you don’t have Medicare. Search “CMS emergency room rights” to find the form.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 style="margin: 12px 0 0; font-size: 22px; font-weight: 700">How to ask for help paying</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">Nonprofit hospitals have to have a <button type="button" class="term">financial assistance<span class="tip" role="tooltip">A hospital program that lowers or erases your bill based on your income. You usually have to ask for it.</span></button> program, sometimes called charity care. It can lower your bill or wipe it out. Other hospitals may have one, too, so it’s worth asking.</p>
+<ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; color: #4F5E69">
+<li><strong style="color: #243746">Call the billing office</strong> and say, “I’d like to apply for financial assistance. Can you send me the application?” You can apply even if you have insurance.</li>
+<li><strong style="color: #243746">Ask who it covers.</strong> The ER doctor may bill separately, and the hospital’s program might not include them.</li>
+<li><strong style="color: #243746">Send it in soon.</strong> Nonprofit hospitals have to accept applications for at least 240 days after your first bill, but earlier is better.</li>
+<li><strong style="color: #243746">Ask them to pause the bill</strong> while they decide. Write down the date and who you talked to.</li>
+</ol>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4F5E69">If you don’t have insurance, check if you qualify for Medicaid, too. It can sometimes pay for care you got shortly before you applied. See <a href="V2GuideMedicaid.html" style="font-weight: 600; color: #164E63">Getting Medicaid</a>.</p>
+</section>
+
+<section id="checklist" style="{{sec.checklist}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Do This Now, Before You Need It</h2>
+<ul style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.6; color: #4F5E69">
+<li>Save your doctor’s office and your plan’s phone number in your phone. If your plan has a nurse line, save that, too.</li>
+<li>Take a photo of the front and back of your insurance card.</li>
+<li>Look up which urgent care near you is in network.</li>
+<li>Look up your ER copay in your Summary of Benefits and Coverage.</li>
+</ul>
+</section>
+
+<section id="words" style="{{sec.words}}">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">Words From This Guide</h2>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #BEC3C5">
+<template data-sc="for" data-list="{{words}}" data-as="w">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #BEC3C5">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">{{w.term}}</span>
+<span style="flex: 1 1 300px; font-size: 16px; line-height: 1.55; color: #4F5E69">{{w.def}}</span>
+</div>
+</template>
+</div>
+</section>
+
+<nav aria-label="Guide steps" class="no-print" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #BEC3C5; padding-top: 24px">
+<template data-sc="if" data-value="{{hasPrev}}"><button type="button" onClick="{{prev}}" style="font: inherit; font-size: 16px; font-weight: 600; color: #164E63; background: transparent; border: 0; padding: 12px 0; cursor: pointer">← {{prevTitle}}</button></template>
+<template data-sc="if" data-value="{{noPrev}}"><span></span></template>
+<template data-sc="if" data-value="{{hasNext}}"><button type="button" onClick="{{next}}" style="font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; background: #164E63; border: 0; border-radius: 999px; padding: 14px 24px; cursor: pointer">Next: {{nextTitle}} →</button></template>
+</nav>
+
+</div>
+</div>
+
+
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5A6973; max-width: 820px">Sources: <a href="https://www.cms.gov/priorities/your-patient-rights/emergency-room-rights" style="color: #164E63">CMS, your rights in an emergency room</a>, <a href="https://www.cms.gov/medical-bill-rights/know-your-rights/using-insurance" style="color: #164E63">CMS, your medical bill rights with insurance</a>, <a href="https://www.cms.gov/files/document/nsa-keyprotections.pdf" style="color: #164E63">CMS, No Surprises Act key protections</a>, <a href="https://www.healthcare.gov/using-marketplace-coverage/getting-emergency-care/" style="color: #164E63">HealthCare.gov, getting emergency care</a>, <a href="https://www.medicare.gov/coverage/emergency-department-services" style="color: #164E63">Medicare.gov, emergency department services</a>, <a href="https://www.medicare.gov/coverage/inpatient-hospital-care/inpatient-outpatient-status" style="color: #164E63">Medicare.gov, inpatient or outpatient status</a>, <a href="https://www.medicaid.gov/medicaid/cost-sharing" style="color: #164E63">Medicaid.gov, cost sharing</a>, <a href="https://www.irs.gov/charities-non-profits/billing-and-collections-section-501r6" style="color: #164E63">IRS, nonprofit hospital billing and collections</a>, <a href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/find-action-plan-your-medical-bill/action-plan-ground-ambulance-bill" style="color: #164E63">CMS, ground ambulance bills</a>, <a href="https://fairhealth.org/article/surprise-billing-your-rights" style="color: #164E63">FAIR Health, surprise billing</a>.</p>
+
+</article>
+<dc-import name="SiteFooter" note="guide" updated="December 2026" hint-size="100%,140px"></dc-import>
+</div>
+</template>
+<template id="h2t-tpl-SiteFooter">
+<footer style="font-family: Inter, system-ui, sans-serif; border-top: 1px solid #BEC3C5; background: #FFFFFF; color: #5A6973">
+<template data-sc="if" data-value="{{showGuideNote}}"><div style="background: #EDEDEB; border-bottom: 1px solid #BEC3C5"><p style="max-width: 1120px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 24px); box-sizing: border-box; font-size: 15px; line-height: 1.6; color: #38424D">This guide is general education. It isn’t medical, legal, financial, or insurance advice. Rules and costs vary, so check the details with your plan or the official site before you decide. <a href="Disclaimer.html" style="color: #164E63">Read the full disclaimer</a></p></div></template>
+<div style="max-width: 1120px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 24px) 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: flex-start; font-size: 14px; line-height: 1.6">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 700; color: #243746">Here to There Healthcare</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 18px"><a href="About.html" style="color: #164E63; padding: 4px 0">About</a><a href="Glossary.html" style="color: #164E63; padding: 4px 0">Glossary</a><a href="Tools.html" style="color: #164E63; padding: 4px 0">Tools</a><a href="GetHelp.html" style="color: #164E63; padding: 4px 0">Get Help</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 18px"><a href="Disclaimer.html" style="color: #164E63; padding: 4px 0">Disclaimer</a><a href="Terms.html" style="color: #164E63; padding: 4px 0">Terms of use</a><a href="Privacy.html" style="color: #164E63; padding: 4px 0">Privacy policy</a></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 520px">
+<span>Educational content, not legal, medical, or financial advice.</span>
+<span>© 2026 Alexandria Pinckney, Here to There</span>
+<template data-sc="if" data-value="{{hasUpdated}}"><span style="font-weight: 600; color: #38424D">Last updated {{updated}}</span></template>
+</div>
+</div>
+</footer>
+</template>
+<template id="h2t-tpl-SiteHeader">
+<div style="font-family: Inter, system-ui, sans-serif; color: #243746; position: relative; z-index: 40">
+<header class="sitehdr {{side}}" style="position: relative; z-index: 40; background: #FFFFFF; border-bottom: 1px solid #BEC3C5">
+<div class="sides {{look}}"><div class="sd-in"><div class="sd-tb" role="navigation" aria-label="Sides of the site"><a href="{{hHref}}" class="sd-h {{hOn}}" aria-current="{{hCur}}" style="--sc: #164E63"><span>Healthcare Help</span></a><a href="{{pHref}}" class="sd-p {{pOn}}" aria-current="{{pCur}}" style="--sc: #A3402A"><span>Health Policy</span></a></div><div class="sd-ut"><a href="Tools.html">Tools</a><a href="GetHelp.html">Get Help</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></div></div>
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 24px); display: flex; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #164E63">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 64 64"><path d="M32 60 C32 60 12 40 12 25 A20 20 0 0 1 52 25 C52 40 32 60 32 60 Z" fill="#164E63"></path><path d="M32 15 V35 M22 25 H42" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; line-height: 1">Here to There</span><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.32em; color: #5A6973">HEALTHCARE</span></span>
+</a>
+<ul class="navlist" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 2px"><template data-sc="for" data-list="{{navItems}}" data-as="n"><li style="margin: 0"><button type="button" class="navbtn" aria-expanded="{{n.open}}" onClick="{{n.toggle}}" style="{{n.style}}">{{n.label}}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{n.chev}}"><path d="M6 9l6 6 6-6"></path></svg></button></li></template></ul>
+<button type="button" class="mmenu-btn" aria-expanded="{{mnav}}" onClick="{{toggleM}}"><template data-sc="if" data-value="{{mnav}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></template><template data-sc="if" data-value="{{mClosed}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></template>{{mLabel}}</button>
+</nav>
+<template data-sc="if" data-value="{{panelOpen}}"><div class="navpanel" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-top: 4px solid {{pn.color}}; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.16)">
+<div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 36px; box-sizing: border-box; display: grid; grid-template-columns: 280px minmax(0, 1fr) 260px; gap: 36px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 16px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">See all of {{pn.label}} →</a></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul>
+<div><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template></div>
+</div></div></template>
+<template data-sc="if" data-value="{{mnav}}"><div class="msheet" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #BEC3C5; box-shadow: 0 18px 36px rgba(36,55,70,0.18); max-height: calc(100vh - 70px); overflow-y: auto">
+<template data-sc="if" data-value="{{mList}}"><div class="msides"><a href="index.html" class="{{hOn}}" aria-current="{{hCur}}">Healthcare Help</a><a href="Policy101.html" class="{{pOn}}" aria-current="{{pCur}}">Health Policy 101</a></div><ul style="list-style: none; margin: 0; padding: 8px 0"><template data-sc="for" data-list="{{mItems}}" data-as="n"><li style="margin: 0; border-bottom: 1px solid #E4E1DC"><button type="button" onClick="{{n.drill}}" style="font: inherit; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; background: transparent; border: 0; padding: 18px 20px; cursor: pointer; color: #243746"><span aria-hidden="true" style="flex: 0 0 auto; width: 12px; height: 12px; border-radius: 999px; background: {{n.color}}"></span><span style="flex: 1 1 auto; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700">{{n.label}}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></li></template></ul>
+<div class="mutil" style="display: flex; gap: 22px; padding: 14px 20px 20px; font-size: 15px; font-weight: 600"><a href="Tools.html">Tools</a><a href="GetHelp.html">Get Help</a><a href="Glossary.html">Glossary</a><a href="About.html">About</a></div></template>
+<template data-sc="if" data-value="{{mDetail}}"><div style="padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 12px; border-top: 4px solid {{pn.color}}"><button type="button" onClick="{{mBack}}" style="font: inherit; align-self: flex-start; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: #243746; background: transparent; border: 0; padding: 12px 0; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>Back</button><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; line-height: 1.15; font-weight: 700; color: {{pn.color}}">{{pn.label}}</span><span style="font-size: 15px; line-height: 1.55; color: #38424D">{{pn.desc}}</span><ul style="list-style: none; margin: 0 -14px; padding: 0; display: flex; flex-direction: column"><template data-sc="for" data-list="{{pn.links}}" data-as="l"><li style="margin: 0"><template data-sc="if" data-value="{{l.live}}"><a class="panlink" href="{{l.href}}" style="display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: #243746; padding: 12px 14px; border-radius: 12px"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}} <span aria-hidden="true" style="color: {{pn.color}}">→</span></span><template data-sc="if" data-value="{{l.hasDesc}}"><span style="font-size: 14px; line-height: 1.45; color: #4F5E69">{{l.desc}}</span></template></a></template><template data-sc="if" data-value="{{l.soon}}"><span style="display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: #5A6973"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700">{{l.title}}</span><span style="font-size: 13px; font-weight: 600">Coming soon</span></span></template></li></template></ul><template data-sc="if" data-value="{{pn.hasFeature}}"><a href="{{pn.fHref}}" class="panfeat" style="text-decoration: none; color: #FFFFFF; background: {{pn.color}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 10px">{{pn.fKicker}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 700">{{pn.fTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #FFFFFF">{{pn.fDesc}}</span><span style="font-size: 15px; font-weight: 600">Try it →</span></a></template><a href="{{pn.href}}" style="align-self: flex-start; font-size: 15px; font-weight: 700; color: {{pn.color}}; padding: 10px 0">See all of {{pn.label}} →</a></div></template>
+</div></template>
+</header>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() {
+    const updated = this.props.updated ?? '';
+    return { updated: updated, hasUpdated: !!updated, showGuideNote: this.props.note === 'guide' };
+  }
+}
+H2T.define("SiteFooter", Component);
+})();
+</script>
+<script>
+(function () {
+const HELP = [{"key": "cov", "label": "Get Covered", "color": "#164E63", "href": "GetCovered.html", "desc": "Figure out which health plan to pick, starting from what’s changing in your life.", "links": [["A job plan", "Choosing between the plans your job offers.", "EmployerJourneySubway.html"], ["The Marketplace", "Plans you buy yourself, with help paying based on your income.", "MarketplacePlan.html"], ["Medicaid", "Free or low-cost coverage if your income is low enough.", "V2GuideMedicaid.html"], ["COBRA", "Keep your old job’s plan for a while, at full cost.", "V2GuideCobra.html"], ["Medicare", "Federal coverage for people 65 and older.", "MedicareJourney.html"]], "feature": ["Tool", "Do I qualify for free or low-cost coverage?", "Pick your state and answer five quick questions.", "MedicaidTool.html"]}, {"key": "use", "label": "Use Your Coverage", "color": "#4E7064", "href": "UseCoverage.html", "desc": "Get help with what just happened, from the doctor’s office to the bill that comes after.", "links": [["At the Doctor", "Referrals, networks, and what a visit will cost.", "MomentDoctor.html"], ["A Trip to the ER", "How your coverage works in an emergency, and the bills that follow.", "ErTrip.html"], ["At the Pharmacy", "Why a drug costs what it does, and how to pay less.", "MomentPharmacy.html"], ["Paying the Bill", "Reading a bill, spotting mistakes, and pushing back.", "MomentBill.html"], ["Prior Authorization", "Getting your plan’s approval before you get care.", "PriorAuthorization.html"], ["When Your Plan Says No", "Why it happened, and how to appeal.", "DenialGuide.html"]], "feature": ["Tool", "Write an appeal letter", "Fill in what’s on your denial letter and get a letter ready to send.", "AppealLetter.html"]}, {"key": "doc", "label": "Decode Your Documents", "color": "#A8513A", "href": "DecodeDocuments.html", "desc": "Make sense of the paperwork, line by line.", "links": [["Your Insurance Card", "What every number on your card means.", "InsuranceCard.html"], ["Your Medical Bill and EOB", "What every line means, and how to check one against the other.", "BillAndEob.html"], ["Your Plan Summary", "The Summary of Benefits and Coverage you get when you pick a plan.", "PlanSummary.html"], ["A Denial Letter", "Why your plan said no, and what you can do next.", "DenialLetter.html"]]}, {"key": "basics", "label": "Learn the Basics", "color": "#277A82", "href": "LearnBasics.html", "desc": "Look up a word, or learn how plans are built.", "links": [["Health Plan Types", "The difference between HMOs, PPOs, EPOs and POS plans.", "PlanTypes.html"], ["Glossary", "Every term on this site, in plain words.", "Glossary.html"]]}, {"key": "p101", "label": "Health Policy 101", "color": "#243746", "href": "Policy101.html", "desc": "The programs, laws, and arguments behind the headlines.", "links": [["Medicaid Work Requirements", "Why Washington keeps debating them, and what the new rules ask.", "MedicaidWorkRequirements.html"], ["What Is Medicare for All?", "What the bills would do, and why people disagree.", "MedicareForAll.html"], ["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "What “Obamacare” actually changed, and why it’s still in the news.", "AffordableCareAct.html"]], "other": true}];
+const POLICY = [{"key": "deb", "label": "The Debates", "color": "#A3402A", "href": "Policy101.html", "desc": "Ideas people disagree on, with the case each side makes.", "links": [["Medicaid Work Requirements", "Why Washington keeps debating them, and what the new rules ask.", "MedicaidWorkRequirements.html"], ["What Is Medicare for All?", "What the bills would do, and why people disagree.", "MedicareForAll.html"]]}, {"key": "how", "label": "How It Works", "color": "#1D6A73", "href": "Policy101.html", "desc": "What a program or law does, in plain English.", "links": [["Medicare vs. Medicaid", "Two government programs, almost the same name, very different jobs.", "MedicareVsMedicaid.html"], ["The Affordable Care Act 101", "What “Obamacare” actually changed, and why it’s still in the news.", "AffordableCareAct.html"]]}, {"key": "help", "label": "Healthcare Help", "color": "#164E63", "href": "index.html", "desc": "Plain-English guides for picking a plan, using it, and reading the paperwork.", "links": [["Get Covered", "Figure out which health plan to pick, starting from what’s changing in your life.", "GetCovered.html"], ["Use Your Coverage", "Get help with what just happened, from the doctor’s office to the bill that comes after.", "UseCoverage.html"], ["Decode Your Documents", "Make sense of the paperwork, line by line.", "DecodeDocuments.html"], ["Learn the Basics", "Look up a word, or learn how plans are built.", "LearnBasics.html"]], "other": true}];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { nav: '', mnav: false, msec: '' }; }
+  componentDidMount() {
+    this._outside = (e) => {
+      try {
+        const t = e.target;
+        const inside = (e.composedPath ? e.composedPath() : []).some((n) => n && n.classList && n.classList.contains('sitehdr')) || !!(t && t.closest && t.closest('.sitehdr'));
+        if (!inside && (this.state.nav || this.state.mnav)) this.setState({ nav: '', mnav: false, msec: '' });
+      } catch (err) {}
+    };
+    document.addEventListener('click', this._outside);
+  }
+  componentWillUnmount() { try { document.removeEventListener('click', this._outside); } catch (e) {} }
+  renderVals() {
+    const st = this.state, policy = this.props.side === 'policy', NAV = policy ? POLICY : HELP, b = this.props.look === 'b';
+    return {
+      side: policy ? 'pol-h' : '', look: b ? 'sd-two' : '',
+      hOn: policy ? '' : 'sd-on', pOn: policy ? 'sd-on' : '', hCur: policy ? 'false' : 'true', pCur: policy ? 'true' : 'false',
+      hHref: b ? 'HelpHomeWithToggle.html' : 'index.html', pHref: b ? 'PolicyHomeWithToggle.html' : 'Policy101.html',
+      navItems: NAV.map((x) => ({
+        label: x.label, color: x.color, open: st.nav === x.key,
+        style: st.nav === x.key ? 'color: ' + x.color + '; border-bottom-color: ' + x.color : '',
+        chev: 'transition: transform .15s ease; transform: rotate(' + (st.nav === x.key ? '180' : '0') + 'deg)',
+        toggle: () => this.setState({ nav: st.nav === x.key ? '' : x.key }),
+        drill: () => this.setState({ msec: x.key })
+      })),
+      mItems: NAV.filter((x) => !x.other).map((x) => ({ label: x.label, color: x.color, drill: () => this.setState({ msec: x.key }) })),
+      panelOpen: !!st.nav, mnav: st.mnav, mList: st.mnav && !st.msec, mDetail: st.mnav && !!st.msec,
+      mLabel: st.mnav ? 'Close' : 'Menu', mClosed: !st.mnav,
+      toggleM: () => this.setState({ mnav: !st.mnav, msec: '' }),
+      mBack: () => this.setState({ msec: '' }),
+      pn: (() => {
+        const x = NAV.find((n) => n.key === (st.nav || st.msec)) || NAV[0];
+        const f = x.feature || [];
+        return { label: x.label, color: x.color, href: x.href, desc: x.desc,
+          links: x.links.map((l) => ({ title: l[0], desc: l[1], href: l[2], live: !!l[2], soon: !l[2], hasDesc: !!l[1] })),
+          hasFeature: !!x.feature, fKicker: f[0], fTitle: f[1], fDesc: f[2], fHref: f[3] };
+      })(),
+    };
+  }
+}
+H2T.define("SiteHeader", Component);
+})();
+</script>
+<script>
+(function () {
+const SECTIONS = [["urgent", "ER vs. Urgent Care"], ["rights", "Your Rights at the ER"], ["cost", "What You’ll Pay"], ["bills", "The Bills That Follow"], ["wrong", "If Something Looks Wrong"], ["checklist", "Do This Now, Before You Need It"], ["words", "Words From This Guide"]];
+const SHORT = {"urgent": "Compare", "rights": "Your rights", "cost": "Your cost", "bills": "The bills", "wrong": "Problems", "checklist": "Do this now", "words": "Glossary"};
+const WORDS = [["Appeal", "Asking your insurance company to change its mind after it says no to paying for something."], ["Coinsurance", "The percentage of a covered cost you pay after meeting your deductible, while your plan pays the rest."], ["Copay", "A fixed dollar amount you pay for a covered service. Your ER copay is usually higher than the one for your regular doctor."], ["Deductible", "The amount you pay for covered care each year before your plan starts picking up its share of the bill."], ["EOB (explanation of benefits)", "A summary your plan sends after you get care, showing what was billed, what it paid, and what you might owe. It isn’t a bill."], ["Facility fee", "What a hospital charges for using its space, staff, and equipment. It’s separate from the doctor’s bill."], ["Financial assistance (charity care)", "A hospital program that lowers or erases your bill based on your income. You usually have to ask for it."], ["Observation", "When the hospital keeps an eye on you while your doctor decides whether to admit you. You’re still an outpatient, even if you stay overnight."], ["Out-of-network", "A doctor, hospital, lab, or pharmacy that doesn’t have a contract with your plan. In an emergency, go to the closest ER anyway."], ["Surprise bill", "An unexpected bill from someone out of network, often someone you didn’t get to choose. Federal rules block most of these for emergency care."]];
+const OWE = {"job": "Your ER copay, your deductible, your coinsurance, or a mix. For emergency care, it can’t be more than you’d pay in network.", "medicare": "A copay for the visit and for each hospital service, plus 20% of the doctor’s bill after your Part B deductible. If you’re admitted to the same hospital for a related condition within 3 days, you don’t pay the ER copays.", "advantage": "Your plan sets the ER copay. Look for “emergency care” in your plan’s Evidence of Coverage.", "medicaid": "Nothing for a real emergency. Some states charge a copay if it turns out you didn’t need emergency care, but the hospital has to examine you first.", "none": "The full bill, unless you qualify for help. The “If Something Looks Wrong” tab shows how to ask."};
+const KEYS = {"urgent": "urgent", "rights": "rights", "cost": "cost", "bills": "bills", "wrong": "wrong", "checklist": "checklist", "words": "words"};
+try {
+  if (!document.documentElement.hasAttribute('data-h2t-jump')) {
+    document.documentElement.setAttribute('data-h2t-jump', '1');
+    document.addEventListener('click', function (e) {
+      try {
+        const a = e.target && e.target.closest ? e.target.closest('a[href^="index.html#"]') : null;
+        if (a) sessionStorage.setItem('h2t-jump', (a.getAttribute('href') || '').split('#')[1] || '');
+      } catch (err) {}
+    }, true);
+  }
+} catch (err) {}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { active: 0, all: false, cov: 'job' }; }
+  go(i, jump) {
+    if (i < 0 || i >= SECTIONS.length) return;
+    this.setState({ active: i }, () => {
+      try { const el = document.getElementById('steps'); if (el && (jump || el.getBoundingClientRect().top < 0)) el.scrollIntoView({ behavior: 'auto', block: 'start' }); } catch (e) {}
+    });
+  }
+  componentDidMount() {
+    try {
+      const id = (window.location.hash || '').slice(1);
+      const k = SECTIONS.findIndex(([sid]) => sid === id);
+      if (k > 0) this.setState({ active: k });
+    } catch (e) {}
+  }
+  download() {
+    this.setState({ all: true });
+    setTimeout(() => {
+      try {
+        const done = () => { this.setState({ all: false }); window.removeEventListener('afterprint', done); };
+        window.addEventListener('afterprint', done);
+        window.print();
+      } catch (e) {}
+    }, 150);
+  }
+  renderVals() {
+    const act = this.state.active || 0;
+    const half = 50 / SECTIONS.length;
+    const lineBase = 'left: ' + half + '%; right: ' + half + '%; background: #A4ABB0';
+    const lineFill = 'left: ' + half + '%; width: ' + (act * 100 / SECTIONS.length) + '%; background: #243746; transition: width 0.3s ease';
+    const rail = SECTIONS.map(([sid, title], i) => ({
+      title, current: i === act ? 'step' : 'false', pick: () => this.go(i),
+      dotStyle: i === act ? 'background: #FFFFFF; border: 5px solid #243746' : i < act ? 'background: #243746; border: 0' : 'background: #FFFFFF; border: 3px solid #A4ABB0',
+      labStyle: i === act ? 'color: #243746; font-weight: 700' : 'color: #5A6973; font-weight: 500',
+      short: SHORT[sid] || title
+    }));
+    const words = WORDS.map(([term, def]) => ({ term, def })).sort((a, b) => a.term.localeCompare(b.term));
+    const sec = {};
+    SECTIONS.forEach(([sid], i) => { sec[KEYS[sid]] = (i === act || this.state.all) ? 'display: flex; flex-direction: column; gap: 16px' : 'display: none'; });
+    const n = SECTIONS.length;
+    return { cov: this.state.cov, owe: OWE[this.state.cov], setCov: (e) => { if (e && e.target) this.setState({ cov: e.target.value }); }, showAll: !!this.state.all, notAll: !this.state.all, goWrong: () => this.go(SECTIONS.findIndex(([x]) => x === 'wrong'), true), rail, stepNum: (act + 1) + ' of ' + SECTIONS.length, stepName: SECTIONS[act][1], lineBase, lineFill, words, sec, download: () => this.download(),
+      hasPrev: act > 0, noPrev: act === 0, hasNext: act < n - 1,
+      prevTitle: act > 0 ? SECTIONS[act - 1][1] : '', nextTitle: act < n - 1 ? SECTIONS[act + 1][1] : '',
+      prev: () => this.go(act - 1, true), next: () => this.go(act + 1, true),
+      railNow: (act + 1) + ' of ' + SECTIONS.length + ' \u00b7 ' + SECTIONS[act][1] };
+  }
+}
+H2T.mount(Component);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "53e1a17e095e4910982421da330f50dd"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
