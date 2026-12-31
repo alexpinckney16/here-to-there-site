@@ -64,6 +64,12 @@ def describe(text, limit=160):
     return out
 
 
+# Pages whose opening words don't say what the page is about get their own search and link-preview description.
+DESCRIPTIONS = {
+    'ErTrip': 'How your insurance works at the ER: what you\u2019ll pay, what\u2019s protected from extra bills, and what to do if a bill looks wrong.',
+}
+
+
 def seo_head(stem, p):
     title = p['title']
     if stem != 'Main' and SITE_NAME not in title:
@@ -73,6 +79,7 @@ def seo_head(stem, p):
     desc = describe(p['lead'])
     if stem == 'Main':
         desc = 'Get help choosing a health insurance plan, reading a medical bill, appealing a denial, and making sense of Medicare, Medicaid, and health policy.'
+    desc = DESCRIPTIONS.get(stem, desc)
     url = SITE + ('' if stem == 'Main' else out_name(stem))
     share_title = p['h1'] or p['title']
     e = lambda v: html.escape(v, quote=True)
