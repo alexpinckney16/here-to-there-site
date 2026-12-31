@@ -77,15 +77,19 @@ section{scroll-margin-top:24px}
 .askcard:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .bas{display:flex;flex-direction:column;gap:16px}
 .bas p{margin:0}.bas .ld{font-size:19px;line-height:1.5;color:#38424D;max-width:760px}.bas .ld b{color:#243746}
-.yr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px}
-.yr li{display:flex;flex-direction:column;gap:10px}
-.yr .wh{font-size:15px;font-weight:600;color:#55646F}
-.yr .br{display:flex;flex-direction:column-reverse;height:190px;gap:3px}
-.yr .br span{flex-basis:0;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:700;text-align:center;line-height:1.1}
+.yr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.yr li{display:contents}
+.yr li:nth-child(1) > *{grid-column:1}.yr li:nth-child(2) > *{grid-column:2}.yr li:nth-child(3) > *{grid-column:3}
+.yr .wh{grid-row:1;align-self:end;font-size:16px;line-height:1.3;font-weight:600;color:#38424D;padding:0 12px 10px 0}
+.yr .n{display:none}
+.yr .br{grid-row:2;display:flex;flex-direction:column-reverse;height:190px;gap:4px;background:#fff}
+.yr li + li .br{border-left:4px solid #fff}
+.yr .br span{flex-basis:0;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:700;text-align:center;line-height:1.15;padding:0 6px}
 .yr .yo{background:#F0B5A3;color:#4A2115}.yr .pl{background:#277E86;color:#fff}
 .yr li:first-child .br{border-radius:14px 0 0 14px;overflow:hidden}.yr li:last-child .br{border-radius:0 14px 14px 0;overflow:hidden}
-.yr .tx{display:flex;flex-direction:column;gap:3px;font-size:16px;line-height:1.5;color:#38424D;padding:2px 22px 0 0}
+.yr .tx{grid-row:3;display:flex;flex-direction:column;gap:3px;font-size:16px;line-height:1.5;color:#38424D;padding:14px 22px 0 0}
 .yr b{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;line-height:1.25;color:#243746}
+.bas .cap{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;line-height:1.25;font-weight:700;color:#243746;margin-bottom:8px}
 .wp{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .mr{display:flex;flex-direction:column;gap:14px;margin-top:22px}
 .mr h3{margin:0;font-size:24px;line-height:1.2;font-weight:700;color:#243746}
@@ -96,7 +100,7 @@ section{scroll-margin-top:24px}
 .ch2{display:flex;flex-wrap:wrap;gap:8px}.ch2 i{font-style:normal;font-size:15px;font-weight:600;color:#1B5F66;background:#fff;border-radius:999px;padding:6px 13px}
 .go2{margin-top:auto;align-self:flex-start;background:#1B5F66;color:#fff;border-radius:999px;font-size:16px;font-weight:600;padding:12px 20px}
 .mr .all{align-self:flex-start;font-size:15px;font-weight:600;color:#164E63;padding:12px 0}
-@media (max-width:700px){.yr{grid-template-columns:minmax(0,1fr);gap:24px}.yr li{gap:8px}.yr .br{flex-direction:row;height:56px;border-radius:12px !important;overflow:hidden}.yr .br span{font-size:15px}.yr .tx{padding:0}.mrg{grid-template-columns:minmax(0,1fr)}.mrg a{padding:20px}
+@media (max-width:700px){.yr .wh{font-size:14px;padding:0 6px 8px 0}.yr .n{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:50%;background:#243746;color:#fff;font-size:14px;line-height:1;font-weight:700}.yr .wh .n{display:flex;margin-bottom:5px}.yr .br{height:140px}.yr .br span{font-size:14px}.yr li > .tx{grid-column:1 / -1;padding:20px 0 0}.yr li:nth-child(2) > .tx{grid-row:4}.yr li:nth-child(3) > .tx{grid-row:5}.yr .tx b{display:flex;align-items:center;gap:8px}.mrg{grid-template-columns:minmax(0,1fr)}.mrg a{padding:20px}
 .askrow{grid-template-columns:minmax(0,1fr);gap:12px}}
 .swipehint{display:none}
 @media (max-width: 700px){
@@ -281,7 +285,7 @@ body{margin:0}
 <h2 style="margin: 0; font-size: clamp(26px, 6vw, 34px); font-weight: 700; color: #243746">Start here if you’re new to all this.</h2>
 </div>
 <p class="ld">You pay your <b>premium</b> every month, which gives you access to the plan. On top of that, there are three other terms to know:</p>
-<div class="wp"><ol class="yr"><li><span class="br"><span class="yo" style="flex-grow: 100">You pay it all</span></span><span class="tx"><span class="wh">At first</span><b>Deductible</b>What you pay for covered care before your plan starts helping. Many checkups and screenings are free even before then.</span></li><li><span class="br"><span class="yo" style="flex-grow: 20">You 20%</span><span class="pl" style="flex-grow: 80">Your plan 80%</span></span><span class="tx"><span class="wh">After your deductible</span><b>Coinsurance</b>Now you split the cost. The percentages depend on your plan, and 20% is just an example.</span></li><li><span class="br"><span class="pl" style="flex-grow: 100">Your plan pays it all</span></span><span class="tx"><span class="wh">If you hit your limit</span><b>Out-of-pocket maximum</b>The most you’ll pay in a year for covered care in your network. Many people never reach it.</span></li></ol></div>
+<div class="wp"><p class="cap">How the bills get split over a year</p><ol class="yr" role="list"><li><span class="wh"><span class="n" aria-hidden="true">1</span>At first</span><span class="br"><span class="yo" style="flex-grow: 100">You pay it all</span></span><span class="tx"><b><span class="n" aria-hidden="true">1</span>Deductible</b>What you pay for covered care before your plan starts helping. Many checkups and screenings are free even before then.</span></li><li><span class="wh"><span class="n" aria-hidden="true">2</span>After your deductible</span><span class="br"><span class="yo" style="flex-grow: 20">You 20%</span><span class="pl" style="flex-grow: 80">Your plan 80%</span></span><span class="tx"><b><span class="n" aria-hidden="true">2</span>Coinsurance</b>Now you split the cost. The percentages depend on your plan, and 20% is just an example.</span></li><li><span class="wh"><span class="n" aria-hidden="true">3</span>If you hit your limit</span><span class="br"><span class="pl" style="flex-grow: 100">Your plan pays it all</span></span><span class="tx"><b><span class="n" aria-hidden="true">3</span>Out-of-pocket maximum</b>The most you’ll pay in a year for covered care in your network. Many people never reach it.</span></li></ol></div>
 <div class="mr"><h3>Keep learning</h3><div class="mrg"><a href="Glossary.html"><b>Dozens more words, in plain English</b><span class="ch2"><i>Copay</i><i>Formulary</i><i>Referral</i><i>Prior authorization</i><i>EOB</i><i>and more</i></span><span class="go2">Open the glossary →</span></a><a href="PlanTypes.html"><b>What the letters in your plan’s name mean</b><span class="ch2"><i>HMO</i><i>PPO</i><i>EPO</i><i>POS</i></span><span class="go2">Compare health plan types →</span></a></div><a class="all" href="LearnBasics.html">See everything in Learn the Basics →</a></div>
 </section>
 
